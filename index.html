@@ -54,7 +54,7 @@
     <div id="go"><button id="start" type="button" disabled>Loading the mountains</button><button id="pickmap" type="button" hidden>3D map</button><button id="pickplace" type="button" hidden>Go to a place</button></div>
     <progress id="bar" max="1" value="0"></progress>
     <p id="fail" hidden></p>
-    <p id="foot"><button id="babout" type="button" class="link">What is real here</button><a class="link" href="https://utsabpant.com/">Made by Utsab Pant</a></p>
+    <p id="foot"><button id="babout" type="button" class="link">What is real here</button><a class="link" href="https://utsabpant.com/">Made by Utsab Pant</a><button id="bunits" type="button" class="link">Show feet and miles</button></p>
   </div>
 </section>
 
@@ -79,6 +79,7 @@
     <p id="logged"></p><button id="undo" type="button" class="link" hidden>Take back the last one</button></form>
   <h3>Settings</h3>
   <div class="set"><label for="others">Other trekkers on the trail</label><input id="others" type="checkbox" checked><label for="light">Time of day</label><select id="light"><option value="auto">Follow the walk</option><option value="6.35">Sunrise</option><option value="9">Morning</option><option value="12">Midday</option><option value="16.4">Late afternoon</option><option value="17.45">Sunset</option><option value="21">Night</option></select>
+  <label for="units">Heights and distances</label><select id="units"><option value="metres">Metres and km</option><option value="feet">Feet and miles</option></select>
   <label for="names">Names of peaks and places</label><input id="names" type="checkbox" checked>
   <label for="sway">Sway with each step</label><input id="sway" type="checkbox" checked>
   <label for="detail">Detail</label><select id="detail"><option value="auto">Automatic</option><option value="low">Low</option><option value="mid">Medium</option><option value="high">High</option></select></div>
@@ -93,7 +94,7 @@
   <h3>Real, from open data</h3>
   <ul>
     <li><b>The path.</b> <span id="apath"></span></li>
-    <li><b>The shape of the land.</b> Satellite heights, 30 m apart along the trail and wider further off, for every mountain you can see.</li>
+    <li><b>The shape of the land.</b> Satellite heights, <span data-metric="30 m">30 m</span> apart along the trail and wider further off, for every mountain you can see.</li>
     <li><b>The colours of the land.</b> A Sentinel-2 satellite photo taken on 26 October 2025, in trekking season.</li>
     <li><b>Winter.</b> A second photo, from 10 February 2020. Snow lies on the land and the path where that photo shows it, <span id="asnow"></span>. Other winters have more or less.</li>
     <li><b>Villages, rivers, bridges and peaks.</b> Where they stand, and their names, from the map. Houses have their mapped size and direction.</li>
@@ -104,11 +105,11 @@
     <li>Every single tree, tuft of grass and stone, and the look of every house and bridge.</li>
     <li>The walker, the other trekkers and the birds. Ice on the path is my guess at where it would form, and falling snow is for the mood.</li>
     <li>Prayer flags, clouds and all sounds. Nothing here is filmed or recorded.</li>
-    <li>The path's surface and width, and small bumps in the ground between the 30 m heights.</li>
+    <li>The path's surface and width, and small bumps in the ground between those heights.</li>
   </ul>
   <h3>Where the data falls short</h3>
   <ul id="agaps">
-    <li>The path's height is evened out over about 80 m, so short steps up and down are missing.</li>
+    <li>The path's height is evened out over about <span data-metric="80 m">80 m</span>, so short steps up and down are missing.</li>
     <li>Trails move after landslides. Don't use this to find your way on a real trek, or to judge snow and ice.</li>
   </ul>
   <h3>Credits</h3>

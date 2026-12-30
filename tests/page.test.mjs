@@ -1,6 +1,7 @@
 import assert from 'assert'; import { open } from './page.mjs';
-// node page.test.mjs [move|journal|winter|goto|places|map|abc]: parts that can run side by side. Drawing is off here; look.mjs draws.
-const part = process.argv[2] || 'all', want = (n) => part === 'all' || part === n; const p = await open(part === 'abc' ? { trek: 'annapurna' } : {}), $ = p.$, K = p.K(), txt = (s) => $(s).textContent; p.ok();
+// node page.test.mjs [move|journal|winter|goto|places|map|abc|units]: parts that can run side by side. Drawing is off here; look.mjs draws.
+const part = process.argv[2] || 'all', want = (n) => part === 'all' || part === n; const p = await open(part === 'abc' ? { trek: 'annapurna' } : part === 'units' ? { units: null } : {}), $ = p.$, K = p.K(), txt = (s) => $(s).textContent; p.ok();
+if (part === 'units') { await unitsPart(); console.log('units passed'); process.exit(0); }
 const abc = K.trek.id === 'annapurna'; assert.equal(K.world && K.places.length, abc ? 23 : 27); assert.match(txt('#start'), abc ? /Set out from Nayapul/ : /Set out from Machha Khola/); assert.match(txt('#figs'), abc ? /59 km, 7 walking days/ : /122 km, 8 walking days/); assert.equal(p.d.querySelectorAll('#treks button').length, 2); console.log(txt('#figs')); await p.tick(20);
 if (part === 'map') await mapPart(); else if (abc) await abcPart(); else {
 p.click('#start'); assert($('#title').hidden && !$('#hud').hidden); assert.match(txt('#notetext'), /1991/); await p.tick(5);
@@ -46,4 +47,12 @@ async function mapPart() { // the 3D map: opened from the front page, moved, tur
 }
 async function abcPart() { // the second trek: every place, winter, the end
   p.click('#start'); assert.match(txt('#notetext'), /Modi river/); for (const q of K.places) { K.goTo(q.s); await p.tick(4); assert.equal(txt('#here'), q.n); } p.click('#bplaces'); $('#find').value = 'abc'; $('#find').dispatchEvent(new p.win.Event('input')); $('#findform').dispatchEvent(new p.win.Event('submit', { cancelable: true })); await p.tick(5); assert.match(txt('#here'), /Annapurna Base Camp/); K.season('winter'); for (let i = 0; i < 400 && K.st.season !== 'winter'; i++) await p.wait(20); await p.wait(100); await p.tick(20); assert.match(txt('#next'), /Snow and ice on the path/); p.key('Digit3'); K.goTo(K.trail.length - 40, 6); p.click('#walk'); await p.tick(800); assert.match(txt('#notetext'), /all of the trek to Annapurna Base Camp: 59.1 km, up to base camp/); const h = K.days[2]; assert.equal(h.to, 'Tadapani'); K.goTo(K.places.find((q) => q.n === 'Poon Hill').s); await p.tick(3); console.log('at Poon Hill', txt('#next').slice(0, 14));
+}
+
+async function unitsPart() { // feet and miles first where the browser speaks US English, and either way by one press
+  const all = () => p.d.body.textContent, metric = /\d (m|km)\b(?! mountain)|\bkm \d/; assert.match(txt('#figs'), /^76 miles, 8 walking days, 21,\d00 ft of climbing\.$/); assert.match(txt('#treks'), /76 miles over Larkya La/); assert.equal(txt('#bunits'), 'Show metres and km'); assert.equal($('#unit').value, 'mi');
+  p.click('#start'); K.goTo(K.places.find((q) => q.n === 'Larkya La').s); await p.tick(30); assert.match(txt('#alt'), /^16,8\d\d ft$/); assert.match(txt('#next'), /Bimthang in 5\.\d miles/); p.click('#bplaces'); assert.match(txt('#placelist'), /16,8\d\d ft, mile 55\.\d/); $('#places').close(); p.click('#bjournal'); assert.match(txt('#jsum'), /55\.\d miles along/); assert.match(txt('#days'), /10\.4 miles, up 3,\d\d0 ft/);
+  p.click('#bjournal'); const left = all().match(new RegExp(`.{0,40}(${metric.source}).{0,20}`, 'g')) || []; assert.deepEqual(left.filter((t) => !/kmTo|OpenStreet/.test(t)), [], 'no metres left behind');
+  $('#amount').value = '2'; $('#log').dispatchEvent(new p.win.Event('submit', { cancelable: true })); await p.tick(5); assert.match(txt('#notetext'), /^2 miles added/); p.click('#bjournal');
+  $('#units').value = 'metres'; $('#units').dispatchEvent(new p.win.Event('change')); await p.tick(20); assert.match(txt('#jsum'), /km along/); assert.match(txt('#logged'), /3\.2 km in all/); assert.match(txt('#figs'), /^122 km/); assert.match(txt('#alt'), / m$/); assert.equal($('#unit').value, 'km'); assert.equal(p.win.localStorage.getItem('kora-units'), 'metres'); $('#notetext').textContent = ''; assert.deepEqual(all().match(/.{0,40}\d (ft|miles)\b.{0,20}/g) || [], [], 'no feet left behind'); p.ok();
 }
