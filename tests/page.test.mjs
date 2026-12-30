@@ -1,7 +1,8 @@
 import assert from 'assert'; import { open } from './page.mjs';
-// node page.test.mjs [move|journal|winter|goto|places|map|abc|units]: parts that can run side by side. Drawing is off here; look.mjs draws.
+// node page.test.mjs [move|journal|winter|goto|places|map|abc|units|home]: parts that can run side by side. Drawing is off here; look.mjs draws.
 const part = process.argv[2] || 'all', want = (n) => part === 'all' || part === n; const p = await open(part === 'abc' ? { trek: 'annapurna' } : part === 'units' ? { units: null } : {}), $ = p.$, K = p.K(), txt = (s) => $(s).textContent; p.ok();
 if (part === 'units') { await unitsPart(); console.log('units passed'); process.exit(0); }
+if (part === 'home') { await homePart(); console.log('home passed'); process.exit(0); }
 const abc = K.trek.id === 'annapurna'; assert.equal(K.world && K.places.length, abc ? 23 : 27); assert.match(txt('#start'), abc ? /Set out from Nayapul/ : /Set out from Machha Khola/); assert.match(txt('#figs'), abc ? /59 km, 7 walking days/ : /122 km, 8 walking days/); assert.equal(p.d.querySelectorAll('#treks button').length, 2); console.log(txt('#figs')); await p.tick(20);
 if (part === 'map') await mapPart(); else if (abc) await abcPart(); else {
 p.click('#start'); assert($('#title').hidden && !$('#hud').hidden); assert.match(txt('#notetext'), /1991/); await p.tick(5);
@@ -55,4 +56,11 @@ async function unitsPart() { // feet and miles first where the browser speaks US
   p.click('#bjournal'); const left = all().match(new RegExp(`.{0,40}(${metric.source}).{0,20}`, 'g')) || []; assert.deepEqual(left.filter((t) => !/kmTo|OpenStreet/.test(t)), [], 'no metres left behind');
   $('#amount').value = '2'; $('#log').dispatchEvent(new p.win.Event('submit', { cancelable: true })); await p.tick(5); assert.match(txt('#notetext'), /^2 miles added/); p.click('#bjournal');
   $('#units').value = 'metres'; $('#units').dispatchEvent(new p.win.Event('change')); await p.tick(20); assert.match(txt('#jsum'), /km along/); assert.match(txt('#logged'), /3\.2 km in all/); assert.match(txt('#figs'), /^122 km/); assert.match(txt('#alt'), / m$/); assert.equal($('#unit').value, 'km'); assert.equal(p.win.localStorage.getItem('kora-units'), 'metres'); $('#notetext').textContent = ''; assert.deepEqual(all().match(/.{0,40}\d (ft|miles)\b.{0,20}/g) || [], [], 'no feet left behind'); p.ok();
+}
+
+async function homePart() { // back to the opening page from the walk, the map and the journal, with the place kept
+  const atHome = () => { assert(!$('#title').hidden && $('#hud').hidden && K.run.home && !K.run.on && !K.run.map && $('#note').hidden); assert(!p.d.querySelector('dialog[open]')); }, key = (code) => p.win.dispatchEvent(new p.win.KeyboardEvent('keydown', { code, bubbles: true }));
+  p.click('#start'); K.goTo(K.places.find((q) => q.n === 'Samagaon').s); await p.tick(5); p.click('#walk'); await p.tick(60); p.click('#bhome'); await p.tick(20); atHome(); const kept = K.st.s; assert.match(txt('#start'), /Carry on from.*Samagaon/); assert(Math.abs(JSON.parse(p.win.localStorage.getItem('kora-manaslu')).s - kept) < .01); await p.tick(60); assert.equal(K.st.s, kept, 'nobody walks on alone'); assert.equal(p.d.querySelectorAll('#labels > *:not([hidden])').length, 0);
+  p.click('#start'); await p.tick(20); assert($('#title').hidden && !$('#hud').hidden && !K.run.home); assert.equal(K.st.s, kept); p.click('#bmap'); await p.tick(60); assert(K.run.map); p.click('#bhome'); await p.tick(20); atHome(); assert(!p.d.body.classList.contains('mapping')); p.click('#pickmap'); await p.tick(30); assert(K.run.map); key('KeyH'); await p.tick(10); atHome();
+  p.click('#start'); await p.tick(5); assert(!$('#walkrow').hidden && !K.run.map); key('KeyH'); await p.tick(5); atHome(); p.click('#treks [data-trek=annapurna]'); for (let i = 0; i < 400 && $('#start').disabled; i++) await p.wait(25); p.click('#start'); await p.tick(20); p.click('#bhome'); await p.tick(5); atHome(); assert.match(txt('#start'), /Carry on from/); p.ok();
 }
