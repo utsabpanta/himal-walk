@@ -1,8 +1,8 @@
 # Himal Walk
 
-Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit or up to Annapurna Base Camp by Ghorepani and Poon Hill, along the path as it is mapped, over the real shape of the land.
+Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, or up the ridge to Mardi Himal Base Camp, along the path as it is mapped, over the real shape of the land.
 
-`index.html` needs to be served by a web server (any static one). It loads the trek you pick: `treks/manaslu.pack` (6 MB) or `treks/annapurna.pack` (3.6 MB). Winter loads a second file (4.4 or 2.2 MB) the first time it is switched on.
+`index.html` needs to be served by a web server (any static one). It loads the trek you pick: `treks/manaslu.pack` (6 MB), `treks/annapurna.pack` (3.6 MB) or `treks/mardi.pack` (2.6 MB). Winter loads a second file (4.4, 2.2 or 1.5 MB) the first time it is switched on.
 
 ![A trekker on the trail below snow mountains](picture.jpg)
 
@@ -18,7 +18,7 @@ The path, rivers, villages, building footprints, bridges and peaks come from Ope
 
 ## Winter
 
-Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, and about 8 km of the Annapurna path, nearly all of it above Himalaya. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
+Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
 
 ## Code
 
@@ -35,7 +35,7 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 The app knows a trek only from its trek file and its entry in `src/treks.js`.
 
 1. Write `tools/<name>.py`, like `tools/annapurna.py`: map zone, the detailed square, the box to fetch, the via points and the places.
-2. In `tools/`, with `TREK_CACHE` set to a folder for downloads: `python3 overture.py <name>`, `python3 route.py <name>`, `python3 grids.py <name> dem cover sat:20251026:C sat:20200210:B:winter`, `python3 build_trek.py <name>`.
+2. In `tools/`, with `TREK_CACHE` set to a folder for downloads: `python3 overture.py <name>`, `python3 route.py <name>`, `python3 grids.py <name> dem cover sat:20251026:C sat:20200210:B:winter`, `python3 build_trek.py <name>`. Where small clouds lie on the trail, `python3 grids.py <name> patch:20251016:C` fills them from a clear photo of another day (Mardi Himal uses this one).
 3. Add its days, stories and notes to `src/treks.js`.
 
 The tools need Python with numpy, scipy, rasterio, shapely, pyproj, pyarrow and Pillow.

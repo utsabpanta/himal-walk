@@ -1,4 +1,4 @@
-"""Reads the open data for one trek's area onto one metric grid and keeps it in a cache folder: grids.py <trek> dem cover sat:20251026:C sat:20200210:B:winter"""
+"""Reads the open data for one trek's area onto one metric grid and keeps it in a cache folder: grids.py <trek> dem cover sat:20251026:C sat:20200210:B:winter patch:20251016:C"""
 import numpy as np, rasterio, os, sys, importlib, concurrent.futures as cf
 from rasterio.warp import reproject, Resampling
 from rasterio.vrt import WarpedVRT
@@ -52,5 +52,18 @@ def sat(day='20251026',s='C',tag=''):
                 if v is None: continue
                 a,r0,r1,c0,c1=v; q=o[i,r0:r1,c0:c1]; m=q==0; q[m]=a[m]
         print(name,tag,'gaps %.3f%%'%((o[0]==0).mean()*100),flush=True); np.save(C+f'sat{tag}_{name}.npy',o)
+def patch(day,s='C',top='3600'):                     # small clouds below the snow, and their shadows, filled from a clear photo of another day
+    from scipy.ndimage import gaussian_filter,binary_dilation,binary_opening
+    if not os.path.exists(C+'satpatch_core.npy'): sat(day,s,'patch')
+    wide=lambda q,r:np.repeat(np.repeat(gaussian_filter(q.reshape(q.shape[0]//4,4,-1,4).mean((1,3)),r/4),4,0),4,1); D=np.load(C+'dem30.npy').astype('f4'); e0=CORE['e0']-AREA['e0']; n0=AREA['n1']-CORE['n1']
+    for f in ('core','area'):
+        p=C+f'sat_{f}.npy'; k=C+f'satraw_{f}.npy'
+        if not os.path.exists(k): os.rename(p,k)
+    a,b=(np.load(C+f'sat{t}_core.npy').astype('f4') for t in('raw','patch')); ix=((e0 if e0 else 0)+(np.arange(a.shape[1])+.5)*10)/30; iy=(n0+(np.arange(a.shape[1])+.5)*10)/30; low=D[np.ix_(iy.astype(int)+1,ix.astype(int)+1)]<float(top)
+    ok=(b.min(0)>0)&(a.min(0)>0)&low; cloud=binary_opening(ok&(a.min(0)-b.min(0)>450)&(a[2]>.62*a[0]),iterations=1); near=wide(cloud.astype('f4'),45)>.004; sa,sb=(gaussian_filter(q.mean(0),1.2) for q in(a,b)); also=binary_dilation((b.min(0)>1500)&(b.min(0)-a.min(0)>300),iterations=8); shade=binary_opening(ok&near&~also&(sa<.62*sb),iterations=2)
+    m=binary_dilation(cloud,iterations=9)|binary_dilation(shade,iterations=5); w=np.clip(gaussian_filter(m.astype('f4'),3)*1.5,0,1)*(b.min(0)>0)*(1-np.clip(gaussian_filter((also&~cloud).astype('f4'),2)*1.5,0,1))
+    keep=(~m&ok).astype('f4'); tone=np.stack([wide(a[i]*keep,40)/np.maximum(wide(b[i]*keep,40),1) for i in range(3)]); b*=np.clip(tone,.7,1.4)
+    o=a*(1-w)+b*w; np.save(C+'sat_core.npy',o.astype('u2')); n=a.shape[1]//4; A=np.load(C+'satraw_area.npy'); y,x=n0//40,e0//40; s_=lambda q:q.reshape(3,n,4,n,4).mean((2,4)); w4=w.reshape(n,4,n,4).mean((1,3)); q=A[:,y:y+n,x:x+n]; A[:,y:y+n,x:x+n]=np.where(w4>.02,s_(o),q).astype('u2'); np.save(C+'sat_area.npy',A)
+    print('clouds filled %.2f km2, shadows %.2f km2'%(cloud.sum()/1e4,shade.sum()/1e4))
 if __name__=='__main__':
     for a in sys.argv[2:]: f,*p=a.split(':'); globals()[f](*p)

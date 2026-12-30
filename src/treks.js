@@ -48,4 +48,24 @@ export const TREKS = [{
     path: 'It goes the older way, by Ghorepani and Poon Hill, and ends at base camp. Real trekkers still have the walk down, mostly by Jhinu Danda. Roads have reached the lower valleys since, and the path uses one for part of the first day.', snow: 'about 8 km of the way',
     gaps: ['Trees and gorge walls blur the satellite heights in the woods and in the Modi gorge, so the path\'s height can be off by 20 to 40 m in places.', 'The satellite measured the treetops on Poon Hill. I took the woods off its top so that the view opens there as it does in life.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.', 'The photo caught a few small clouds east of the Modi river. They lie on the ground there as white patches.'],
   },
+}, {
+  id: 'mardi', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', brief: '27 km up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
+  find: 'High Camp', done: 'up to base camp', highStyle: false,
+  cover: { s: 22900, face: 40, hour: 7.1, up: 3, tilt: .2, tall: .1 },
+  days: [
+    { to: 'Pittam Deurali', leave: 9, note: 'Up from the road to Australian Camp, then along the hill through Pothana.' },
+    { to: 'Low Camp', leave: 7.5, note: 'A long day in the forest, up the ridge by Forest Camp.' },
+    { to: 'High Camp', leave: 8, note: 'Out of the trees at Badal Danda, with Machhapuchhre ahead of you.' },
+    { to: 'Mardi Himal Base Camp', leave: 5, note: 'Out in the dark for sunrise from the ridge, then on past the viewpoints to base camp.' },
+  ],
+  stories: {
+    Kande: 'You leave the road above Pokhara here. This is one of the newer treks in Nepal: the route opened in 2012.',
+    'Badal Danda': 'The name means the ridge of clouds. The forest ends about here, and the rest of the way is open ridge.',
+    'Upper Viewpoint': 'Machhapuchhre, 6,993 m, is straight ahead. Many trekkers turn back here after the sunrise.',
+    'Mardi Himal Base Camp': 'Mardi Himal stands above you, with Machhapuchhre behind it. The map gives it 5,553 m and many guides say 5,587 m. It was first climbed in 1961.',
+  },
+  about: {
+    path: 'It starts at Kande and ends at base camp. Real trekkers still have the walk down, mostly by Low Camp to Sidhing.', snow: 'about 8.5 km of the way',
+    gaps: ['Trees blur the satellite heights in the forest between Pittam Deurali and Low Camp, so the path\'s height can be off by 20 to 40 m in places.', 'The land-cover map marks woods up to High Camp. Guides describe open ridge from Badal Danda, so I drew low scrub there.', 'A few small clouds in the autumn photo are filled in from a clear one taken ten days earlier.', 'Trekking guides give base camp as 4,500 m. The satellite heights in this app come out about 30 m lower.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.'],
+  },
 }];

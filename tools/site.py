@@ -17,7 +17,7 @@ def js(name):                                   # dependencies first, so a file'
 js('main.js'); left=set(f for f in os.listdir(os.path.join(src,'src')))-set(p[4:] for p in done if p.startswith('src/')); assert not left,left
 css=re.sub(r'url\((fonts/[\w-]+\.woff2)\)',lambda m:f'url({m.group(1)}?v={done[m.group(1)]})',read('app.css').decode()); put('app.css',css.encode())
 t=read('index.html').decode(); name='Himal Walk: trekking in Nepal'
-say='Walk the whole Manaslu Circuit or up to Annapurna Base Camp in your browser, in 3D, along the real mapped path and the real shape of the Himalaya.'
+say='Walk the Manaslu Circuit, up to Annapurna Base Camp or along the Mardi Himal ridge in your browser, in 3D, along the real mapped path and the real shape of the Himalaya.'
 head=f'''<meta name="description" content="{say}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{name}"><meta property="og:description" content="{say}"><meta property="og:url" content="{url}">

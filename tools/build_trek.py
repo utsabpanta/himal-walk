@@ -90,7 +90,7 @@ for _ in range(6):
 res=TH-tri(D,TP[:,0],TP[:,1]); print('path against ground after fitting: 95%% within %.1f m, worst %.1f m; ground moved: median %.1f m, 95%% %.1f m'%(np.percentile(abs(res),95),abs(res).max(),np.median(abs(D[j,i]-before)),np.percentile(abs(D[j,i]-before),95)))
 # the satellite measures tree tops: at a viewpoint, take the woods off so that the ground falls away as it does there
 for n,lo,la,*r in T.PLACES:
-    if r and r[0].get('k')=='view':
+    if r and r[0].get('k')=='view' and not r[0].get('bare'):
         x0,z0=xy(lo,la); h0=H[kt.query([x0,z0])[1]]; j,i,x,z=gridnear(np.array([[x0,z0]]),600); d=np.hypot(x-x0,z-z0); on=tt.query(np.c_[x,z])[0]; cap=h0+.4-np.maximum(0,d-20)*.10; cut=np.clip(D[j,i]-cap,0,None)*np.clip((600-d)/150,0,1)*np.clip((on-8)/25,0,1); D[j,i]-=cut; print('%s: %d cells of ground lowered, most %.0f m'%(n,(cut>1).sum(),cut.max()))
 # ---------- tiles ----------
 def tiles():

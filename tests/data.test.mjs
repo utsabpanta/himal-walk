@@ -1,7 +1,9 @@
 // Holds the trek file against published figures and against itself.
 import fs from 'fs'; import assert from 'assert'; import { openPack } from '../src/pack.js'; import { makeTrail } from '../src/trail.js'; import { sunAt } from '../src/day.js'; import { TREKS } from '../src/treks.js'; import { fileURLToPath } from 'url'; import path from 'path';
-const GUIDES = { manaslu: { 'Machha Khola': 900, Jagat: 1340, Deng: 1804, Namrung: 2630, Lho: 3180, Samagaon: 3530, Samdo: 3865, Dharmasala: 4460, 'Larkya La': 5106, Bimthang: 3720, Tilije: 2300, Dharapani: 1860 }, annapurna: { Birethanti: 1025, Hile: 1430, Tikhedhunga: 1540, Ulleri: 1960, Ghorepani: 2860, 'Poon Hill': 3193, Tadapani: 2630, Chhomrong: 2170, Sinuwa: 2360, Bamboo: 2310, 'Hinku Cave': 3170, Deurali: 3239, 'Machhapuchhre Base Camp': 3700, 'Annapurna Base Camp': 4130 } };
-for (const id of ['manaslu', 'annapurna']) {
+const GUIDES = { manaslu: { 'Machha Khola': 900, Jagat: 1340, Deng: 1804, Namrung: 2630, Lho: 3180, Samagaon: 3530, Samdo: 3865, Dharmasala: 4460, 'Larkya La': 5106, Bimthang: 3720, Tilije: 2300, Dharapani: 1860 }, annapurna: { Birethanti: 1025, Hile: 1430, Tikhedhunga: 1540, Ulleri: 1960, Ghorepani: 2860, 'Poon Hill': 3193, Tadapani: 2630, Chhomrong: 2170, Sinuwa: 2360, Bamboo: 2310, 'Hinku Cave': 3170, Deurali: 3239, 'Machhapuchhre Base Camp': 3700, 'Annapurna Base Camp': 4130 },
+  // guides disagree on Pothana (1,890 to 1,990 m), so it is left out
+  mardi: { Kande: 1770, 'Australian Camp': 2060, 'Pittam Deurali': 2100, 'Forest Camp': 2500, 'Low Camp': 2970, 'Badal Danda': 3210, 'High Camp': 3580, 'Lower Viewpoint': 4000, 'Upper Viewpoint': 4200, 'Mardi Himal Base Camp': 4500 } };
+for (const id of ['manaslu', 'annapurna', 'mardi']) {
 const b = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../treks', id + '.pack')), p = await openPack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), T = makeTrail(p), P = Object.fromEntries(p.head.places.map((q) => [q.n, q]));
 // heights as trekking guides give them (metres), and how far apart we accept
 const GUIDE = GUIDES[id]; for (const [n, h] of Object.entries(GUIDE)) { const d = P[n].h - h; console.log(n.padEnd(14), String(P[n].h).padStart(5), 'guide', h, d > 0 ? '+' + d : d); assert(Math.abs(d) < 95, n + ' height'); }
