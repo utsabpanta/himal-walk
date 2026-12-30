@@ -1,0 +1,11 @@
+// Holds the trek file against published figures and against itself.
+import fs from 'fs'; import assert from 'assert'; import { openPack } from '../src/pack.js'; import { makeTrail } from '../src/trail.js'; import { sunAt } from '../src/day.js'; import { TREKS } from '../src/treks.js'; import { fileURLToPath } from 'url'; import path from 'path';
+const GUIDES = { manaslu: { 'Machha Khola': 900, Jagat: 1340, Deng: 1804, Namrung: 2630, Lho: 3180, Samagaon: 3530, Samdo: 3865, Dharmasala: 4460, 'Larkya La': 5106, Bimthang: 3720, Tilije: 2300, Dharapani: 1860 }, annapurna: { Birethanti: 1025, Hile: 1430, Tikhedhunga: 1540, Ulleri: 1960, Ghorepani: 2860, 'Poon Hill': 3193, Tadapani: 2630, Chhomrong: 2170, Sinuwa: 2360, Bamboo: 2310, 'Hinku Cave': 3170, Deurali: 3239, 'Machhapuchhre Base Camp': 3700, 'Annapurna Base Camp': 4130 } };
+for (const id of ['manaslu', 'annapurna']) {
+const b = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../treks', id + '.pack')), p = await openPack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), T = makeTrail(p), P = Object.fromEntries(p.head.places.map((q) => [q.n, q]));
+// heights as trekking guides give them (metres), and how far apart we accept
+const GUIDE = GUIDES[id]; for (const [n, h] of Object.entries(GUIDE)) { const d = P[n].h - h; console.log(n.padEnd(14), String(P[n].h).padStart(5), 'guide', h, d > 0 ? '+' + d : d); assert(Math.abs(d) < 95, n + ' height'); }
+for (const q of p.head.places) { const a = T.at(q.s, {}); assert(Math.hypot(a.x - q.x, a.z - q.z) < 160, q.n + ' is on the path'); } for (const t of TREKS.find((t) => t.id === id).days) assert(P[t.to], t.to);
+let worst = 0, steep = 0; for (let s = 2; s < T.length - 8; s += 5) { const a = T.at(s, {}), c = T.at(s + 5, {}); assert(Math.hypot(a.x - c.x, a.z - c.z) < 7, 'no jumps'); steep = Math.max(steep, Math.abs(c.y - a.y) / 5); if (a.span < 0) worst = Math.max(worst, Math.abs(T.ground(a.x, a.z, T.near(a.x, a.z, 90)) - a.y)); } console.log('path sits on the ground within', worst.toFixed(2), 'm; steepest', steep.toFixed(2)); assert(worst < .5 && steep < .75);
+}
+const s = sunAt(10.935); assert(Math.abs(s.el * 57.2958 - 46.96) < .5 && Math.abs(s.az * 57.2958 - 160.17) < 1, 'sun agrees with the satellite record'); console.log('data passed');

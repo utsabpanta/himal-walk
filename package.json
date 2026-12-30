@@ -1,0 +1,15 @@
+{
+  "name": "himal-walk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Walk the Manaslu Circuit and the Annapurna Base Camp trek in your browser, on the real path",
+  "scripts": {
+    "test": "node tests/data.test.mjs && node tests/gait.test.mjs && xvfb-run -a node tests/walk.test.mjs && xvfb-run -a node tests/page.test.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.0",
+    "gl": "9.0.0-rc.9",
+    "jsdom": "^26.0.0"
+  }
+}
