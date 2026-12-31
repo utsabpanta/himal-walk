@@ -1,10 +1,11 @@
 import assert from 'assert'; import { open } from './page.mjs';
-// node page.test.mjs [move|journal|winter|goto|places|map|abc|mardi|units|home]: parts that can run side by side. Drawing is off here; look.mjs draws.
-const part = process.argv[2] || 'all', want = (n) => part === 'all' || part === n; const p = await open(part === 'abc' ? { trek: 'annapurna' } : part === 'mardi' ? { trek: 'mardi' } : part === 'units' ? { units: null } : {}), $ = p.$, K = p.K(), txt = (s) => $(s).textContent; p.ok();
+// node page.test.mjs [move|journal|winter|goto|places|map|abc|mardi|everest|units|home]: parts that can run side by side. Drawing is off here; look.mjs draws.
+const part = process.argv[2] || 'all', want = (n) => part === 'all' || part === n; const p = await open(part === 'abc' ? { trek: 'annapurna' } : part === 'mardi' || part === 'everest' ? { trek: part } : part === 'units' ? { units: null } : {}), $ = p.$, K = p.K(), txt = (s) => $(s).textContent; p.ok();
 if (part === 'units') { await unitsPart(); console.log('units passed'); process.exit(0); }
 if (part === 'home') { await homePart(); console.log('home passed'); process.exit(0); }
 if (part === 'mardi') { await mardiPart(); console.log('mardi passed'); process.exit(0); }
-const abc = K.trek.id === 'annapurna'; assert.equal(K.world && K.places.length, abc ? 23 : 27); assert.match(txt('#start'), abc ? /Set out from Nayapul/ : /Set out from Machha Khola/); assert.match(txt('#figs'), abc ? /59 km, 7 walking days/ : /122 km, 8 walking days/); assert.equal(p.d.querySelectorAll('#treks button').length, 3); console.log(txt('#figs')); await p.tick(20);
+if (part === 'everest') { await everestPart(); console.log('everest passed'); process.exit(0); }
+const abc = K.trek.id === 'annapurna'; assert.equal(K.world && K.places.length, abc ? 23 : 27); assert.match(txt('#start'), abc ? /Set out from Nayapul/ : /Set out from Machha Khola/); assert.match(txt('#figs'), abc ? /59 km, 7 walking days/ : /122 km, 8 walking days/); assert.equal(p.d.querySelectorAll('#treks button').length, 4); console.log(txt('#figs')); await p.tick(20);
 if (part === 'map') await mapPart(); else if (abc) await abcPart(); else {
 p.click('#start'); assert($('#title').hidden && !$('#hud').hidden); assert.match(txt('#notetext'), /1991/); await p.tick(5);
 if (want('move')) { // setting out, by button and by key
@@ -70,4 +71,10 @@ async function mardiPart() { // the third trek: every place, winter, the map, th
   assert.equal(K.places.length, 11); assert.match(txt('#start'), /Set out from Kande/); assert.match(txt('#figs'), /^27 km, 4 walking days, 3,200 m of climbing/); await p.tick(20); p.click('#start'); assert.match(txt('#notetext'), /2012/); for (const q of K.places) { K.goTo(q.s); await p.tick(4); assert.equal(txt('#here'), q.n); }
   p.click('#bplaces'); assert.equal(p.d.querySelectorAll('#placelist button').length, 11); $('#places').close(); p.click('#bjournal'); assert.equal(p.d.querySelectorAll('#days button').length, 4); assert.match(txt('#switch'), /Manaslu.*Annapurna/); $('#journal').close(); p.click('#bmap'); await p.tick(60); assert(K.run.map); p.click('#bwhole'); await p.tick(60); p.click('#bwalk'); await p.tick(200);
   K.goTo(K.places.find((q) => q.n === 'High Camp').s); K.season('winter'); for (let i = 0; i < 400 && K.st.season !== 'winter'; i++) await p.wait(20); await p.tick(20); assert.match(txt('#next'), /Snow/); K.season('autumn'); K.goTo(K.trail.length - 12, 3); K.st.pace = 2; if (!K.run.on) p.click('#walk'); await p.tick(400); assert.match(txt('#notetext'), /all of the trek to Mardi Himal Base Camp/); p.ok();
+}
+
+async function everestPart() { // the fourth trek: every place, its own photo days, winter, the map, the end
+  assert.equal(K.places.length, 21); assert.match(txt('#start'), /Set out from Lukla/); assert.match(txt('#figs'), /^57 km, 7 walking days, 4,200 m of climbing/); await p.tick(20); p.click('#start'); assert.match(txt('#notetext'), /527 m/); for (const q of K.places) { K.goTo(q.s); await p.tick(4); assert.equal(txt('#here'), q.n); }
+  assert.match(txt('#aphoto'), /28 October 2024/); assert.match(txt('#awinter'), /27 February 2020/); p.click('#bplaces'); assert.equal(p.d.querySelectorAll('#placelist button').length, 21); $('#places').close(); p.click('#bjournal'); assert.equal(p.d.querySelectorAll('#days button').length, 7); assert.match(txt('#switch'), /Manaslu.*Annapurna.*Mardi/); $('#journal').close(); p.click('#bmap'); await p.tick(60); assert(K.run.map); p.click('#bwhole'); await p.tick(60); p.click('#bwalk'); await p.tick(200);
+  K.goTo(K.places.find((q) => q.n === 'Lobuche').s); K.season('winter'); for (let i = 0; i < 400 && K.st.season !== 'winter'; i++) await p.wait(20); await p.wait(100); await p.tick(20); assert.match(txt('#seasonnote'), /27 February 2020/); assert.match(txt('#next'), /Snow/); K.season('autumn'); K.goTo(K.trail.length - 12, 6); K.st.pace = 2; if (!K.run.on) p.click('#walk'); await p.tick(400); assert.match(txt('#notetext'), /all of the trek to Everest Base Camp/); p.ok();
 }

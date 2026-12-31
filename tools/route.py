@@ -19,13 +19,14 @@ for i,s in enumerate(S):
     br=[]
     for f in s['road_flags'] or []:
         if 'is_bridge' in f['values']: br.append(f['between'] or [0,1])
+    gone=any('is_abandoned' in f['values'] for f in s['road_flags'] or [])      # an old bridge or path that people no longer use
     named=nm(s) in NAMED; foot=s['class'] in('path','footway','steps')
     cum=[0]
     for a,b in zip(c,c[1:]): cum.append(cum[-1]+G.inv(*a[:2],*b[:2])[2])
     tot=cum[-1] or 1
     for a,b,u,v in zip(c,c[1:],cum,cum[1:]):
         m=((u+v)/2)/tot; isb=any(x<=m<=y for x,y in br)
-        d=v-u; w=0 if named else 1 if foot else 2
+        d=v-u; w=3 if gone else 0 if named else 1 if foot else 2
         for p,q in((a,b),(b,a)): adj.setdefault(key(p),[]).append((key(q),w,d,isb,named,s['class'],i))
 def near(lon,lat): return min(adj,key=lambda k:(k[0]-lon)**2*.77+(k[1]-lat)**2)
 def path(a,b,track=TRACK):
@@ -35,7 +36,7 @@ def path(a,b,track=TRACK):
         if u==b: break
         if d>D[u]: continue
         for e in adj[u]:
-            n=d+e[2]*(.25,1.,track)[e[1]]
+            n=d+e[2]*(.25,1.,track,9.)[e[1]]
             if n<D.get(e[0],1e18): D[e[0]]=n;P[e[0]]=(u,e);heapq.heappush(h,(n,e[0]))
     out=[];u=b
     while u!=a: pu,e=P[u];out.append((u,e));u=pu

@@ -68,4 +68,30 @@ export const TREKS = [{
     path: 'It starts at Kande and ends at base camp. Real trekkers still have the walk down, mostly by Low Camp to Sidhing.', snow: 'about 8.5 km of the way',
     gaps: ['Trees blur the satellite heights in the forest between Pittam Deurali and Low Camp, so the path\'s height can be off by 20 to 40 m in places.', 'The land-cover map marks woods up to High Camp. Guides describe open ridge from Badal Danda, so I drew low scrub there.', 'A few small clouds in the autumn photo are filled in from a clear one taken ten days earlier.', 'Trekking guides give base camp as 4,500 m. The satellite heights in this app come out about 30 m lower.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.'],
   },
+}, {
+  id: 'everest', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', brief: '57 km by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
+  find: 'Namche Bazaar', done: 'up to base camp', highStyle: 'stone',
+  cover: { s: 51860, face: 97, hour: 10.2, up: 3, tilt: .2, tall: .1 },
+  days: [
+    { to: 'Phakding', leave: 10, note: 'Off the plane at Lukla, then mostly down to the Dudh Koshi river.' },
+    { to: 'Namche Bazaar', leave: 8, note: 'Along the river, over the Hillary Bridge, then a long climb to the Sherpa town.' },
+    { to: 'Tengboche', leave: 8, note: 'High above the river with Ama Dablam ahead, down to Phunki Thanga, then up to the monastery.' },
+    { to: 'Dingboche', leave: 8, note: 'Through Pangboche and out above the trees, to stone-walled fields under Ama Dablam.' },
+    { to: 'Lobuche', leave: 8, note: 'Across open pasture to Thukla, then up beside the end of the Khumbu Glacier.' },
+    { to: 'Gorak Shep', leave: 8, note: 'A short day in thin air, along the edge of the glacier to the last lodges.' },
+    { to: 'Everest Base Camp', leave: 4.5, note: 'Up Kala Patthar in the dark for sunrise on Everest, back down, then along the glacier to base camp.' },
+  ],
+  stories: {
+    Lukla: 'Most trekkers fly in here. The runway is only 527 m long and runs uphill. It was built in 1964 under Edmund Hillary.',
+    'Namche Bazaar': 'The main town of the Khumbu, set in a bowl on the hillside. Real trekkers stop here for an extra day to get used to the height.',
+    Tengboche: 'The monastery was founded in 1916. It was rebuilt after an earthquake in 1934 and again after a fire in 1989.',
+    'Gorak Shep': 'The last lodges, beside an old lake bed of sand. Swiss climbers had their base camp here in 1952.',
+    'Kala Patthar': 'The name means black rock. Everest, 8,849 m, stands to the east, with Nuptse to its right.',
+    'Everest Base Camp': 'You are at the foot of the Khumbu Icefall. The top of Everest is hidden from here, so Kala Patthar has the better view.',
+  },
+  about: {
+    path: 'It ends at base camp. Real trekkers still have the walk back to Lukla, and they stop for two or more days on the way up to get used to the height.', snow: 'about 32 km of the way',
+    photos: { autumn: '28 October 2024', winter: '27 February 2020' },
+    gaps: ['Trekking guides give base camp as 5,364 m. The satellite heights in this app come out about 75 m lower. The glacier moves and melts, and the camp moves with it.', 'The Hillary Bridge hangs only about 10 m over the river here. The real one is much higher, but satellite heights blur the narrow gorge.', 'Only the mapped buildings are drawn. The tents that fill base camp in spring are missing.', 'Kala Patthar comes out about 45 m lower than its mapped 5,645 m, because the satellite heights round off sharp tops.', 'Sharp summits come out up to about 240 m too low. Labels show the mapped heights.'],
+  },
 }];

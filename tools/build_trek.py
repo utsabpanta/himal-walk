@@ -53,7 +53,7 @@ for r in rows('water'):
     h=np.min([tri(D,p[:,0]+u,p[:,1]+v) for u,v in off],0) if r['class']=='river' else tri(D,p[:,0],p[:,1])
     if h[0]<h[-1]: p=p[::-1]; h=h[::-1]
     h=np.minimum.accumulate(h); h=np.minimum.accumulate(gaussian_filter1d(h,4))
-    nm=(r['names'] or {}).get('primary') or ''; w=(16 if 'Gandaki' in nm else 14 if 'Marsyangdi' in nm or 'Modi' in nm else 9) if r['class']=='river' else 3
+    nm=(r['names'] or {}).get('primary') or ''; w=(16 if 'Gandaki' in nm else 14 if 'Marsyangdi' in nm or 'Modi' in nm or 'दुधकोशी' in nm else 9) if r['class']=='river' else 3
     rivers.append(dict(p=p,h=h,w=w,n=nm))
 gj,gi_=np.mgrid[0:4099,0:4099]
 big=[r for r in rivers if r['w']>5]; rp=np.vstack([r['p'] for r in big]); rh=np.hstack([r['h'] for r in big]); rw=np.hstack([np.full(len(r['h']),r['w']) for r in big]); rt=cKDTree(rp)
@@ -80,6 +80,18 @@ for a,b in idx:
     if (b-a)*STEP<12: bridge[a:b]=False; continue
     A,B=max(0,a-1),min(len(H)-1,b); lo=rh[rt.query(Q[(A+B)//2])[1]] if rt.query(Q[(A+B)//2])[0]<60 else -1
     ha,hb=H[A],H[B]; H[A:B+1]=np.linspace(ha,hb,B-A+1); spans.append([float(S[a]),float(S[min(b,len(S)-1)])])
+# a bridge hangs clear of its river: where the smoothed ground leaves it too low, lift its two ends a little and ease the path up to them
+low=0; ap=np.vstack([r['p'] for r in rivers]); ah=np.hstack([r['h'] for r in rivers]); aw=np.hstack([np.full(len(r['h']),r['w']) for r in rivers]); at=cKDTree(ap)
+for a,b in spans:
+    i,j=int(a//STEP),int(math.ceil(b/STEP)); m=(i+j)//2; d,k=at.query(Q[i:j+1]); n=int(d.argmin())
+    if d[n]>30: continue
+    need=ah[k[n]]+(6 if aw[k[n]]>5 else 2.5)+min(5,(b-a)*.045)-(H[i]+H[j])/2
+    if need>0:
+        low+=1; up=min(need,4.); s_=np.arange(len(H)); g=np.where(s_<i,i-s_,np.where(s_>j,s_-j,0))*STEP; H+=up*np.exp(-(g/70)**2)
+        if need>up:                                  # the river's own height is the doubtful one there: lower it for the rest
+            c=Q[i+n]
+            for r in rivers: e=np.hypot(*(r['p']-c).T); r['h']=np.minimum(r['h'],np.where(e<300,r['h']-(need-up)*np.exp(-(e/90)**2),r['h'])) if e.min()<30 else r['h']
+print('bridges lifted',low)
 top=int(raw.argmax()); print('highest ground on the path %.0f m at km %.1f, walking height %.0f m; climb %.0f m; bridges %d'%(raw.max(),S[top]/1000,H.max(),np.maximum(np.diff(H),0).sum(),len(spans)))
 # bend the 30 m ground to meet the path, fading out within about 90 m
 land=~bridge; TP,TH=Q[land],H[land]; tt=cKDTree(TP); j,i,x,z=gridnear(TP,110); G=np.c_[x,z]; before=D[j,i].copy()
@@ -92,6 +104,18 @@ res=TH-tri(D,TP[:,0],TP[:,1]); print('path against ground after fitting: 95%% wi
 for n,lo,la,*r in T.PLACES:
     if r and r[0].get('k')=='view' and not r[0].get('bare'):
         x0,z0=xy(lo,la); h0=H[kt.query([x0,z0])[1]]; j,i,x,z=gridnear(np.array([[x0,z0]]),600); d=np.hypot(x-x0,z-z0); on=tt.query(np.c_[x,z])[0]; cap=h0+.4-np.maximum(0,d-20)*.10; cut=np.clip(D[j,i]-cap,0,None)*np.clip((600-d)/150,0,1)*np.clip((on-8)/25,0,1); D[j,i]-=cut; print('%s: %d cells of ground lowered, most %.0f m'%(n,(cut>1).sum(),cut.max()))
+# ---------- lakes: level water, with the bed just under it and the shore just over it ----------
+lakes=[]
+for r in rows('water'):
+    if r['class'] not in('lake','pond','water'): continue
+    g=shapely.from_wkb(r['geometry'])
+    if g.geom_type!='Polygon': continue
+    c=np.array(g.exterior.coords)[:,:2]; p=np.c_[xy(c[:,0],c[:,1])]
+    if kt.query(p)[0].min()>=2500 or shapely.Polygon(p).area<=1500: continue
+    G=shapely.Polygon(p).buffer(0); G=max(G.geoms,key=lambda a:a.area) if G.geom_type!='Polygon' else G; h=round(float(np.percentile(tri(D,p[:,0],p[:,1]),35)),1); q=np.array(G.simplify(4).exterior.coords)
+    x0,z0,x1,z1=G.bounds; i0,j0,i1,j1=[int(v) for v in (*gi(x0-60,z0-60),*gi(x1+60,z1+60))]; j,i=[a.ravel() for a in np.mgrid[max(0,j0):min(4098,j1)+1,max(0,i0):min(4098,i1)+1]]; x=(i-1)*30.-61440; z=(j-1)*30.-61440; P_=shapely.points(x,z); d=shapely.distance(G,P_); far=tt.query(np.c_[x,z])[0]>45
+    a=(d==0)&far; D[j[a],i[a]]=np.minimum(D[j[a],i[a]],h-1.); a=(d>0)&(d<45)&far; D[j[a],i[a]]=np.maximum(D[j[a],i[a]],h+1.)
+    lakes.append(dict(n=(r['names'] or {}).get('primary') or '',h=h,p=q.round().astype(int).ravel().tolist()))
 # ---------- tiles ----------
 def tiles():
     sel={4:{(i,j) for i in range(4) for j in range(4)},3:{(i,j) for i in range(8) for j in range(8)}}
@@ -156,13 +180,6 @@ head['trail']=dict(step=STEP,n=len(Q),data=pack(np.c_[ints(Q,20),ints(H,20)]),br
 rr=[];rm=[]
 for r in rivers: rr.append(np.c_[ints(r['p'],10),ints(r['h'],10)]); rm.append([len(r['h']),r['w'],r['n']])
 head['rivers']=dict(m=rm,data=pack(np.vstack(rr)))
-lakes=[]
-for r in rows('water'):
-    if r['class'] not in('lake','pond','water'): continue
-    g=shapely.from_wkb(r['geometry'])
-    if g.geom_type!='Polygon': continue
-    c=np.array(g.exterior.coords)[:,:2]; p=np.c_[xy(c[:,0],c[:,1])]
-    if kt.query(p)[0].min()<2500 and shapely.Polygon(p).area>1500: q=np.array(shapely.Polygon(p).simplify(4).exterior.coords); lakes.append(dict(n=(r['names'] or {}).get('primary') or '',h=round(float(np.median(tri(D,p[:,0],p[:,1]))),1),p=q.round().astype(int).ravel().tolist()))
 head['lakes']=lakes
 hs=[]; named=[]
 for r in rows('building'):

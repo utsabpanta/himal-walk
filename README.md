@@ -1,8 +1,8 @@
 # Himal Walk
 
-Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, or up the ridge to Mardi Himal Base Camp, along the path as it is mapped, over the real shape of the land.
+Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, up the ridge to Mardi Himal Base Camp, or from Lukla to Everest Base Camp by Kala Patthar, along the path as it is mapped, over the real shape of the land.
 
-`index.html` needs to be served by a web server (any static one). It loads the trek you pick: `treks/manaslu.pack` (6 MB), `treks/annapurna.pack` (3.6 MB) or `treks/mardi.pack` (2.6 MB). Winter loads a second file (4.4, 2.2 or 1.5 MB) the first time it is switched on.
+`index.html` needs to be served by a web server (any static one). It loads the trek you pick: `treks/manaslu.pack` (6 MB), `treks/annapurna.pack` (3.6 MB), `treks/mardi.pack` (2.6 MB) or `treks/everest.pack` (4.3 MB). Winter loads a second file (1.5 to 4.4 MB) the first time it is switched on.
 
 ![A trekker on the trail below snow mountains](picture.jpg)
 
@@ -10,7 +10,7 @@ Himal (हिमाल) is Nepali for a mountain that keeps its snow. Saved prog
 
 ## What is real
 
-The path, rivers, villages, building footprints, bridges and peaks come from OpenStreetMap (through Overture Maps). The ground is Copernicus GLO-30 satellite height data, coloured with a Sentinel-2 photo from 26 October 2025. Forest stands where ESA WorldCover says it does. Single trees, stones, the look of houses, flags, clouds and sounds are made up. The "What is real here" page in the app says this in full, with the credits the licences ask for. Keep those credits wherever the app goes.
+The path, rivers, villages, building footprints, bridges and peaks come from OpenStreetMap (through Overture Maps). The ground is Copernicus GLO-30 satellite height data, coloured with a Sentinel-2 photo from 26 October 2025 (28 October 2024 for Everest). Forest stands where ESA WorldCover says it does. Single trees, stones, the look of houses, flags, clouds and sounds are made up. The "What is real here" page in the app says this in full, with the credits the licences ask for. Keep those credits wherever the app goes.
 
 ## The 3D map
 
@@ -18,7 +18,7 @@ The path, rivers, villages, building footprints, bridges and peaks come from Ope
 
 ## Winter
 
-Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
+Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. The Everest trek uses a photo of 27 February 2020, with about 32 km of the path under it. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
 
 ## Code
 
