@@ -1,6 +1,6 @@
 // The treks this app knows. To add one: make its pack with tools/build_trek.py and describe its days here.
 export const TREKS = [{
-  id: 'manaslu', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', brief: '122 km over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
+  id: 'manaslu', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', length: 121631, brief: 'over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
   find: 'Larkya La', done: 'over Larkya La', highStyle: true,
   cover: { s: 71000, face: -127, hour: 6.6, up: 3, tilt: .27, tall: .13 },   // the opening picture: Manaslu at sunrise, from the meadows north of Samagaon
   // each day ends at a place in the pack; leave = the hour you set out
@@ -25,7 +25,7 @@ export const TREKS = [{
     gaps: ['In two slot gorges, near kilometre 14 and kilometre 30, the satellite heights close right over the river. The gorge walls and the path\'s height there are my estimate.', 'Sharp summits come out up to about 240 m too low. Labels show the mapped heights.'],
   },
 }, {
-  id: 'annapurna', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', brief: '59 km by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
+  id: 'annapurna', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', length: 59056, brief: 'by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
   find: 'Poon Hill', done: 'up to base camp', highStyle: false,
   cover: { s: 57600, face: -95, hour: 6.9, up: 3, tilt: .2, tall: .1 },
   days: [
@@ -49,7 +49,7 @@ export const TREKS = [{
     gaps: ['Trees and gorge walls blur the satellite heights in the woods and in the Modi gorge, so the path\'s height can be off by 20 to 40 m in places.', 'The satellite measured the treetops on Poon Hill. I took the woods off its top so that the view opens there as it does in life.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.', 'The photo caught a few small clouds east of the Modi river. They lie on the ground there as white patches.'],
   },
 }, {
-  id: 'mardi', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', brief: '27 km up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
+  id: 'mardi', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', length: 26982, brief: 'up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
   find: 'High Camp', done: 'up to base camp', highStyle: false,
   cover: { s: 22900, face: 40, hour: 7.1, up: 3, tilt: .2, tall: .1 },
   days: [
@@ -69,7 +69,7 @@ export const TREKS = [{
     gaps: ['Trees blur the satellite heights in the forest between Pittam Deurali and Low Camp, so the path\'s height can be off by 20 to 40 m in places.', 'The land-cover map marks woods up to High Camp. Guides describe open ridge from Badal Danda, so I drew low scrub there.', 'A few small clouds in the autumn photo are filled in from a clear one taken ten days earlier.', 'Trekking guides give base camp as 4,500 m. The satellite heights in this app come out about 30 m lower.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.'],
   },
 }, {
-  id: 'everest', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', brief: '57 km by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
+  id: 'everest', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', length: 57327, brief: 'by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
   find: 'Namche Bazaar', done: 'up to base camp', highStyle: 'stone',
   cover: { s: 51860, face: 97, hour: 10.2, up: 3, tilt: .2, tall: .1 },
   days: [
