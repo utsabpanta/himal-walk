@@ -16,6 +16,16 @@ The path, rivers, villages, building footprints, bridges and peaks come from Ope
 
 `src/map.js` is a camera over the same land: drag to move, turn, tilt, zoom, fly along the path, tap a village, a peak, the path or the ground. Looking round the map never moves the walker; "Walk from here" does.
 
+## Tea houses
+
+`src/lodges.js` holds 336 lodges and hotels within 300 m of the four paths, from OpenStreetMap building names and the places layer of Overture Maps (release 2026-12-16): 25 on the Manaslu Circuit, 88 on the way to Annapurna Base Camp, 28 on Mardi Himal and 195 on the way to Everest Base Camp. `tools/lodges.py` makes it. The records are far from complete and some are out of date, so the app says that a lodge may have closed or moved, never that it is open or good, and every lodge has the same signboard and the same card. Please keep it that way: these are real businesses.
+
+The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`) is made up and stands for no real lodge. It never opens from a real lodge's card. The dances are made up in the spirit of the hill dances and of shyabru, the Sherpa line dance; nobody who dances them has checked them yet. The tunes are made by rules and copy no song. There is no dancing at the last lodges before the passes and base camps, and no religious dance anywhere.
+
+## Advice
+
+The notes on altitude, permits, guides, floods and avalanches are in `src/treks.js` (`SICK`, `ready`, `rest`, `after`), with the day they were checked. They go out of date: check them against the sources named in the app's "What is real here" page.
+
 ## Winter
 
 Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. The Everest trek uses a photo of 27 February 2020, with about 32 km of the path under it. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
@@ -27,6 +37,10 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 - `src/trail.js`: the path, and the ledge it cuts in the ground
 - `src/world.js`, `src/shaders.js`, `src/plants.js`, `src/day.js`: the drawing, in WebGL 2 with no libraries
 - `src/trekker.js`: the walker's body, clothes and gait
+- `src/animals.js`: mules and yaks, and how they walk
+- `src/lodges.js`: lodges on public maps, made by `tools/lodges.py`
+- `src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`: the evening in a made-up tea house
+- `src/advice.js`: the comparison of the treks and the notes for a real trip
 - `src/audio.js`: wind, water, steps and birds, made from numbers
 - `src/main.js`, `index.html`, `app.css`: moving, buttons, journal
 
@@ -36,13 +50,14 @@ The app knows a trek only from its trek file and its entry in `src/treks.js`.
 
 1. Write `tools/<name>.py`, like `tools/annapurna.py`: map zone, the detailed square, the box to fetch, the via points and the places.
 2. In `tools/`, with `TREK_CACHE` set to a folder for downloads: `python3 overture.py <name>`, `python3 route.py <name>`, `python3 grids.py <name> dem cover sat:20251026:C sat:20200210:B:winter`, `python3 build_trek.py <name>`. Where small clouds lie on the trail, `python3 grids.py <name> patch:20251016:C` fills them from a clear photo of another day (Mardi Himal uses this one).
-3. Add its days, stories and notes to `src/treks.js`.
+3. Add its days, stories and notes to `src/treks.js`, and its facts to `src/advice.js`.
+4. Run `python3 lodges.py` in `tools/` for its tea houses.
 
 The tools need Python with numpy, scipy, rasterio, shapely, pyproj, pyarrow and Pillow.
 
 ## Tests
 
-`npm install`, then `npm test`. `tests/shot.mjs` draws real frames off screen (Linux with `xvfb-run`), and `tests/look.mjs` with `tests/look.py` lays the page's buttons and panels over them.
+`npm install`, then `npm test`. `tests/room.mjs` draws the tea house, `tests/shot.mjs` draws real frames off screen (Linux with `xvfb-run`), and `tests/look.mjs` with `tests/look.py` lays the page's buttons and panels over them.
 
 ## Putting it live
 

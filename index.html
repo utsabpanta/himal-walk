@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <title>Himal Walk: trekking in Nepal</title>
-<meta name="claude:search" content="Himal Walk is a virtual trek in Nepal: a 3D walk, following a trekker or through their eyes, of the whole Manaslu Circuit, from Machha Khola over Larkya La to Dharapani, and of the Annapurna Base Camp trek, from Nayapul by Ghorepani and Poon Hill, of the Mardi Himal trek, from Kande up the ridge to its base camp, and of the Everest Base Camp trek, from Lukla by Namche Bazaar and Kala Patthar. A 3D map lets you pan, turn, tilt, zoom and fly along either route without walking. It follows the mapped path over real satellite heights and photos, with named villages and peaks, walking days, real-pace or faster walking, winter snow and ice, a list to jump to any village or the pass, a view from the air, and a way to add your own real walks or steps. Also: virtual hiking app, walking simulator, Himalaya trek.">
+<meta name="claude:search" content="Himal Walk is a virtual trek in Nepal: a 3D walk, following a trekker or through their eyes, of the whole Manaslu Circuit, from Machha Khola over Larkya La to Dharapani, and of the Annapurna Base Camp trek, from Nayapul by Ghorepani and Poon Hill, of the Mardi Himal trek, from Kande up the ridge to its base camp, and of the Everest Base Camp trek, from Lukla by Namche Bazaar and Kala Patthar. A 3D map lets you pan, turn, tilt, zoom and fly along either route without walking. It follows the mapped path over real satellite heights and photos, with named villages and peaks, walking days, real-pace or faster walking, winter snow and ice, tea houses from public maps, made-up tea house evenings with dancing, a list to jump to any village or the pass, a view from the air, and a way to add your own real walks or steps. Also: virtual hiking app, walking simulator, Himalaya trek.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a101b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a101b'/%3E%3Cpath d='M3 25 12 9l5 8 3-4 9 12z' fill='%23fff3dc'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23f2a516'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<canvas id="view" aria-label="The view from the trail"></canvas>
+<canvas id="view" role="img" aria-label="The view from the trail"></canvas>
 <div id="labels" aria-hidden="true"></div>
 
 <div id="hud" hidden>
   <div id="where"><b id="alt"></b><span id="here"></span><small id="next"></small></div>
+  <button id="bmenu" type="button" aria-expanded="false" aria-controls="tools">Menu</button>
   <div id="tools">
-    <button id="bhome" type="button">Home</button>
+    <button id="bhide" type="button">Hide buttons</button>
     <button id="bwalk" type="button" hidden>Back to walking</button>
     <button id="bmap" type="button">3D map</button>
     <button id="bplaces" type="button">Go to a place</button>
+    <button id="binns" type="button">Tea houses</button>
     <button id="bview" type="button">Through my eyes</button>
+    <button id="bshare" type="button">Share this spot</button>
     <button id="bjournal" type="button">Journal and settings</button>
     <button id="bjournal2" type="button" hidden>Journal and settings</button>
     <button id="bsound" type="button" aria-pressed="false">Sound off</button>
+    <button id="bhome" type="button">Home</button>
   </div>
   <div id="mapctl" hidden>
     <button id="zin" type="button" aria-label="Zoom in">+</button>
@@ -32,8 +36,9 @@
     <button id="bnorth" type="button" aria-label="Turn north to the top"><svg id="needle" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 1 17 12H7z" fill="#f2a516"/><path d="M12 23 7 12h10z" fill="#fff3dc"/></svg></button>
   </div>
   <button id="ahead" type="button" hidden>Look ahead</button>
+  <button id="btea" type="button" hidden>Stop for tea</button>
   <div id="deck">
-    <div id="spot" role="status" hidden><b id="spotname"></b><span id="spotline"></span><p id="spottext"></p><div><button id="spotwalk" type="button">Walk from here</button><button id="spotno" type="button">Close</button></div></div>
+    <div id="spot" role="status" hidden><b id="spotname"></b><span id="spotline"></span><p id="spottext"></p><a id="spotfix" target="_blank" rel="noopener" hidden>Is this wrong? Tell OpenStreetMap</a><div><button id="spotwalk" type="button">Walk from here</button><button id="spotno" type="button">Close</button></div></div>
     <div id="maprow" hidden><button id="bfly" type="button">Fly the route</button><button id="bwhole" type="button">Whole route</button></div>
     <div id="walkrow">
       <button id="walk" type="button">Walk</button>
@@ -43,7 +48,21 @@
   </div>
 </div>
 
-<div id="note" role="status" hidden><p id="notetext"></p><button id="notego" type="button" hidden></button><button id="noteno" type="button">Close</button></div>
+<button id="bshow" type="button" hidden>Show buttons</button>
+
+<div id="tea" hidden>
+  <div id="teawhere"><b id="teaname"></b><small id="teanote"></small></div>
+  <button id="tealeave" type="button">Back to the trail</button>
+  <div id="teadeck">
+    <p id="teasay" aria-live="polite"></p>
+    <div id="teamenu" hidden></div>
+    <div id="tearow"><button id="tjoin" type="button">Join the dance</button><button id="tbeat" type="button" hidden>Stamp</button><button id="tclap" type="button">Clap along</button><button id="torder" type="button" aria-expanded="false" aria-controls="teamenu">Order something</button><button id="tnight" type="button">Good night</button></div>
+  </div>
+</div>
+
+<div id="note" role="status" hidden><p id="notetext"></p><button id="notego" type="button" hidden></button><button id="notetea" type="button" hidden>Spend the evening in a tea house</button><button id="noteno" type="button">Close</button></div>
+<p id="aloud" class="quiet" aria-live="polite"></p>
+<div id="fade" aria-hidden="true"></div>
 
 <section id="title">
   <div>
@@ -52,8 +71,8 @@
     <div id="treks" role="radiogroup" aria-label="Trek"></div>
     <p id="lead"></p>
     <p id="figs"></p>
-    <div id="go"><button id="start" type="button" disabled>Loading the mountains</button><button id="pickmap" type="button" hidden>3D map</button><button id="pickplace" type="button" hidden>Go to a place</button></div>
-    <progress id="bar" max="1" value="0"></progress>
+    <p id="real"></p>
+    <div id="go"><button id="start" type="button"><b>Start walking</b><small>Loading the mountains</small></button><progress id="bar" max="1" value="0" aria-label="Loading the trek"></progress><button id="pickmap" type="button" hidden>3D map</button><button id="pickplace" type="button" hidden>Go to a place</button><button id="pickready" type="button">Compare treks</button></div>
     <p id="fail" hidden></p>
     <p id="foot"><button id="babout" type="button" class="link">What is real here</button><a class="link" href="https://utsabpant.com/">Made by Utsab Pant</a><button id="bunits" type="button" class="link">Show feet and miles</button></p>
   </div>
@@ -64,6 +83,32 @@
   <form id="findform"><label for="find">Find a village, viewpoint or pass</label><input id="find" type="search" autocomplete="off" placeholder=""></form>
   <p id="nofind" hidden>No place on this trek has that name.</p>
   <div id="placelist"></div>
+</dialog>
+
+<dialog id="inns" aria-labelledby="it">
+  <header><h2 id="it">Tea houses</h2><button type="button" data-close>Close</button></header>
+  <p>Sit by the stove, order tea and join a dance. The room, the people and the music are made up, and stand for no real lodge.</p>
+  <button id="innsgo" type="button">Step into a tea house</button>
+  <h3>Lodges on the map</h3>
+  <p id="innsum"></p>
+  <p>A name here means that somebody once put a lodge on a public map. It may have closed, moved or changed its name. The order is the order along the path, and no lodge is recommended over another.</p>
+  <div id="innlist"></div>
+</dialog>
+
+<dialog id="ready" aria-labelledby="rt">
+  <header><h2 id="rt">Compare treks</h2><button type="button" data-close>Close</button></header>
+  <p>These are facts, not grades, because what is hard differs from person to person. Hours are walking time without stops, so a real day takes longer.</p>
+  <div id="compare"></div>
+  <h3 id="rname"></h3>
+  <ul id="rlist"></ul>
+  <h3>Getting used to the height</h3>
+  <p id="rsick"></p>
+  <p>Above <span data-metric="3,000 m">3,000 m</span>, doctors advise sleeping no more than <span data-metric="500 m">500 m</span> higher each night, with an extra night for every <span data-metric="1,000 m">1,000 m</span>. This app lets you walk straight through. Your body won't. <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener">CDC advice on altitude</a></p>
+  <h3>When people go</h3>
+  <p>Mostly from late September to November, and from March to May. The winter here is one photo of one February day, so it does not show whether a pass is open.</p>
+  <h3>On the trail</h3>
+  <ul><li>When mules or yaks come, stand on the hill side of the path, never the drop side, until the last one has passed.</li><li>Walk past mani walls and chortens with them on your right.</li><li>Porters carry for many trekkers. Ask who pays, clothes and insures yours, and how much they carry.</li></ul>
+  <p>Checked on 1 January 2027. Rules change, so ask an official office before you book. <a href="https://ntb.gov.np/plan-your-trip/before-you-come/tims-card" target="_blank" rel="noopener">Nepal Tourism Board on guides and permits</a></p>
 </dialog>
 
 <dialog id="journal" aria-labelledby="jt">
@@ -79,12 +124,13 @@
     <div class="row"><label for="amount">How far</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="3"><select id="unit" aria-label="Unit"><option value="km">km</option><option value="mi">miles</option><option value="steps">steps</option></select><button type="submit">Add walk</button></div>
     <p id="logged"></p><button id="undo" type="button" class="link" hidden>Take back the last one</button></form>
   <h3>Settings</h3>
-  <div class="set"><label for="others">Other trekkers on the trail</label><input id="others" type="checkbox" checked><label for="light">Time of day</label><select id="light"><option value="auto">Follow the walk</option><option value="6.35">Sunrise</option><option value="9">Morning</option><option value="12">Midday</option><option value="16.4">Late afternoon</option><option value="17.45">Sunset</option><option value="21">Night</option></select>
+  <div class="set"><label for="others">People and animals on the trail</label><input id="others" type="checkbox" checked><label for="inndots">Names of lodges near the path</label><input id="inndots" type="checkbox" checked><label for="light">Time of day</label><select id="light"><option value="auto">Follow the walk</option><option value="6.35">Sunrise</option><option value="9">Morning</option><option value="12">Midday</option><option value="16.4">Late afternoon</option><option value="17.45">Sunset</option><option value="21">Night</option></select>
   <label for="units">Heights and distances</label><select id="units"><option value="metres">Metres and km</option><option value="feet">Feet and miles</option></select>
   <label for="names">Names of peaks and places</label><input id="names" type="checkbox" checked>
   <label for="sway">Sway with each step</label><input id="sway" type="checkbox" checked>
+  <label for="letters">Letter keys as shortcuts</label><input id="letters" type="checkbox" checked>
   <label for="detail">Detail</label><select id="detail"><option value="auto">Automatic</option><option value="low">Low</option><option value="mid">Medium</option><option value="high">High</option></select></div>
-  <p class="keys">Keys: W or the up arrow walks, space keeps you walking, S turns back, drag or A and D look around, scroll zooms, 1 to 3 set the pace, V changes the view, X opens the 3D map, G goes to a place, H goes to the opening page. On the map: W, A, S and D move, Q and E turn, plus and minus zoom, N turns north to the top, space flies the route.</p>
+  <p class="keys">Keys: W or the up arrow walks, space keeps you walking, S turns back, drag or A and D look around, scroll zooms, 1 to 3 set the pace, V changes the view, B hides the buttons and brings them back, T opens the tea houses, X opens the 3D map, G goes to a place, H goes to the opening page. On the map: W, A, S and D move, Q and E turn, plus and minus zoom, N turns north to the top, space flies the route.</p>
   <button type="button" class="link" id="babout2">What is real here</button>
 </dialog>
 
@@ -99,13 +145,16 @@
     <li><b>The colours of the land.</b> A Sentinel-2 satellite photo taken on <span id="aphoto"></span>, in trekking season.</li>
     <li><b>Winter.</b> A second photo, from <span id="awinter"></span>. Snow lies on the land and the path where that photo shows it, <span id="asnow"></span>. Other winters have more or less.</li>
     <li><b>Villages, rivers, bridges and peaks.</b> Where they stand, and their names, from the map. Houses have their mapped size and direction.</li>
+    <li><b>Lodge names.</b> <span id="ainns"></span></li>
     <li><b>Where forest grows,</b> from a 2021 land-cover map, and <b>where the sun is</b> at each hour of a late-October day.</li>
   </ul>
   <h3>Made up</h3>
   <ul>
     <li>Every single tree, tuft of grass and stone, and the look of every house and bridge.</li>
-    <li>The walker, the other trekkers and the birds. Ice on the path is my guess at where it would form, and falling snow is for the mood.</li>
-    <li>Prayer flags, clouds and all sounds. Nothing here is filmed or recorded.</li>
+    <li>The walker, everyone else on the trail, the mules, the yaks and the birds. Ice on the path is my guess at where it would form, and falling snow is for the mood.</li>
+    <li>The tea house you can step into: the room, the people in it, the menu and the evening. It stands for no real lodge.</li>
+    <li>The dances and their music. They are in the spirit of the six-beat hill dances and of the Sherpa line dance, shyabru, but no dancer or musician from these valleys has checked them yet. The tunes are made by rule while they play, and come from no song.</li>
+    <li>Prayer flags, kitchen smoke, signboards, clouds and all sounds. Nothing here is filmed or recorded.</li>
     <li>The path's surface and width, and small bumps in the ground between those heights.</li>
   </ul>
   <h3>Where the data falls short</h3>
@@ -115,6 +164,7 @@
   </ul>
   <h3>Credits</h3>
   <p>Path, rivers, places and most buildings: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, by way of <a href="https://docs.overturemaps.org/attribution" target="_blank" rel="noopener">Overture Maps Foundation</a>. Other buildings: Microsoft Global ML Building Footprints, and Google Open Buildings (CC BY 4.0). This map data, as reshaped in the app's trek file, is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>.</p>
+  <p>Lodge names: names of buildings in OpenStreetMap, and the places layer of Overture Maps Foundation, overturemaps.org, with data from Meta and Microsoft (<a href="https://cdla.dev/permissive-2-0/" target="_blank" rel="noopener">CDLA Permissive 2.0</a>) and Foursquare (Apache 2.0). Copyright 2024 Foursquare Labs, Inc. All rights reserved. Foursquare data was transformed to the Overture schema. Lodge counts: Khumbu Pasang Lhamu Rural Municipality tourism strategy (2025), Annapurna Conservation Area Project figures reported by Republica (2026), and a 2018 count for the Manaslu Conservation Area.</p>
   <p>Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The heights are provided as they are, with no liability on their makers, and changed here to fit the path and rivers.</p>
   <p>Photo: contains modified Copernicus Sentinel data 2020, 2024 and 2025.</p>
   <p>Forest: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
