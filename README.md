@@ -2,11 +2,35 @@
 
 Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, up the ridge to Mardi Himal Base Camp, or from Lukla to Everest Base Camp by Kala Patthar, along the path as it is mapped, over the real shape of the land.
 
-`index.html` needs to be served by a web server (any static one). It loads the trek you pick: `treks/manaslu.pack` (6 MB), `treks/annapurna.pack` (3.6 MB), `treks/mardi.pack` (2.6 MB) or `treks/everest.pack` (4.3 MB). Winter loads a second file (1.5 to 4.4 MB) the first time it is switched on.
+Four treks, 336 tea houses from public maps, a made-up tea house to dance in, a made-up guide called Maya who talks about pace, altitude and customs, a 3D map, winter, and a journal. It is free, needs no account, and runs on phones and computers.
 
 ![A trekker on the trail below snow mountains](picture.jpg)
 
 Himal (हिमाल) is Nepali for a mountain that keeps its snow. Saved progress is stored under the app's first name, Kora, so please keep those names in the code.
+
+**Want to help?** You don't need to write code. [CONTRIBUTING.md](CONTRIBUTING.md) is for guides, lodge owners, Nepali speakers and coders. The code has no licence yet, and the map data and letters have their own: see [NOTICE.md](NOTICE.md).
+
+## Run it on your computer
+
+You need git, Python 3 and a browser with WebGL 2 (any current one). There is nothing to install or build.
+
+```sh
+git clone https://github.com/utsabpanta/himal-walk.git
+cd himal-walk
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. Opening `index.html` as a file doesn't work, because the app loads its parts as modules.
+
+It loads the trek you pick: `treks/manaslu.pack` (6.1 MB), `treks/annapurna.pack` (3.6 MB), `treks/mardi.pack` (2.6 MB) or `treks/everest.pack` (4.3 MB). Winter loads a second file (1.5 to 4.4 MB) the first time it is switched on.
+
+The links to the trek pages lead nowhere in this simple set-up, because those pages are made when the site is put together (Node 22 too):
+
+```sh
+python3 tools/site.py _site https://example.org/ picture.jpg
+node tools/pages.mjs _site https://example.org/
+python3 -m http.server 8000 --directory _site
+```
 
 ## What is real
 
@@ -24,7 +48,7 @@ The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.
 
 ## The guide
 
-Maya walks a little ahead of you, says something now and then, points out mountains and answers questions ("Ask the guide", or a tap on Maya). `src/guide.js` holds every line and where it comes from: altitude from the Himalayan Rescue Association and the CDC Yellow Book, customs from the National Trust for Nature Conservation and the Rough Guide to Nepal. Maya is made up, and the app says so. Nobody from these valleys has checked the lines yet. Please change a line only with a source in hand, and never add doses of medicine. What Maya has told a visitor is kept under `kora-guide`.
+Maya walks a little ahead of you, says something now and then, points out mountains and answers questions ("Ask the guide", or a tap on Maya). `src/guide.js` holds every line and where it comes from: altitude from the Himalayan Rescue Association and the CDC Yellow Book, customs from the National Trust for Nature Conservation and the Rough Guide to Nepal. Maya is made up, and the app says so. Nobody from these valleys has checked the lines yet. Please change a line only with a source in hand, and never add doses of medicine. What Maya has told a visitor is kept in the browser under `kora-guide`.
 
 ## Advice
 
@@ -54,7 +78,11 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 - `src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`: the evening in a made-up tea house
 - `src/guide.js`: what the guide says, when, and from which source
 - `src/advice.js`: the comparison of the treks and the notes for a real trip
+- `pages/`, `tools/pages.mjs`: the words, pictures and look of the trek pages
 - `src/audio.js`: wind, water, steps and birds, made from numbers
+- `src/map.js`: the camera of the 3D map
+- `src/count.js`: counting visits, off for now
+- `src/gl.js`: small helpers for WebGL
 - `src/main.js`, `index.html`, `app.css`: moving, buttons, journal
 
 ## Adding a trek
@@ -63,14 +91,32 @@ The app knows a trek only from its trek file and its entry in `src/treks.js`.
 
 1. Write `tools/<name>.py`, like `tools/annapurna.py`: map zone, the detailed square, the box to fetch, the via points and the places.
 2. In `tools/`, with `TREK_CACHE` set to a folder for downloads: `python3 overture.py <name>`, `python3 route.py <name>`, `python3 grids.py <name> dem cover sat:20251026:C sat:20200210:B:winter`, `python3 build_trek.py <name>`. Where small clouds lie on the trail, `python3 grids.py <name> patch:20251016:C` fills them from a clear photo of another day (Mardi Himal uses this one).
-3. Add its days, stories and notes to `src/treks.js`, and its facts to `src/advice.js`.
+3. Add its days, stories and notes to `src/treks.js`, its facts to `src/advice.js`, and what Maya says there to `src/guide.js`.
 4. Run `python3 lodges.py` in `tools/` for its tea houses.
+5. Write its page in `pages/content.mjs`, and draw five pictures for `pages/img` with the app (1600 by 900, and a small `-s` one of 800 by 450).
 
 The tools need Python with numpy, scipy, rasterio, shapely, pyproj, pyarrow and Pillow.
 
 ## Tests
 
-`npm install`, then `npm test`. `tests/room.mjs` draws the tea house, `tests/shot.mjs` draws real frames off screen (Linux with `xvfb-run`), and `tests/look.mjs` with `tests/look.py` lays the page's buttons and panels over them.
+You need Node 22. Three tests need nothing more, and the site only goes live when they pass:
+
+```sh
+node tests/data.test.mjs && node tests/gait.test.mjs && node tests/pages.test.mjs
+```
+
+The rest drive the whole page and draw in 3D off screen. On Linux with Xvfb (`sudo apt-get install xvfb`):
+
+```sh
+npm install
+npm test
+```
+
+They take about ten minutes. `tests/page.test.mjs` can run one part alone, like `xvfb-run -a node tests/page.test.mjs map`. The parts are named at its top.
+
+`tests/room.mjs` draws the tea house, `tests/shot.mjs` draws real frames off screen (Linux with `xvfb-run`), and `tests/look.mjs` with `tests/look.py` lays the page's buttons and panels over them.
+
+`tools/clip.sh` films the launch clip with the app itself (it also needs ffmpeg).
 
 ## Putting it live
 

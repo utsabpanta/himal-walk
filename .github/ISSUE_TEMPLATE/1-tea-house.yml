@@ -1,0 +1,44 @@
+name: Correct a tea house
+description: A lodge has closed, moved, changed its name, is missing, or wants to be taken off
+title: "Tea house: "
+labels: [tea house]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. English, Nepali, French and German are all fine. A few words are enough.
+        Everyone can read this form, so please leave out phone numbers, email addresses and anything private.
+  - type: dropdown
+    id: trek
+    attributes:
+      label: Which trek?
+      options: [Manaslu Circuit, Annapurna Base Camp, Mardi Himal, Everest Base Camp]
+    validations: { required: true }
+  - type: input
+    id: lodge
+    attributes:
+      label: Lodge and village
+      placeholder: "For example: Blue Sheep Lodge, Lobuche"
+    validations: { required: true }
+  - type: dropdown
+    id: change
+    attributes:
+      label: What should change?
+      options: [It has closed, It has a new name, It stands somewhere else, It is missing from the app, Please take it off, Something else]
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes:
+      label: Tell us more
+      description: The new name, or where it stands. "Next to the bridge, on the river side" is fine.
+  - type: dropdown
+    id: know
+    attributes:
+      label: How do you know?
+      options: [I own it or work there, I live nearby, I guide on this trek, I stayed there, I read it somewhere]
+    validations: { required: true }
+  - type: input
+    id: when
+    attributes:
+      label: When did you last see it?
+      placeholder: "For example: October 2026"

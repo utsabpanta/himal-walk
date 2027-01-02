@@ -1,0 +1,25 @@
+name: Correct a fact, a custom or something the guide says
+description: Permits, altitude, seasons, place names, customs, dances, clothes, the French or German text
+title: "Correction: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you are from these valleys, guide there, or dance these dances, your word matters here. English, Nepali, French and German are all fine.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and where did you see it?
+      description: Copy the words, or name the trek and the village.
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say or show?
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check it?
+      description: A link, a book, or "I grew up in Samagaon". Advice on altitude, medicine and permits needs an official or medical source.
