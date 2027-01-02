@@ -50,6 +50,8 @@ What people tell us about a lodge goes into `tools/lodges.fixes.json`, one line 
 
 The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`) is made up and stands for no real lodge. It never opens from a real lodge's card. The dances are made up in the spirit of the hill dances and of shyabru, the Sherpa line dance; nobody who dances them has checked them yet. The tunes are made by rules and copy no song. There is a dance at every height, and no religious dance anywhere.
 
+Real songs (`src/songs.js`) belong to their artists. Never put a recording, a copied tune or words of a song in this repository. The tea house only offers the artist's or the label's own upload on YouTube, in YouTube's player (`youtube-nocookie.com`), and always a plain link too. Nothing of YouTube's is loaded before the tap on a song, the page says what that tap means, the player stays at least 200 by 200 pixels with nothing over it, and it goes when you leave. To add a song: open the video's own page and check that the channel is the artist's or the label's own, not a fan's copy. Open `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`: it gives title and channel, and answers 401 or 403 when the owner doesn't allow other pages to show it. Listen to all of it: something people dance to, nothing political, sexual, religious or mournful. Then add a line with the day you checked, run `node tests/page.test.mjs songs`, and look at the old lines again now and then, since videos get taken down.
+
 ## The guide
 
 Maya walks a little ahead of you, says something now and then, points out mountains and answers questions ("Ask the guide", or a tap on Maya). `src/guide.js` holds every line and where it comes from: altitude from the Himalayan Rescue Association and the CDC Yellow Book, customs from the National Trust for Nature Conservation and the Rough Guide to Nepal. Maya is made up, and the app says so. Nobody from these valleys has checked the lines yet. Please change a line only with a source in hand, and never add doses of medicine. What Maya has told a visitor is kept in the browser under `kora-guide`.
@@ -87,6 +89,7 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 - `src/animals.js`: mules and yaks, and how they walk
 - `src/lodges.js`: lodges on public maps, made by `tools/lodges.py`
 - `src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`: the evening in a made-up tea house
+- `src/songs.js`: real songs for the tea house, by their artists' own YouTube uploads
 - `src/guide.js`: what the guide says, when, and from which source
 - `tools/lodges.fixes.json`, `tools/fix_lodges.py`: corrections to that list from people who know the place
 - `src/advice.js`: the comparison of the treks and the notes for a real trip
