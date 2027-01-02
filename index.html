@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#4a101b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a101b'/%3E%3Cpath d='M3 25 12 9l5 8 3-4 9 12z' fill='%23fff3dc'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23f2a516'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
+<noscript><style>#go,#treks,#snd{display:none!important}</style></noscript>
+<script>
+// only for when the app itself does not arrive, or the browser is too old to read it
+function noApp() { if (window.__kora) return; var q = function (s) { return document.querySelector(s); }; if (!q('#fail')) return; q('#fail').hidden = false; q('#failtext').textContent = 'The walk could not be loaded. Check your connection and try again. If that does not help, your browser may be too old: it needs Safari 16.4, Chrome 80 or Firefox 113, or anything newer.'; q('#start').hidden = true; q('#bar').hidden = true; q('#again').hidden = false; q('#again').onclick = function () { location.reload(); }; }
+addEventListener('error', function (e) { if (e.filename && e.filename.indexOf('src/') > 0) noApp(); });
+</script>
 </head>
 <body>
 <canvas id="view" role="img" aria-label="The view from the trail"></canvas>
@@ -61,7 +67,7 @@
 </div>
 
 <div id="guide" hidden><button id="guidetalk" type="button"><b>Maya</b> <span id="guidetext"></span></button><button id="guidehush" type="button">Quiet</button></div>
-<div id="note" role="status" hidden><p id="notetext"></p><button id="notego" type="button" hidden></button><button id="notetea" type="button" hidden>Spend the evening in a tea house</button><button id="noteno" type="button">Close</button></div>
+<div id="note" hidden><p id="notetext"></p><button id="notego" type="button" hidden></button><button id="notetea" type="button" hidden>Spend the evening in a tea house</button><button id="noteno" type="button">Close</button></div>
 <p id="aloud" class="quiet" aria-live="polite"></p>
 <button id="snd" type="button" class="snd"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16.2 9.2 5.6 5.6m0-5.6-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button>
 <div id="fade" aria-hidden="true"></div>
@@ -74,8 +80,8 @@
     <p id="lead"></p>
     <p id="figs"></p>
     <p id="real"></p>
-    <div id="go"><button id="start" type="button"><b>Start walking</b><small>Loading the mountains</small></button><progress id="bar" max="1" value="0" aria-label="Loading the trek"></progress><button id="pickmap" type="button" hidden>3D map</button><button id="pickplace" type="button" hidden>Go to a place</button><button id="pickready" type="button">Compare treks</button></div>
-    <p id="fail" hidden></p>
+    <div id="go"><div id="fail" hidden><p id="failtext" role="alert"></p><button id="again" type="button" hidden>Try again</button><a id="failread" href="manaslu-circuit/" hidden>Read about the trek</a></div><button id="start" type="button"><b>Start walking</b><small>Loading the mountains</small></button><progress id="bar" max="1" value="0" aria-label="Loading the trek"></progress><button id="pickmap" type="button" hidden>3D map</button><button id="pickplace" type="button" hidden>Go to a place</button><button id="pickready" type="button">Compare treks</button></div>
+    <noscript><p>The walk needs JavaScript, which is off in this browser. You can read about the treks without it: <a href="manaslu-circuit/">Manaslu Circuit</a>, <a href="annapurna-base-camp/">Annapurna Base Camp</a>, <a href="mardi-himal/">Mardi Himal</a> and <a href="everest-base-camp/">Everest Base Camp</a>.</p></noscript>
     <p id="foot"><a id="read" class="link" href="manaslu-circuit/">Read about Manaslu Circuit</a><button id="babout" type="button" class="link">What is real here</button><a class="link" href="https://utsabpant.com/">Made by Utsab Pant</a><button id="bunits" type="button" class="link">Show feet and miles</button></p>
   </div>
 </section>
@@ -186,6 +192,7 @@
   <p>What Maya says about height follows the <a href="https://himalayanrescue.org/health-problems" target="_blank" rel="noopener">Himalayan Rescue Association</a> and the <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener">CDC Yellow Book</a>. Customs follow the visitor code and leaflets of Nepal's National Trust for Nature Conservation, and the Rough Guide to Nepal. The custom about meat below Annapurna Base Camp is as trekking guides and Edwin Bernbaum's book Sacred Mountains of the World report it. The words are mine, in short, and nobody from these valleys has checked them yet.</p>
   <p>Letters: Khand and Mukta, SIL Open Font License.</p>
 </dialog>
-<script type="module" src="src/main.js"></script>
+<script nomodule>noApp();</script>
+<script type="module" src="src/main.js" onerror="noApp()"></script>
 </body>
 </html>
