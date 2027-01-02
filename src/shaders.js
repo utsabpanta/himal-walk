@@ -104,7 +104,7 @@ void main(){vec3 n=normalize(vN);vec4 t=texture(uNoise,vec2(vL.x+vL.z*.6,vL.y+vL
 // the path. aU = metres along, across (-1..1), half width, kind (0 path, 1 road)
 export const PATH_V = `
 layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aU;layout(location=5) in float aS;layout(location=6) in vec4 aC;layout(location=7) in vec4 aM;uniform mat4 uPV;uniform vec3 uOff;out vec3 vP,vN;out vec4 vU,vC,vM;out float vS;
-void main(){vP=aP+uOff;vN=aN;vU=aU;vS=aS;vC=aC;vM=aM;gl_Position=uPV*vec4(vP,1.);float w=gl_Position.w;gl_Position.z-=(.00002*w+.004)*smoothstep(5.,34.,w);}`;
+void main(){vP=aP+uOff;vN=aN;vU=aU;vS=aS;vC=aC;vM=aM;gl_Position=uPV*vec4(vP,1.);gl_Position.z-=.00002*gl_Position.w+.004;}`;
 export const PATH_F = COMMON + `
 in vec3 vP,vN;in vec4 vU,vC,vM;in float vS;uniform sampler2D uNoise,uGrit;uniform float uBold,uIce;uniform vec3 uTintP;out vec4 o;
 // boot prints: one after the other, left and right, more than one line of them

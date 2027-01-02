@@ -36,14 +36,17 @@ export function makeTrail(pack) {
   const closest = (x, z, ids, skip = false, o = {}) => { o.d = 1e9; for (const i of ids) { if (i >= n - 1 || (skip && spanAt[i] >= 0 && spanAt[i + 1] >= 0)) continue; const a = i * 3, ax = S[a], az = S[a + 1], bx = S[a + 3] - ax, bz = S[a + 4] - az, t = Math.min(1, Math.max(0, ((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1))), d = Math.hypot(x - ax - bx * t, z - az - bz * t); if (d < o.d) { o.d = d; o.s = (i + t) * step; o.y = S[a + 2] + (S[a + 5] - S[a + 2]) * t; o.road = road[i]; } } return o; };
   const half = (r) => (r ? 1.7 : .72);
   // ground with the path's own level ledge cut into it. off = ground at the path itself, so slopes keep their shape
-  const o1 = {}; const ground = (x, z, ids, detail = 1) => {
-    let y = pack.height(x, z); const c = closest(x, z, ids, true, o1); let k = 0;
-    if (c.d < 90) { let w = 0, r = 0; for (const i of ids) { if (spanAt[i] >= 0) continue; const a = i * 3, d2 = (x - S[a]) ** 2 + (z - S[a + 1]) ** 2, q = Math.exp(-d2 / 180) + 1e-7 / (1 + d2); w += q; r += q * (S[a + 2] - gy(i)); } const dy = w ? r / w : 0, reach = Math.min(80, 14 + Math.abs(dy) * 3); y += dy * (1 - smooth(0, reach, c.d)); const h = half(c.road); k = 1 - smooth(h + .85, h + 3.6 + (c.road ? 1.2 : 0), c.d); }
+  const o1 = {}, o2 = {}; const ground = (x, z, ids, detail = 1) => {
+    let y = pack.height(x, z); const c = closest(x, z, ids, true, o1); let k = 0, h = .72;
+    if (c.d < 90) { let w = 0, r = 0; for (const i of ids) { if (spanAt[i] >= 0) continue; const a = i * 3, d2 = (x - S[a]) ** 2 + (z - S[a + 1]) ** 2, q = Math.exp(-d2 / 180) + 1e-7 / (1 + d2); w += q; r += q * (S[a + 2] - gy(i)); } const dy = w ? r / w : 0, reach = Math.min(80, 14 + Math.abs(dy) * 3); y += dy * (1 - smooth(0, reach, c.d)); h = half(c.road); k = 1 - smooth(h + .85, h + 3.6 + (c.road ? 1.2 : 0), c.d); }
     if (detail) { const m = (1 - k) * smooth(200, 120, c.d) * detail; if (m > 0) y += ((noise(x * .11, z * .11) - .5) * 1.5 + (noise(x * .37 + 9, z * .37) - .5) * .5) * m * smooth(.8, 7, c.d); }
-    return k > 0 ? y + (c.y - .06 - y) * k : y;
+    // under the middle of the path the ground lies a little lower, so that it never comes through where a flat piece meets a stair
+    return k > 0 ? y + (at(c.s, o2).y - .06 - .15 * (1 - smooth(h * .35, h * 1.25, c.d)) - y) * k : y;
   };
+  // the ground is drawn in squares, and a square can still stand above a kink in the path: press its corners down there. h holds m by m heights, s apart, from x0, z0
+  const press = (h, m, x0, z0, s, ids) => { const o = {}; for (let r = 0; r < 3; r++) { let none = true; for (const i of ids) for (let k = 0; k < 4; k++) { const w = Math.min(length, (i + k / 4) * step); at(w, o); if (o.span >= 0 || o.x < x0 - 1 || o.z < z0 - 1 || o.x > x0 + (m - 1) * s + 1 || o.z > z0 + (m - 1) * s + 1) continue; const H = heading(w, 1.5), y = foot(w, o).y - .02, c = Math.cos(H), d = Math.sin(H), wide = o.road ? 1.2 : .6; for (let e = -1; e <= 1; e++) { const u = (o.x + c * e * wide - x0) / s, v = (o.z + d * e * wide - z0) / s, a = Math.floor(u), b = Math.floor(v); if (a < 0 || b < 0 || a > m - 2 || b > m - 2) continue; const p = u - a, q = v - b, j = b * m + a, low = p + q < 1, T = low ? [j, 1 - p - q, j + 1, p, j + m, q] : [j + m + 1, p + q - 1, j + m, 1 - p, j + 1, 1 - q], over = h[T[0]] * T[1] + h[T[2]] * T[3] + h[T[4]] * T[5] - y; if (over <= 0) continue; none = false; const f = (over + .01) / (T[1] ** 2 + T[3] ** 2 + T[5] ** 2); for (let g = 0; g < 6; g += 2) h[T[g]] -= f * T[g + 1]; } } if (none) break; } };
   const gcache = new Float32Array(n).fill(NaN), gy = (i) => (Number.isNaN(gcache[i]) ? (gcache[i] = pack.height(S[i * 3], S[i * 3 + 1])) : gcache[i]);
-  return { length, step, n, S, at, foot, tread, stair, feet, heading, grade, near, closest, ground, spans, spanAt, half };
+  return { length, step, n, S, at, foot, tread, stair, feet, heading, grade, near, closest, ground, press, spans, spanAt, half };
 }
 // Walking time from slope (Tobler's hiking function, slowed a little for a loaded trekker and for thin air)
 export const paceAt = (grade, y) => 6 * Math.exp(-3.5 * Math.abs(grade + .05)) * .72 * (1 - Math.max(0, y - 3000) / 9000) / 3.6;       // metres a second
