@@ -1,6 +1,8 @@
 """Makes the folder that a normal website serves: python3 site.py OUT https://address/ picture.jpg
-Adds the page's address, a description and a sharing picture, and stamps every file it loads with its content,
-so that a returning visitor never mixes old files with new ones."""
+Adds the page's address, a description and a sharing picture, and puts the program and its look in a folder named after their content,
+a/<stamp>/, so that a returning visitor never mixes old files with new ones. A stamp behind a question mark isn't enough for that: the server
+ignores it, and hands today's file to yesterday's page. The plain names, src/main.js and app.css, stay too. A page that is kept somewhere
+while the site changes finds its own folder gone, and falls back to them. Fonts have one address for the whole site: give a changed font a new name."""
 import sys,re,os,shutil,hashlib
 src=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); out,url,pic=sys.argv[1:4]; assert url.startswith('https://') and url.endswith('/')
 read=lambda p:open(os.path.join(src,p),'rb').read(); tag=lambda b:hashlib.sha256(b).hexdigest()[:8]; done={}
@@ -15,7 +17,11 @@ def js(name):                                   # dependencies first, so a file'
     t=read(p).decode(); t=re.sub(r"from '\./([\w-]+\.js)'",lambda m:f"from './{m.group(1)}?v={js(m.group(1))}'",t)
     t=re.sub(r"'(treks/[\w-]+\.pack)'",lambda m:f"'{m.group(1)}?v={done[m.group(1)]}'",t); put(p,t.encode()); return done[p]
 js('main.js'); left=set(f for f in os.listdir(os.path.join(src,'src')))-set(p[4:] for p in done if p.startswith('src/')); assert not left,left
-css=re.sub(r'url\((fonts/[\w-]+\.woff2)\)',lambda m:f'url({m.group(1)}?v={done[m.group(1)]})',read('app.css').decode()); put('app.css',css.encode())
+css=read('app.css').decode(); put('app.css',css.encode())
+plain=lambda f:re.sub(r"'(treks/[\w-]+\.pack)'",lambda m:f"'{m.group(1)}?v={done[m.group(1)]}'",read('src/'+f).decode()).encode()
+own={f:plain(f) for f in sorted(os.listdir(os.path.join(src,'src')))}; own['app.css']=css.replace('url(fonts/','url(../../fonts/').encode()
+a='a/'+tag(b''.join(k.encode()+v for k,v in own.items())); shutil.rmtree(os.path.join(out,'a'),ignore_errors=True)
+for f,b in own.items(): put(f'{a}/{f}',b)
 t=read('index.html').decode(); name='Himal Walk: trekking in Nepal'
 say='Walk to Everest Base Camp, Annapurna Base Camp or Mardi Himal, or around the Manaslu Circuit, in your browser, in 3D, along the real mapped path and the real shape of the Himalaya.'
 head=f'''<meta name="description" content="{say}">
@@ -24,5 +30,5 @@ head=f'''<meta name="description" content="{say}">
 <meta property="og:image" content="{url}picture.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A trekker on the trail below snow mountains, with the words Himal Walk.">
 <meta name="twitter:card" content="summary_large_image">'''
 t,n=re.subn(r'<meta name="claude:search"[^>]*>',lambda m:head,t); assert n==1
-for a,b in (('href="app.css"',f'href="app.css?v={done["app.css"]}"'),('src="src/main.js"',f'src="src/main.js?v={done["src/main.js"]}"')): assert t.count(a)==1; t=t.replace(a,b)
+for k,b in (('href="app.css"',f"""href="{a}/app.css" onerror="this.onerror=null;this.href='app.css'\""""),('src="src/main.js"',f"""src="{a}/main.js" onerror="import('./src/main.js')\"""")): assert t.count(k)==1; t=t.replace(k,b)
 put('index.html',t.encode()); print(len(done),'files',sum(os.path.getsize(os.path.join(out,p)) for p in done)//1000,'kB')
