@@ -31,12 +31,12 @@ The app uses no libraries while it runs, and no build step. Please keep it that 
 - **Say what is real.** Anything made up is called made up, in the app.
 - **Real businesses stay neutral.** Every lodge has the same signboard and the same card. None is called open, good or recommended.
 - **Safety has a source.** Advice on altitude, permits and danger names an official or medical source and the day it was read. No doses of medicine, ever.
-- **Respect.** No religious dances, no caricatures, no dancing where people get ready for a dangerous day. If people from a place ask for a change to how it is shown, they come first.
+- **Respect.** No religious dances, no caricatures, and nothing about how people here behave unless a source or someone from there says so. If people from a place ask for a change to how it is shown, they come first.
 - **Privacy.** No cookies, no trackers, no accounts. Progress stays on the visitor's device.
 - **Be kind.** Talk to others here as you would in a lodge dining room. Comments that demean people are removed.
 
 ## Whose work is whose
 
-Only send what you made yourself or may pass on, and name the source of any data, font, picture or sound. What is in this repository, and on which terms, is in [NOTICE.md](NOTICE.md).
+What you send is published under the [MIT licence](LICENSE), like the rest of the code, and by sending it you agree to that. Only send what you made yourself or may pass on, and name the source of any data, font, picture or sound. What is in this repository, and on which terms, is in [NOTICE.md](NOTICE.md).
 
 To report a security problem, use "Report a vulnerability" on the repository's Security tab if it is there. Otherwise open an issue that says only that you found one, without the details.

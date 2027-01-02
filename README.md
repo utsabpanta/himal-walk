@@ -8,7 +8,7 @@ Four treks, 336 tea houses from public maps, a made-up tea house to dance in, a 
 
 Himal (हिमाल) is Nepali for a mountain that keeps its snow. Saved progress is stored under the app's first name, Kora, so please keep those names in the code.
 
-**Want to help?** You don't need to write code. [CONTRIBUTING.md](CONTRIBUTING.md) is for guides, lodge owners, Nepali speakers and coders. The code has no licence yet, and the map data and letters have their own: see [NOTICE.md](NOTICE.md).
+**Want to help?** You don't need to write code. [CONTRIBUTING.md](CONTRIBUTING.md) is for guides, lodge owners, Nepali speakers and coders. The code is under the [MIT licence](LICENSE). The map data and letters keep their own terms: see [NOTICE.md](NOTICE.md).
 
 ## Run it on your computer
 
@@ -44,7 +44,7 @@ The path, rivers, villages, building footprints, bridges and peaks come from Ope
 
 `src/lodges.js` holds 336 lodges and hotels within 300 m of the four paths, from OpenStreetMap building names and the places layer of Overture Maps (release 2026-12-16): 25 on the Manaslu Circuit, 88 on the way to Annapurna Base Camp, 28 on Mardi Himal and 195 on the way to Everest Base Camp. `tools/lodges.py` makes it. The records are far from complete and some are out of date, so the app says that a lodge may have closed or moved, never that it is open or good, and every lodge has the same signboard and the same card. Please keep it that way: these are real businesses.
 
-The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`) is made up and stands for no real lodge. It never opens from a real lodge's card. The dances are made up in the spirit of the hill dances and of shyabru, the Sherpa line dance; nobody who dances them has checked them yet. The tunes are made by rules and copy no song. There is no dancing at the last lodges before the passes and base camps, and no religious dance anywhere.
+The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`) is made up and stands for no real lodge. It never opens from a real lodge's card. The dances are made up in the spirit of the hill dances and of shyabru, the Sherpa line dance; nobody who dances them has checked them yet. The tunes are made by rules and copy no song. There is a dance at every height, and no religious dance anywhere.
 
 ## The guide
 
@@ -79,7 +79,7 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 - `src/guide.js`: what the guide says, when, and from which source
 - `src/advice.js`: the comparison of the treks and the notes for a real trip
 - `pages/`, `tools/pages.mjs`: the words, pictures and look of the trek pages
-- `src/audio.js`: wind, water, steps and birds, made from numbers
+- `src/audio.js`: wind, water, steps and birds, made from numbers. `tests/sound.test.mjs` listens to them the way a phone's small speaker would
 - `src/map.js`: the camera of the 3D map
 - `src/count.js`: counting visits, off for now
 - `src/gl.js`: small helpers for WebGL
@@ -99,10 +99,10 @@ The tools need Python with numpy, scipy, rasterio, shapely, pyproj, pyarrow and 
 
 ## Tests
 
-You need Node 22. Three tests need nothing more, and the site only goes live when they pass:
+You need Node 22. Four tests need nothing more, and the site only goes live when they pass:
 
 ```sh
-node tests/data.test.mjs && node tests/gait.test.mjs && node tests/pages.test.mjs
+node tests/data.test.mjs && node tests/gait.test.mjs && node tests/sound.test.mjs && node tests/pages.test.mjs
 ```
 
 The rest drive the whole page and draw in 3D off screen. On Linux with Xvfb (`sudo apt-get install xvfb`):

@@ -1,11 +1,11 @@
 // The treks this app knows. To add one: make its pack with tools/build_trek.py and describe its days here.
-// moods: what an evening in the made-up tea house is like, up to each metre of the path. hill and line are two kinds of dance; quiet is for the highest lodges, where people rest and sleep early.
+// moods: what an evening in the made-up tea house is like, up to each metre of the path. hill and line are two kinds of dance, and there is one at every height. Say nothing here about how people behave without a source.
 // beasts: where mule trains and yaks walk. rest: where real trekkers stay a second night. ready: what to know before a real trip, with the day it was checked.
 const SICK = 'Headache, feeling sick, dizzy or very tired? Don\'t go higher to sleep. If it gets worse, go down, and never alone.'; export { SICK };
 export const TREKS = [{
   id: 'manaslu', page: 'manaslu-circuit', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', length: 121631, brief: 'over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
   find: 'Larkya La', done: 'over Larkya La', highStyle: true, beasts: [[1500, 74000, 'mule'], [74000, 82000, 'yak'], [99000, 121000, 'mule']],
-  moods: [[49000, 'hill', 'Most people along this part of the valley are Gurung.'], [79500, 'line', 'The people of Lho, Samagaon and Samdo are Nubri, with a language of their own and close ties to Tibet.'], [90000, 'quiet', 'The night before the pass is short, so everyone turns in early.'], [122000, 'hill', 'The pass is behind you, and the guides and porters are in the mood to dance.']],
+  moods: [[33000, 'hill', 'Many of the villages in this part of the valley are Gurung.'], [49000, 'line', 'Deng, Bihi and Ghap are in Kutang, where people have a language of their own.'], [75000, 'line', 'The people of Lho and Samagaon are Nubri, with a language of their own and close ties to Tibet.'], [79500, 'line', 'Many families in Samdo came over the border from Tibet around 1960.'], [90000, 'line', 'The pass is tomorrow. Dance as much as you like, and leave yourself some sleep.'], [122000, 'hill', 'The pass is behind you, and that calls for a dance.']],
   inns: 'A count from 2018 found 127 hotels in the whole Manaslu Conservation Area, so most of them are not on the map. Floods on 11 October 2026 destroyed some hotels low in the valley, so records there may be out of date.', flood: 32000,
   rest: { Samagaon: 'Real trekkers sleep two nights here to get used to the height.' },
   ready: { real: 'A real trip adds rest days.', trip: 'One trekking company plans 14 days of walking, with about 11 hours for the pass.', permit: 'This is a restricted area. You need a permit, a registered trekking agency and a licensed guide. Since March 2026 one person alone can get the permit, but still with a guide.', warn: ['The pass day is far longer than it looks here: the app leaves out breaks, snow and wind.', 'Floods on 11 October 2026 damaged the lower trail. Trekkers were back from 16 October, but ask what is open.'] },
@@ -34,7 +34,7 @@ export const TREKS = [{
 }, {
   id: 'annapurna', page: 'annapurna-base-camp', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', length: 59056, brief: 'by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
   find: 'Poon Hill', done: 'up to base camp', highStyle: false, beasts: [[1500, 37500, 'mule']],
-  moods: [[16000, 'hill', 'Ulleri is a Magar village, and the evening belongs to the hills.'], [32000, 'hill', 'The villages on this ridge are mostly Magar.'], [39500, 'hill', 'Chhomrong is a Gurung village.'], [60000, 'quiet', 'Above Chhomrong there are only lodges, and the valley is held sacred. Evenings are quiet.']],
+  moods: [[16000, 'hill', 'Ulleri is a Magar village.'], [32000, 'hill', 'Many of the villages on this ridge are Magar.'], [39500, 'hill', 'Chhomrong is a Gurung village.'], [60000, 'hill', 'You\'re high up between the big mountains now. Come in and get warm.']],
   inns: 'Officials counted 1,413 hotels in the whole Annapurna Conservation Area in 2026, so many along here are not on the map.', rest: {},
   ready: { real: 'A real trip adds the walk back.', trip: 'Most walking days take five to seven hours with stops.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['Snow slides can cross the path between Deurali and Machhapuchhre Base Camp. One in January 2020 killed seven people. After heavy snow, wait, and ask at the lodge before you go on.', 'The last night is almost 950 m higher than the one before, which is a lot in one day.'] },
   cover: { s: 57600, face: -95, hour: 6.9, up: 3, tilt: .2, tall: .1 },
@@ -60,8 +60,8 @@ export const TREKS = [{
   },
 }, {
   id: 'mardi', page: 'mardi-himal', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', length: 26982, brief: 'up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
-  find: 'High Camp', done: 'up to base camp', highStyle: false, beasts: [[1200, 17000, 'mule']], after: 'Nobody sleeps up here. Trekkers go back down to High Camp or lower.',
-  moods: [[15500, 'hill', 'The villages below the ridge are a mix of hill peoples, many of them Gurung.'], [27000, 'quiet', 'Up on the ridge there are only lodges, and most people leave before dawn.']],
+  find: 'High Camp', done: 'up to base camp', highStyle: false, beasts: [[1200, 17000, 'mule']], after: 'Trekkers go back down to High Camp or lower for the night.',
+  moods: [[15500, 'hill', 'The villages below the ridge are a mix of hill peoples, many of them Gurung.'], [27000, 'hill', 'You\'re up on the ridge now. The stove is hot and there\'s room on the floor.']],
   inns: 'Officials counted 103 hotels on public land along the Mardi route in 2026, so most of them are not on the map.', rest: {},
   ready: { real: 'A real trip adds the walk back.', trip: 'People go back down the same day to sleep at High Camp or lower.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['The ridge above High Camp is open to wind, cloud and snow. Start early and turn back if it closes in.'] },
   cover: { s: 22900, face: 40, hour: 7.1, up: 3, tilt: .2, tall: .1 },
@@ -84,7 +84,7 @@ export const TREKS = [{
 }, {
   id: 'everest', page: 'everest-base-camp', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', length: 57327, brief: 'by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
   find: 'Namche Bazaar', done: 'up to base camp', highStyle: 'stone', beasts: [[1000, 17000, 'mule'], [17000, 49500, 'yak']], after: 'Trekkers don\'t sleep here. They walk back to Gorak Shep for the night.',
-  moods: [[25500, 'line', 'This is Sherpa country.'], [29500, 'quiet', 'The monastery is close by, so the evening is a quiet one.'], [41000, 'line', 'This is Sherpa country, and high enough to take the dance slowly.'], [58000, 'quiet', 'At this height people drink tea, talk softly and sleep early.']],
+  moods: [[25500, 'line', 'This is Sherpa country.'], [29500, 'line', 'Tengboche monastery is close by.'], [41000, 'line', 'This is Sherpa country. The air is thin for a visitor, so dance at your own pace.'], [58000, 'line', 'You\'re very high up. Dance as long as you like, and sit down when you\'re out of breath.']],
   inns: 'The Khumbu municipality counted its lodges in 2025. Its number stands next to ours, where it has one.', counted: { Lukla: 39, Phakding: 24, Benkar: 6, Monjo: 8, Jorsale: 12, 'Namche Bazaar': 55, Tengboche: 6, Deboche: 3, Pangboche: 8, Shomare: 5, Dingboche: 10, Thukla: 1, Lobuche: 9, 'Gorak Shep': 5 },
   rest: { 'Namche Bazaar': 'Real trekkers sleep two nights here to get used to the height.', Dingboche: 'Real trekkers sleep two nights here too.' },
   ready: { real: 'A real trip adds two or more rest days and the walk back.', trip: 'Most people stop a second night at Namche and again at Dingboche.', permit: 'You need an entry permit for Sagarmatha National Park and one from the Khumbu municipality. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['In spring and autumn the Himalayan Rescue Association gives a daily talk on altitude sickness at 3 pm in Pheriche.', 'The walk to base camp and the climb of Kala Patthar are usually split over two days.'] },
@@ -99,7 +99,7 @@ export const TREKS = [{
     { to: 'Everest Base Camp', leave: 4.5, note: 'Up Kala Patthar in the dark for sunrise on Everest, back down, then along the glacier to base camp.' },
   ],
   stories: {
-    Lukla: 'Most trekkers fly in here. The runway is only 527 m long and runs uphill. It was built in 1964 under Edmund Hillary. The story goes that Sherpas danced on it to stamp it flat.',
+    Lukla: 'Most trekkers fly in here. The runway is only 527 m long and runs uphill. Sherpas sold the land and helped to build it in 1964, in a project led by Edmund Hillary. Today the airport carries his name and Tenzing Norgay\'s.',
     'Namche Bazaar': 'The main town of the Khumbu, set in a bowl on the hillside. Real trekkers stop here for an extra day to get used to the height.',
     Tengboche: 'The monastery was founded in 1916. It was rebuilt after an earthquake in 1934 and again after a fire in 1989.',
     Thukla: 'The climb from here ends among stone memorials to people who died on Everest and the peaks around it, many of them Sherpas. Trekkers walk through quietly.',

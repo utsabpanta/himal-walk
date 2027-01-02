@@ -23,8 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # These two need no packages. The page tests need 3D drawing: run `npm test` before a push.
-      - run: node tests/data.test.mjs && node tests/gait.test.mjs && node tests/pages.test.mjs
+      # These need no packages. The page tests need 3D drawing: run `npm test` before a push.
+      - run: node tests/data.test.mjs && node tests/gait.test.mjs && node tests/sound.test.mjs && node tests/pages.test.mjs
       - run: python3 tools/site.py _site https://utsabpant.com/himal-walk/ picture.jpg
       - run: node tools/pages.mjs _site https://utsabpant.com/himal-walk/
       - uses: actions/upload-pages-artifact@v3
