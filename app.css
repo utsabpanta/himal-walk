@@ -59,3 +59,6 @@ body.bare #hud>*{visibility:hidden}body.bare #hud *{pointer-events:none!importan
 #note :focus-visible,#spot :focus-visible,[aria-checked=true]:focus-visible{outline-color:#4a101b}#paces :focus-visible,#mapctl :focus-visible{outline-offset:-5px}
 @media(max-width:640px){#tealeave{padding:4px 12px;font-size:16px}#teaname{font-size:22px}#tearow button{padding:4px 12px;font-size:17px}#tjoin,#tbeat{font-size:19px!important}}
 @media(max-height:480px){#teasay{font-size:15px;padding:6px 12px}#tearow button{min-height:46px}#teanote{display:none}}
+/* a story note is small on a phone, waits under the open menu, and stays away while the view is clear; one that needs an answer still shows */
+@media(max-width:640px){#note{font-size:15px;line-height:1.35;padding:10px 12px}#note:not(:has(#notego:not([hidden]),#notetea:not([hidden]))){flex-wrap:nowrap;align-items:flex-start}#note:not(:has(#notego:not([hidden]),#notetea:not([hidden]))) p{flex:1 1 0}}
+body:has(#tools.open) #note{visibility:hidden}body.bare #note:not(:has(#notego:not([hidden]),#notetea:not([hidden]))){display:none}
