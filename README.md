@@ -85,7 +85,9 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 
 - `src/treks.js`: the list of treks and their walking days
 - `src/pack.js`: opens a trek file and answers "how high is the ground here?"
-- `src/trail.js`: the path, and the ledge it cuts in the ground
+- `src/trail.js`: the path, its short steep flights and stone steps, and the ledge it cuts in the ground
+- `src/surface.js`: what each stretch of path is made of, and how much of it is stone stairs. [docs/trail-surface.md](docs/trail-surface.md) says why, stretch by stretch
+- `src/underfoot.js`: how each of those ten kinds looks, sounds and how wide it is
 - `src/world.js`, `src/shaders.js`, `src/plants.js`, `src/day.js`: the drawing, in WebGL 2 with no libraries
 - `src/trekker.js`: the walker's body, clothes and gait
 - `src/animals.js`: mules and yaks, and how they walk
@@ -150,6 +152,7 @@ They take about ten minutes. Run only what your change touches:
 | --- | --- |
 | `src/treks.js`, `src/advice.js`, `src/lodges.js`, a trek file | `node tests/data.test.mjs`, then `node tests/pages.test.mjs` |
 | `pages/`, `tools/site.py`, `tools/pages.mjs`, `src/count.js` | `node tests/pages.test.mjs` |
+| `src/surface.js`, `src/underfoot.js`, `src/trail.js` | `node tests/data.test.mjs`, `xvfb-run -a node tests/walk.test.mjs` |
 | `src/trekker.js`, `src/animals.js` | `node tests/gait.test.mjs`, `xvfb-run -a node tests/walk.test.mjs` |
 | `src/audio.js`, `src/music.js` | `node tests/sound.test.mjs`, `xvfb-run -a node tests/page.test.mjs sound` |
 | `src/guide.js` | `xvfb-run -a node tests/page.test.mjs guide everest` (or another trek) |

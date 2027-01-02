@@ -1,4 +1,5 @@
 // The path itself: where you are after s metres, how wide it is, and the ground shaped around it.
+import { underfoot, RISE, CELL } from './underfoot.js';
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 export { smooth };
 export const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -12,12 +13,19 @@ export function makeTrail(pack) {
   const cat = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
   // softened copy of the line, so corners between mapped points turn like a path does
   const S = new Float32Array(P); for (let r = 0; r < 2; r++) { const q = S.slice(); for (let i = 1; i < n - 1; i++) for (let c = 0; c < 2; c++) S[i * 3 + c] = (q[i * 3 - 3 + c] + 2 * q[i * 3 + c] + q[i * 3 + 3 + c]) / 4; }
+  // the mapped heights are evened out over about 80 m, and a real climb is not even: short flights and steep bits, then a few easier metres. Every 15 m the height is the mapped one again, so the climb stays what it is
+  const feet = underfoot(pack.head.id), stair = new Uint8Array(n), near0 = new Map(), nk = (i) => Math.round(S[i * 3] / 12) * 65536 + Math.round(S[i * 3 + 1] / 12); for (let i = 0; i < n; i++) { const k = nk(i), q = near0.get(k); if (q) { q[0] = Math.min(q[0], i); q[1] = Math.max(q[1], i); } else near0.set(k, [i, i]); } const twice = (i) => { for (const a of [-1, 0, 1]) for (const b of [-65536, 0, 65536]) { const q = near0.get(nk(i) + a + b); if (q && (i - q[0] > 14 || q[1] - i > 14)) return true; } return false; };
+  for (let i = CELL; i < n - 2 * CELL; i += CELL) { const D = S[(i + CELL) * 3 + 2] - S[i * 3 + 2], g = Math.abs(D) / (CELL * step), v = feet.steps((i + CELL / 2) * step); let free = g > .09 && !twice(i) && !twice(i + CELL); for (let q = i - 2; free && q <= i + CELL + 2; q++) if (spanAt[q] >= 0) free = false; if (!free) continue; const up = v > .02 && hash(i, 77) < v * 1.1, k = up ? 1.36 : 1.16, first = hash(i, 78) < .5, l = 3 - 2 * k; S[(i + 1) * 3 + 2] += ((first ? k : l) - 1) / 3 * D; S[(i + 2) * 3 + 2] += ((first ? 2 * k : l + k) - 2) / 3 * D; if (up) { stair[first ? i : i + 1] = 1; stair[first ? i + 1 : i + 2] = 1; } }
+  // where the trek comes back along its own path, both ways share one height, so your boots are on it whichever way you walk
+  { const grid = new Map(), K = (x, z) => Math.floor(x / 8) * 65536 + Math.floor(z / 8); for (let i = 0; i < n; i++) { const a = i * 3, x = S[a], z = S[a + 1]; let d0 = 6.5, y0 = 0; for (const p of [-1, 0, 1]) for (const q of [-1, 0, 1]) for (const j of grid.get(K(x + p * 8, z + q * 8)) || []) { if (i - j < 15) continue; const b = j * 3, ux = S[b + 3] - S[b], uz = S[b + 4] - S[b + 1], k = Math.min(1, Math.max(0, ((x - S[b]) * ux + (z - S[b + 1]) * uz) / (ux * ux + uz * uz || 1))), d = Math.hypot(x - S[b] - ux * k, z - S[b + 1] - uz * k); if (d < d0) { d0 = d; y0 = S[b + 2] + (S[b + 5] - S[b + 2]) * k; } } if (d0 < 6.5 && spanAt[i] < 0) S[a + 2] += (y0 - S[a + 2]) * (1 - smooth(2.5, 6.5, d0)); const k = K(x, z); if (grid.has(k)) grid.get(k).push(i); else grid.set(k, [i]); } }
   const at = (s, o = {}) => {
     s = Math.min(length - .01, Math.max(0, s)); const i = Math.floor(s / step), t = s / step - i, a = Math.max(0, i - 1) * 3, b = i * 3, c = Math.min(n - 1, i + 1) * 3, d = Math.min(n - 1, i + 2) * 3;
     o.x = cat(S[a], S[b], S[c], S[d], t); o.z = cat(S[a + 1], S[b + 1], S[c + 1], S[d + 1], t); o.y = cat(S[a + 2], S[b + 2], S[c + 2], S[d + 2], t); o.span = spanAt[i] >= 0 && spanAt[Math.min(n - 1, i + 1)] >= 0 ? spanAt[i] : -1; o.road = road[i];
     if (o.span >= 0) { const B = spans[o.span], u = (s - B.a) / B.len, y0 = S[B.a / step * 3 + 2], y1 = S[Math.min(n - 1, B.b / step) * 3 + 2]; o.y = y0 + (y1 - y0) * u - 4 * u * (1 - u) * Math.min(5, B.len * .045); }
     return o;
   };
+  // the height of the tread under you, where there are stone steps: one every 17 cm of climb
+  const tread = (s, y) => (stair[Math.min(n - 1, Math.max(0, Math.floor(s / step)))] ? (Math.floor(y / RISE) + .5) * RISE + .04 : y), foot = (s, o = {}) => { at(s, o); if (o.span < 0) o.y = tread(Math.min(length, Math.max(0, s)), o.y); return o; };
   const A = {}, B = {}; const heading = (s, d = 3) => { at(s - d, A); at(s + d, B); return Math.atan2(B.x - A.x, -(B.z - A.z)); };      // 0 is north, turning clockwise
   const grade = (s, d = 12) => { at(s - d, A); at(s + d, B); return (B.y - A.y) / (2 * d); };
   // look-up of nearby path points
@@ -35,7 +43,7 @@ export function makeTrail(pack) {
     return k > 0 ? y + (c.y - .06 - y) * k : y;
   };
   const gcache = new Float32Array(n).fill(NaN), gy = (i) => (Number.isNaN(gcache[i]) ? (gcache[i] = pack.height(S[i * 3], S[i * 3 + 1])) : gcache[i]);
-  return { length, step, n, S, at, heading, grade, near, closest, ground, spans, spanAt, half };
+  return { length, step, n, S, at, foot, tread, stair, feet, heading, grade, near, closest, ground, spans, spanAt, half };
 }
 // Walking time from slope (Tobler's hiking function, slowed a little for a loaded trekker and for thin air)
 export const paceAt = (grade, y) => 6 * Math.exp(-3.5 * Math.abs(grade + .05)) * .72 * (1 - Math.max(0, y - 3000) / 9000) / 3.6;       // metres a second

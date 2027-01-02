@@ -30,5 +30,5 @@ head=f'''<meta name="description" content="{say}">
 <meta property="og:image" content="{url}picture.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A trekker on the trail below snow mountains, with the words Himal Walk.">
 <meta name="twitter:card" content="summary_large_image">'''
 t,n=re.subn(r'<meta name="claude:search"[^>]*>',lambda m:head,t); assert n==1
-for k,b in (('href="app.css"',f"""href="{a}/app.css" onerror="this.onerror=null;this.href='app.css'\""""),('src="src/main.js"',f"""src="{a}/main.js" onerror="import('./src/main.js')\"""")): assert t.count(k)==1; t=t.replace(k,b)
+for k,b in (('href="app.css"',f"""href="{a}/app.css" onerror="this.onerror=null;this.href='app.css'\""""),('src="src/main.js" onerror="noApp()"',f"""src="{a}/main.js" onerror="import('./src/main.js').catch(noApp)\"""")): assert t.count(k)==1; t=t.replace(k,b)
 put('index.html',t.encode()); print(len(done),'files',sum(os.path.getsize(os.path.join(out,p)) for p in done)//1000,'kB')
