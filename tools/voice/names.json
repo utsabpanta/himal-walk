@@ -1,0 +1,630 @@
+{
+ "Sagarmatha": {
+  "say": "sʌɡʌɾmˈɑːtʰɑː",
+  "deva": "सगरमाथा",
+  "sure": true,
+  "from": "Wikipedia, Mount Everest: [sʌɡʌrmatʰa]"
+ },
+ "Pokhara": {
+  "say": "pˈoːkʰʌɾɑː",
+  "deva": "पोखरा",
+  "sure": true,
+  "from": "Wikipedia, Pokhara: [ˈpokʰʌɾa]"
+ },
+ "tashi delek": {
+  "say": "ʧˈɑːʃi dˈeːlek",
+  "sure": true,
+  "from": "Wikipedia, Tashi delek: [tʂáɕi tèle]. The k is often written and heard in Nepal as Maya says it, or hardly at all: ask a speaker"
+ },
+ "Manaslu": {
+  "say": "mʌnˈɑːsluː",
+  "deva": "मनास्लु",
+  "sure": true,
+  "from": "Wikipedia, Manaslu: /məˈnɑːsluː/"
+ },
+ "namaste": {
+  "say": "nʌmˈʌsteː",
+  "deva": "नमस्ते",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "dhanyabad": {
+  "say": "dʰˈʌnjʌbɑːd",
+  "deva": "धन्यवाद",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "bistari": {
+  "say": "bistˈɑːɾi",
+  "deva": "बिस्तारी",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "didi": {
+  "say": "dˈidi",
+  "deva": "दिदी",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "dai": {
+  "say": "dˈɑːi",
+  "deva": "दाइ",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "himal": {
+  "say": "himˈɑːl",
+  "deva": "हिमाल",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "khola": {
+  "say": "kʰˈoːlɑː",
+  "deva": "खोला",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "danda": {
+  "say": "ɖˈɑːnɖɑː",
+  "deva": "डाँडा",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "doko": {
+  "say": "ɖˈoːkoː",
+  "deva": "डोको",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "namlo": {
+  "say": "nˈɑːmloː",
+  "deva": "नाम्लो",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "jutho": {
+  "say": "ʤˈuʈʰoː",
+  "deva": "जुठो",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "dal bhat": {
+  "say": "dˈɑːl bʰˈɑːt",
+  "deva": "दालभात",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Annapurna": {
+  "say": "ʌnːʌpˈuɾnɑː",
+  "deva": "अन्नपूर्णा",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Dhaulagiri": {
+  "say": "dʰˌWlɑːɡˈiɾi",
+  "deva": "धौलागिरी",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Machhapuchhre": {
+  "say": "mˌɑːʧʰɑːpˈuʧʧʰɾeː",
+  "deva": "माछापुच्छ्रे",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Gurung": {
+  "say": "ɡˈuɾuŋ",
+  "deva": "गुरुङ",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Magar": {
+  "say": "mˈʌɡʌɾ",
+  "deva": "मगर",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Machha": {
+  "say": "mˈɑːʧʰɑː",
+  "deva": "माछा",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Badal": {
+  "say": "bˈɑːdʌl",
+  "deva": "बादल",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Kala Patthar": {
+  "say": "kˈɑːlɑː pˈʌttʰʌɾ",
+  "deva": "काला पत्थर",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Tatopani": {
+  "say": "tˈɑːtoːpˌɑːni",
+  "deva": "तातोपानी",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Nepal": {
+  "say": "neːpˈɑːl",
+  "deva": "नेपाल",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Nepali": {
+  "say": "neːpˈɑːli",
+  "deva": "नेपाली",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Mardi": {
+  "say": "mˈʌɾdi",
+  "deva": "मर्दी",
+  "sure": true,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology"
+ },
+ "Maya": {
+  "say": "mˈɑːjɑː",
+  "deva": "माया",
+  "sure": true,
+  "from": "माया, as in Nepali"
+ },
+ "Chomolungma": {
+  "say": "ʧˌoːmoːlˈʊŋmɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Samagaon": {
+  "say": "sˌɑːmɑːɡˈWn",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Dharmasala": {
+  "say": "dʰˌʌɾmʌsˈɑːlɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Dharapani": {
+  "say": "dʰˈɑːɾɑːpˌɑːni",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Larkya La": {
+  "say": "lˈɑːɾkjɑː lˈɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Larkya": {
+  "say": "lˈɑːɾkjɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Bimthang": {
+  "say": "bˈimtʰʌŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Namrung": {
+  "say": "nˈʌmɾuŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Samdo": {
+  "say": "sˈʌmdoː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Deng": {
+  "say": "ɖˈeːŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Jagat": {
+  "say": "ʤˈʌɡʌt",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Kyimolung": {
+  "say": "kˈimoːlʊŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "beyul": {
+  "say": "bˈeːjul",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "shagya": {
+  "say": "ʃˈɑːɡjɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pungyen": {
+  "say": "pˈuŋɡjen",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "gompa": {
+  "say": "ɡˈoːmpɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "chortens": {
+  "say": "ʧˈoːɾtɛnz",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Toshio Imanishi": {
+  "say": "tˈoːʃioː imanˈiʃi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Gyalzen Norbu": {
+  "say": "ɡjˈɑːlzen nˈoːɾbu",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Modi": {
+  "say": "mˈoːdi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Tikhedhunga": {
+  "say": "ʈˌikʰeːdʰˈuŋɡɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ulleri": {
+  "say": "ˈulːeːɾi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ghorepani": {
+  "say": "ɡʰˌoːɾeːpˈɑːni",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Poon Hill": {
+  "say": "pˈuːn hˈɪl",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Chhomrong": {
+  "say": "ʧʰˈoːmɾoːŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Tadapani": {
+  "say": "tˌɑːɖɑːpˈɑːni",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pojenhyam": {
+  "say": "poːʤˈenjʌm",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Baraha": {
+  "say": "bˈʌɾɑːhʌ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Deurali": {
+  "say": "dˈWɾɑːli",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Hinku": {
+  "say": "hˈiŋku",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Nayapul": {
+  "say": "nˌʌjɑːpˈul",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Annapurnas": {
+  "say": "ʌnːʌpˈuɾnɑːz",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Dablam": {
+  "say": "dˈʌblʌm",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Kande": {
+  "say": "kˈɑːnɖeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pittam": {
+  "say": "pˈiʈʌm",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Lukla": {
+  "say": "lˈuklɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Sherpa": {
+  "say": "ʃˈɛːpə",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Sherpas": {
+  "say": "ʃˈɛːpəz",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Phakding": {
+  "say": "pʰˈɑːkdiŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Namche Bazaar": {
+  "say": "nˈɑːmʧeː bəzˈɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Namche": {
+  "say": "nˈɑːmʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Khumjung": {
+  "say": "kʰˈumʤuŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Khumbila": {
+  "say": "kʰˈumbilɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Tengboche": {
+  "say": "tˈeːŋboːʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Dingboche": {
+  "say": "dˈiŋboːʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Lobuche": {
+  "say": "loːbˈuʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Gorak Shep": {
+  "say": "ɡˈoːɾʌk ʃˈep",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pheriche": {
+  "say": "pʰˈeːɾiʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Thukla": {
+  "say": "tʰˈuklɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Nuptse": {
+  "say": "nˈuptseː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Lhotse": {
+  "say": "lˈoːtseː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ama Dablam": {
+  "say": "ˈɑːmɑː dˈʌblʌm",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Cholatse": {
+  "say": "ʧoːlˈɑːtseː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Makalu": {
+  "say": "mˈʌkɑːlu",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Cho Oyu": {
+  "say": "ʧˈoː ojˈuː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pumori": {
+  "say": "pumˈoːɾi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Lamjung": {
+  "say": "lˈʌmʤuŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Himalchuli": {
+  "say": "himˌɑːlʧˈuli",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ngadi Chuli": {
+  "say": "ŋˈɑːdi ʧˈuli",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Chuli": {
+  "say": "ʧˈuli",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ganesh": {
+  "say": "ɡˈʌneːʃ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Nilgiri": {
+  "say": "nˈilɡiɾi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Hiunchuli": {
+  "say": "hjˌunʧˈuli",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Gangapurna": {
+  "say": "ɡˌʌŋɡɑːpˈuɾnɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Tilicho": {
+  "say": "tˈiliʧoː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Tukuche": {
+  "say": "tˈukuʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Thamserku": {
+  "say": "tʰʌmsˈeːɾku",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Kangtega": {
+  "say": "kˈʌŋteːɡɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Taboche": {
+  "say": "tˈɑːboːʧeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Kongde": {
+  "say": "kˈoːŋdeː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Imja": {
+  "say": "ˈimʤɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Mera": {
+  "say": "mˈeːɾɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Gorkha": {
+  "say": "ɡˈoːɾkʰɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Mahendra": {
+  "say": "mʌhˈeːndɾʌ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Rani": {
+  "say": "ɾˈɑːni",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Dongfang": {
+  "say": "dˈʊŋfɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Hongxing": {
+  "say": "hˈʊŋʃiŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Changzheng": {
+  "say": "ʧˈɑːŋʤʌŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Tongqiang": {
+  "say": "tˈʊŋʧjɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Xiangdong": {
+  "say": "ʃjˈɑːŋdʊŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Jiuda": {
+  "say": "ʤˈjoːdɑː",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Junmin": {
+  "say": "ʤˈunmin",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Qianjin": {
+  "say": "ʧjˈenʤin",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Shuguang": {
+  "say": "ʃˈuːɡwɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Jianshe": {
+  "say": "ʤjˈenʃʌ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Xiangyang": {
+  "say": "ʃjˈɑːŋjɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Guangming": {
+  "say": "ɡwˈɑːŋmiŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Siguang": {
+  "say": "sˈiːɡwɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Qiupusang": {
+  "say": "ʧjˈoːpusɑːŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Quemakung": {
+  "say": "ʧwˈeːmɑːkʊŋ",
+  "sure": false,
+  "from": "Not confirmed: read as pinyin"
+ },
+ "Everest": {
+  "say": "ˈɛvɹɪst",
+  "sure": true,
+  "from": "English"
+ }
+}

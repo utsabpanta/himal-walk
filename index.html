@@ -60,7 +60,8 @@
   </div>
 </div>
 
-<div id="guide" hidden><button id="guidetalk" type="button"><b>Maya</b> <span id="guidetext"></span></button><button id="guidehush" type="button">Quiet</button></div>
+<div id="guide" hidden><button id="guidetalk" type="button"><b>Maya</b> <span id="guidetext"></span></button><button id="guidehush" type="button">Quiet</button><div id="guidereply" role="group" aria-label="Your answer" hidden></div></div>
+<div id="passby" hidden></div>
 <div id="note" role="status" hidden><p id="notetext"></p><button id="notego" type="button" hidden></button><button id="notetea" type="button" hidden>Spend the evening in a tea house</button><button id="noteno" type="button">Close</button></div>
 <p id="aloud" class="quiet" aria-live="polite"></p>
 <button id="snd" type="button" class="snd"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16.2 9.2 5.6 5.6m0-5.6-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button>
@@ -100,10 +101,11 @@
 <dialog id="ask" aria-labelledby="kt">
   <header><h2 id="kt">Maya, your guide</h2><button type="button" data-close>Close</button></header>
   <div id="askmode" role="radiogroup" aria-label="What the guide does"><button type="button" role="radio" data-mode="talk">Walk and talk</button><button type="button" role="radio" data-mode="quiet">Walk, but quietly</button><button type="button" role="radio" data-mode="off">Let me walk alone</button></div>
+  <div id="askloud"><label for="askvoice">Maya speaks out loud, when the sound is on</label><input id="askvoice" type="checkbox" checked></div>
   <div id="asklist"></div>
-  <div id="askout" aria-live="polite"></div>
+  <div id="askout" aria-live="polite" tabindex="-1"></div>
   <details id="askbook"><summary><b>What Maya has told you</b> <span id="asksum"></span></summary><ul id="asklearnt"></ul></details>
-  <p>Maya is made up. The advice comes from the pages below, read on 1 January 2027, and none of them has checked this app. It doesn't replace a real guide or a doctor: ask a doctor before you go high, and listen to your guide up there.</p>
+  <p>Maya is made up, and the voice is made by a computer, so some Nepali and Sherpa names may sound wrong. The advice comes from the pages below, read on 1 January 2027, and none of them has checked this app. It doesn't replace a real guide or a doctor: ask a doctor before you go high, and listen to your guide up there.</p>
   <ul id="asksources"></ul>
 </dialog>
 

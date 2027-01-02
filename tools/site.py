@@ -5,15 +5,15 @@ import sys,re,os,shutil,hashlib
 src=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); out,url,pic=sys.argv[1:4]; assert url.startswith('https://') and url.endswith('/')
 read=lambda p:open(os.path.join(src,p),'rb').read(); tag=lambda b:hashlib.sha256(b).hexdigest()[:8]; done={}
 def put(p,b): os.makedirs(os.path.dirname(os.path.join(out,p)) or out,exist_ok=True); open(os.path.join(out,p),'wb').write(b); done[p]=tag(b)
-for d in ('treks','fonts','licenses'):
+for d in ('treks','fonts','licenses','voice'):
     for f in sorted(os.listdir(os.path.join(src,d))):
-        if not f.endswith('.json'): put(f'{d}/{f}',read(f'{d}/{f}'))
+        if d=='voice' or not f.endswith('.json'): put(f'{d}/{f}',read(f'{d}/{f}'))
 put('picture.jpg',open(pic,'rb').read())
 def js(name):                                   # dependencies first, so a file's stamp covers what it loads
     p=f'src/{name}'
     if p in done: return done[p]
     t=read(p).decode(); t=re.sub(r"from '\./([\w-]+\.js)'",lambda m:f"from './{m.group(1)}?v={js(m.group(1))}'",t)
-    t=re.sub(r"'(treks/[\w-]+\.pack)'",lambda m:f"'{m.group(1)}?v={done[m.group(1)]}'",t); put(p,t.encode()); return done[p]
+    t=re.sub(r"'(treks/[\w-]+\.pack)'",lambda m:f"'{m.group(1)}?v={done[m.group(1)]}'",t).replace("'list.json'",f"'list.json?v={done['voice/list.json']}'"); put(p,t.encode()); return done[p]
 js('main.js'); left=set(f for f in os.listdir(os.path.join(src,'src')))-set(p[4:] for p in done if p.startswith('src/')); assert not left,left
 css=re.sub(r'url\((fonts/[\w-]+\.woff2)\)',lambda m:f'url({m.group(1)}?v={done[m.group(1)]})',read('app.css').decode()); put('app.css',css.encode())
 t=read('index.html').decode(); name='Himal Walk: trekking in Nepal'
