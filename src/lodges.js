@@ -1,5 +1,7 @@
 // Made by tools/lodges.py. Lodges on public maps, Overture Maps release 2026-12-16: name, metres along the path, x, z, source, latitude, longitude.
-// Source: o = a named building in OpenStreetMap (ODbL), p = Overture Places, from Meta, Microsoft and Foursquare (CDLA Permissive 2.0, Apache 2.0), op = both.
+// Source: o = a named building in OpenStreetMap, p = Overture Places, from Meta, Microsoft and Foursquare, op = both. Corrections from people who know the place are in tools/lodges.fixes.json.
+// Terms: this whole list is offered under the Open Database License 1.0. © OpenStreetMap contributors, Overture Maps Foundation.
+// The rows marked p or op also carry the notices of CDLA Permissive 2.0 (Meta, Microsoft) and of Apache 2.0 (Foursquare. Copyright 2024 Foursquare Labs, Inc. All rights reserved). See NOTICE.md and licenses/.
 // A record is not a recommendation, and does not mean that the lodge is open.
 export const LODGES = {
   manaslu: [
