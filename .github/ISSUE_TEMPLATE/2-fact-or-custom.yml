@@ -1,5 +1,5 @@
-name: Correct a fact, a custom or something the guide says
-description: Permits, altitude, seasons, place names, customs, dances, clothes, the French or German text
+name: Something is wrong or missing / केही गलत छ वा छुटेको छ
+description: A fact, a custom, something the guide says, a name in Devanagari, a dance, clothes, the French, German or Nepali text
 title: "Correction: "
 labels: [correction]
 body:
@@ -7,19 +7,22 @@ body:
     attributes:
       value: |
         If you are from these valleys, guide there, or dance these dances, your word matters here. English, Nepali, French and German are all fine.
+        तपाईं यी गाउँको हुनुहुन्छ, गाइड हुनुहुन्छ, वा यी नाच नाच्नुहुन्छ भने तपाईंको कुरा महत्त्वपूर्ण छ। नेपालीमा लेखे पनि हुन्छ।
+
+        Everyone can read this form, so please leave out phone numbers, email addresses and anything private.
+        यो फारम सबैले पढ्न सक्छन्। त्यसैले फोन नम्बर, इमेल र निजी कुरा नलेख्नुहोस्।
   - type: textarea
     id: wrong
     attributes:
-      label: What is wrong, and where did you see it?
-      description: Copy the words, or name the trek and the village.
+      label: What is wrong or missing? / के गलत छ, वा के छुटेको छ?
+      description: Copy the words, or name the trek and the village. Something missing, like a name in Devanagari, belongs here too.
     validations: { required: true }
   - type: textarea
     id: right
     attributes:
-      label: What should it say or show?
-    validations: { required: true }
+      label: What should it say or show? / के हुनुपर्छ?
   - type: input
     id: source
     attributes:
-      label: Where can we check it?
+      label: Where can we check it? / कहाँ जाँच्न सकिन्छ?
       description: A link, a book, or "I grew up in Samagaon". Advice on altitude, medicine and permits needs an official or medical source.

@@ -1,4 +1,4 @@
-name: Correct a tea house
+name: Correct a tea house / चिया घर सच्याउनुहोस्
 description: A lodge has closed, moved, changed its name, is missing, or wants to be taken off
 title: "Tea house: "
 labels: [tea house]
@@ -7,38 +7,54 @@ body:
     attributes:
       value: |
         Thank you. English, Nepali, French and German are all fine. A few words are enough.
+        धन्यवाद। नेपालीमा लेखे पनि हुन्छ। थोरै शब्द भए पुग्छ।
+
         Everyone can read this form, so please leave out phone numbers, email addresses and anything private.
-  - type: dropdown
-    id: trek
-    attributes:
-      label: Which trek?
-      options: [Manaslu Circuit, Annapurna Base Camp, Mardi Himal, Everest Base Camp]
-    validations: { required: true }
+        यो फारम सबैले पढ्न सक्छन्। त्यसैले फोन नम्बर, इमेल र निजी कुरा नलेख्नुहोस्।
   - type: input
     id: lodge
     attributes:
-      label: Lodge and village
+      label: Lodge and village / लजको नाम र गाउँ
       placeholder: "For example: Blue Sheep Lodge, Lobuche"
     validations: { required: true }
   - type: dropdown
     id: change
     attributes:
-      label: What should change?
-      options: [It has closed, It has a new name, It stands somewhere else, It is missing from the app, Please take it off, Something else]
+      label: What should change? / के सच्याउने?
+      options:
+        - It has closed / बन्द भयो
+        - It has a new name / नाम फेरियो
+        - It stands somewhere else / अर्को ठाउँमा छ
+        - It is missing from the app / यहाँ छैन
+        - Please take it off / हटाइदिनुहोस्
+        - Something else / अरू कुरा
     validations: { required: true }
   - type: textarea
     id: more
     attributes:
-      label: Tell us more
+      label: Tell us more / अरू जानकारी
       description: The new name, or where it stands. "Next to the bridge, on the river side" is fine.
+  - type: dropdown
+    id: trek
+    attributes:
+      label: Which trek? / कुन पदयात्रा?
+      options:
+        - Manaslu Circuit / मनास्लु
+        - Annapurna Base Camp / अन्नपूर्ण आधार शिविर
+        - Mardi Himal / मर्दी हिमाल
+        - Everest Base Camp / सगरमाथा आधार शिविर
   - type: dropdown
     id: know
     attributes:
-      label: How do you know?
-      options: [I own it or work there, I live nearby, I guide on this trek, I stayed there, I read it somewhere]
-    validations: { required: true }
+      label: How do you know? / तपाईंलाई कसरी थाहा छ?
+      options:
+        - I own it or work there / मेरो हो, वा म त्यहाँ काम गर्छु
+        - I live nearby / म नजिकै बस्छु
+        - I guide on this trek / म यो बाटोमा गाइड हुँ
+        - I stayed there / म त्यहाँ बसेको छु
+        - I read it somewhere / कतै पढेको
   - type: input
     id: when
     attributes:
-      label: When did you last see it?
+      label: When did you last see it? / अन्तिम पटक कहिले देख्नुभयो?
       placeholder: "For example: October 2026"
