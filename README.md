@@ -30,6 +30,14 @@ Maya walks a little ahead of you, says something now and then, points out mounta
 
 The notes on altitude, permits, guides, floods and avalanches are in `src/treks.js` (`SICK`, `ready`, `rest`, `after`), with the day they were checked. They go out of date: check them against the sources named in the app's "What is real here" page.
 
+## The trek pages
+
+Search engines can't read the 3D walk, so each trek has a plain page too, and Manaslu one in French and one in German. `tools/pages.mjs` makes them from `pages/content.mjs` (words, permit fees and their sources), `src/treks.js` and the trek files, and writes `sitemap.xml`. Permit fees and rules carry the day they were read: read the sources again before every season, and change the day with them. The French and German texts have not been read by a native speaker yet.
+
+## Counting visits
+
+`src/count.js` counts page views and a few things people do (setting out, finishing a day, tea, asking the guide, sharing) with GoatCounter, without cookies. It is off while `CODE` is empty. Put in the name of an account only once it is really registered. The notice to visitors, with "Don't count me", shows by itself when counting is on.
+
 ## Winter
 
 Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. The Everest trek uses a photo of 27 February 2020, with about 32 km of the path under it. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.

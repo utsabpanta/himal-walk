@@ -3,7 +3,7 @@
 // beasts: where mule trains and yaks walk. rest: where real trekkers stay a second night. ready: what to know before a real trip, with the day it was checked.
 const SICK = 'Headache, feeling sick, dizzy or very tired? Don\'t go higher to sleep. If it gets worse, go down, and never alone.'; export { SICK };
 export const TREKS = [{
-  id: 'manaslu', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', length: 121631, brief: 'over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
+  id: 'manaslu', page: 'manaslu-circuit', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', length: 121631, brief: 'over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
   find: 'Larkya La', done: 'over Larkya La', highStyle: true, beasts: [[1500, 74000, 'mule'], [74000, 82000, 'yak'], [99000, 121000, 'mule']],
   moods: [[49000, 'hill', 'Most people along this part of the valley are Gurung.'], [79500, 'line', 'The people of Lho, Samagaon and Samdo are Nubri, with a language of their own and close ties to Tibet.'], [90000, 'quiet', 'The night before the pass is short, so everyone turns in early.'], [122000, 'hill', 'The pass is behind you, and the guides and porters are in the mood to dance.']],
   inns: 'A count from 2018 found 127 hotels in the whole Manaslu Conservation Area, so most of them are not on the map. Floods on 11 October 2026 destroyed some hotels low in the valley, so records there may be out of date.', flood: 32000,
@@ -32,7 +32,7 @@ export const TREKS = [{
     gaps: ['In two slot gorges, near kilometre 14 and kilometre 30, the satellite heights close right over the river. The gorge walls and the path\'s height there are my estimate.', 'Sharp summits come out up to about 240 m too low. Labels show the mapped heights.'],
   },
 }, {
-  id: 'annapurna', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', length: 59056, brief: 'by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
+  id: 'annapurna', page: 'annapurna-base-camp', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', length: 59056, brief: 'by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
   find: 'Poon Hill', done: 'up to base camp', highStyle: false, beasts: [[1500, 37500, 'mule']],
   moods: [[16000, 'hill', 'Ulleri is a Magar village, and the evening belongs to the hills.'], [32000, 'hill', 'The villages on this ridge are mostly Magar.'], [39500, 'hill', 'Chhomrong is a Gurung village.'], [60000, 'quiet', 'Above Chhomrong there are only lodges, and the valley is held sacred. Evenings are quiet.']],
   inns: 'Officials counted 1,413 hotels in the whole Annapurna Conservation Area in 2026, so many along here are not on the map.', rest: {},
@@ -59,7 +59,7 @@ export const TREKS = [{
     gaps: ['Trees and gorge walls blur the satellite heights in the woods and in the Modi gorge, so the path\'s height can be off by 20 to 40 m in places.', 'The satellite measured the treetops on Poon Hill. I took the woods off its top so that the view opens there as it does in life.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.', 'The photo caught a few small clouds east of the Modi river. They lie on the ground there as white patches.'],
   },
 }, {
-  id: 'mardi', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', length: 26982, brief: 'up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
+  id: 'mardi', page: 'mardi-himal', name: 'Mardi Himal', the: 'the trek to Mardi Himal Base Camp', length: 26982, brief: 'up a high ridge', file: 'treks/mardi.pack', bytes: 2.61e6, winter: { file: 'treks/mardi-winter.pack', bytes: 1.54e6, go: 'High Camp or Mardi Himal Base Camp' },
   find: 'High Camp', done: 'up to base camp', highStyle: false, beasts: [[1200, 17000, 'mule']], after: 'Nobody sleeps up here. Trekkers go back down to High Camp or lower.',
   moods: [[15500, 'hill', 'The villages below the ridge are a mix of hill peoples, many of them Gurung.'], [27000, 'quiet', 'Up on the ridge there are only lodges, and most people leave before dawn.']],
   inns: 'Officials counted 103 hotels on public land along the Mardi route in 2026, so most of them are not on the map.', rest: {},
@@ -82,7 +82,7 @@ export const TREKS = [{
     gaps: ['Trees blur the satellite heights in the forest between Pittam Deurali and Low Camp, so the path\'s height can be off by 20 to 40 m in places.', 'The land-cover map marks woods up to High Camp. Guides describe open ridge from Badal Danda, so I drew low scrub there.', 'A few small clouds in the autumn photo are filled in from a clear one taken ten days earlier.', 'Trekking guides give base camp as 4,500 m. The satellite heights in this app come out about 30 m lower.', 'Sharp summits come out up to about 300 m too low. Labels show the mapped heights.'],
   },
 }, {
-  id: 'everest', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', length: 57327, brief: 'by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
+  id: 'everest', page: 'everest-base-camp', name: 'Everest Base Camp', the: 'the trek to Everest Base Camp', length: 57327, brief: 'by Kala Patthar', file: 'treks/everest.pack', bytes: 4.32e6, winter: { file: 'treks/everest-winter.pack', bytes: 2.18e6, go: 'Tengboche or Everest Base Camp' },
   find: 'Namche Bazaar', done: 'up to base camp', highStyle: 'stone', beasts: [[1000, 17000, 'mule'], [17000, 49500, 'yak']], after: 'Trekkers don\'t sleep here. They walk back to Gorak Shep for the night.',
   moods: [[25500, 'line', 'This is Sherpa country.'], [29500, 'quiet', 'The monastery is close by, so the evening is a quiet one.'], [41000, 'line', 'This is Sherpa country, and high enough to take the dance slowly.'], [58000, 'quiet', 'At this height people drink tea, talk softly and sleep early.']],
   inns: 'The Khumbu municipality counted its lodges in 2025. Its number stands next to ours, where it has one.', counted: { Lukla: 39, Phakding: 24, Benkar: 6, Monjo: 8, Jorsale: 12, 'Namche Bazaar': 55, Tengboche: 6, Deboche: 3, Pangboche: 8, Shomare: 5, Dingboche: 10, Thukla: 1, Lobuche: 9, 'Gorak Shep': 5 },
