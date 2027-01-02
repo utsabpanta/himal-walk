@@ -1,14 +1,14 @@
 // The treks this app knows. To add one: make its pack with tools/build_trek.py and describe its days here.
 // moods: what an evening in the made-up tea house is like, up to each metre of the path. hill and line are two kinds of dance, and there is one at every height. Say nothing here about how people behave without a source.
-// beasts: where mule trains and yaks walk. rest: where real trekkers stay a second night. ready: what to know before a real trip, with the day it was checked.
-const SICK = 'Headache, feeling sick, dizzy or very tired? Don\'t go higher to sleep. If it gets worse, go down, and never alone.'; export { SICK };
+// beasts: where mule trains and yaks walk. rest: where real trekkers stay a second night. ready: what to know before a real trip, with sleep for how fast the beds climb; checked on 1 January 2027, with the sources in pages/content.mjs. Sources of the stories: NTNC's leaflet on Pungyen Gompa (Samagaon), and the accounts of the 1950 and 1953 expeditions.
+const SICK = 'Headache, feeling sick, dizzy or very tired? Don\'t go higher to sleep, and go down if it gets worse. A cough, or far more breathless than the others, even with no headache? It can be fluid in the lungs: stop, tell your guide and go down. Never go alone.'; export { SICK };
 export const TREKS = [{
   id: 'manaslu', page: 'manaslu-circuit', name: 'Manaslu Circuit', the: 'the Manaslu Circuit', length: 121631, brief: 'over Larkya La', file: 'treks/manaslu.pack', bytes: 6.07e6, winter: { file: 'treks/manaslu-winter.pack', bytes: 4.4e6, go: 'Samdo, Dharmasala or Larkya La' },
   find: 'Larkya La', done: 'over Larkya La', highStyle: true, beasts: [[1500, 74000, 'mule'], [74000, 82000, 'yak'], [99000, 121000, 'mule']],
-  moods: [[33000, 'hill', 'Many of the villages in this part of the valley are Gurung.'], [49000, 'line', 'Deng, Bihi and Ghap are in Kutang, where people have a language of their own.'], [75000, 'line', 'The people of Lho and Samagaon are Nubri, with a language of their own and close ties to Tibet.'], [79500, 'line', 'Many families in Samdo came over the border from Tibet around 1960.'], [90000, 'line', 'The pass is tomorrow. Dance as much as you like, and leave yourself some sleep.'], [122000, 'hill', 'The pass is behind you, and that calls for a dance.']],
+  moods: [[33000, 'hill', 'Many of the villages in this part of the valley are Gurung.'], [49000, 'line', 'Deng, Bihi and Ghap are in Kutang, where people have a language of their own.'], [75000, 'line', 'Many of the villages up here, like Lho and Samagaon, are Nubri, with a language of their own and close ties to Tibet.'], [79500, 'line', 'Many families in Samdo came over the border from Tibet around 1960.'], [90000, 'line', 'The pass is tomorrow. Dance as much as you like, and leave yourself some sleep.'], [122000, 'hill', 'The pass is behind you, and that calls for a dance.']],
   inns: 'A count from 2018 found 127 hotels in the whole Manaslu Conservation Area, so most of them are not on the map. Floods on 11 October 2026 destroyed some hotels low in the valley, so records there may be out of date.', flood: 32000,
-  rest: { Samagaon: 'Real trekkers sleep two nights here to get used to the height.' },
-  ready: { real: 'A real trip adds rest days.', trip: 'One trekking company plans 14 days of walking, with about 11 hours for the pass.', permit: 'This is a restricted area. You need a permit, a registered trekking agency and a licensed guide. Since March 2026 one person alone can get the permit, but still with a guide.', warn: ['The pass day is far longer than it looks here: the app leaves out breaks, snow and wind.', 'Floods on 11 October 2026 damaged the lower trail. Trekkers were back from 16 October, but ask what is open.'] },
+  rest: { Samagaon: 'Many real groups sleep two nights here to get used to the height.' },
+  ready: { real: 'A real trip adds rest days.', trip: 'One trekking company plans 14 days of walking, and 11 to 12 hours for the pass.', sleep: 'The days here climb faster than doctors advise. Samagaon is about 920 m higher than Namrung, and Dharmasala about 600 m higher than Samdo. A safer plan takes more nights: one at Lho, two at Samagaon and one more at Samdo.', permit: 'This is a restricted area. You need a permit, a registered trekking agency and a licensed guide. Since March 2026 one person alone can get the permit, but still with a guide.', warn: ['The pass day is far longer than it looks here: the app leaves out breaks, snow and wind.', 'Floods in September and October 2026 took bridges and pieces of the trail, worst between Khorlabesi and Philim. In December the local government said that the trails were gradually being restored. Ask your agency what is open.'] },
   cover: { s: 71000, face: -127, hour: 6.6, up: 3, tilt: .27, tall: .13 },   // the opening picture: Manaslu at sunrise, from the meadows north of Samagaon
   // each day ends at a place in the pack; leave = the hour you set out
   days: [
@@ -22,9 +22,9 @@ export const TREKS = [{
     { to: 'Dharapani', leave: 7.5, note: 'Back down through the trees to the Marsyangdi.' },
   ],
   stories: {
-    'Machha Khola': 'You follow the Budhi Gandaki north on an old salt-trading route. Nepal first let trekkers walk this circuit in 1991.',
+    'Machha Khola': 'You follow the Budhi Gandaki north on an old salt-trading route. Nepal first let trekkers walk this circuit in the early 1990s.',
     Tatopani: 'Tatopani means hot water. The map marks hot springs beside the path here.',
-    Samagaon: 'Manaslu, 8,163 m, stands over the village. For the Nubri people it is the home of the god Pungyen, and in 1954 villagers and their lamas turned climbers back. Toshio Imanishi and Gyalzen Norbu were first to its top, on 9 May 1956.',
+    Samagaon: 'Manaslu, 8,163 m, is the home of the god Pungyen. In 1953 an avalanche destroyed the gompa below it and killed 18 people, and people here held that climbers had angered the god. Toshio Imanishi and Gyalzen Norbu were first to the top, on 9 May 1956.',
     'Larkya La': 'The top of the trek. Maps give the pass 5,106 m, and a sign mapped here says 5,160 m. The satellite heights in this app come out between the two.',
   },
   about: {
@@ -34,12 +34,12 @@ export const TREKS = [{
 }, {
   id: 'annapurna', page: 'annapurna-base-camp', name: 'Annapurna Base Camp', the: 'the trek to Annapurna Base Camp', length: 59056, brief: 'by Poon Hill', file: 'treks/annapurna.pack', bytes: 3.58e6, winter: { file: 'treks/annapurna-winter.pack', bytes: 2.17e6, go: 'Machhapuchhre Base Camp or Annapurna Base Camp' },
   find: 'Poon Hill', done: 'up to base camp', highStyle: false, beasts: [[1500, 37500, 'mule']],
-  moods: [[16000, 'hill', 'Ulleri is a Magar village.'], [32000, 'hill', 'Many of the villages on this ridge are Magar.'], [39500, 'hill', 'Chhomrong is a Gurung village.'], [60000, 'hill', 'You\'re high up between the big mountains now. Come in and get warm.']],
+  moods: [[16000, 'hill', 'Many of the villages on this side of the ridge are Magar.'], [32000, 'hill', 'Many of the villages on this ridge are Magar.'], [39500, 'hill', 'Many of the villages around Chhomrong are Gurung.'], [60000, 'hill', 'You\'re high up between the big mountains now. Come in and get warm.']],
   inns: 'Officials counted 1,413 hotels in the whole Annapurna Conservation Area in 2026, so many along here are not on the map.', rest: {},
-  ready: { real: 'A real trip adds the walk back.', trip: 'Most walking days take five to seven hours with stops.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['Snow slides can cross the path between Deurali and Machhapuchhre Base Camp. One in January 2020 killed seven people. After heavy snow, wait, and ask at the lodge before you go on.', 'The last night is almost 950 m higher than the one before, which is a lot in one day.'] },
+  ready: { real: 'A real trip adds the walk back.', trip: 'Most walking days take five to seven hours with stops.', sleep: 'The days here climb faster than doctors advise. Deurali is about 860 m higher than Bamboo, and base camp more than 900 m higher than Deurali. A safer plan sleeps at Himalaya on the way, and adds a night at Deurali or Machhapuchhre Base Camp. Or see base camp by day, and go back down to sleep.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['Avalanches can cross the path anywhere between Himalaya and Machhapuchhre Base Camp, above all after heavy snow and in spring. One near Hinku Cave, below Deurali, killed seven people in January 2020. Ask at Himalaya, and ask again at Deurali.', 'A flood in July 2026 took the bridge over the Kimrong river, on the way to Chhomrong. In October people crossed by a temporary one. Ask how it is now.'] },
   cover: { s: 57600, face: -95, hour: 6.9, up: 3, tilt: .2, tall: .1 },
   days: [
-    { to: 'Ulleri', leave: 8, note: 'Up the Bhurungdi valley, then a long stone staircase to a Magar village.' },
+    { to: 'Ulleri', leave: 8, note: 'Up the Bhurungdi valley, then a long stone staircase.' },
     { to: 'Ghorepani', leave: 8, note: 'Up through rhododendron forest to a village on the ridge.' },
     { to: 'Tadapani', leave: 5.1, note: 'Out in the dark for sunrise on Poon Hill, back down, then along the ridge through the woods.' },
     { to: 'Chhomrong', leave: 8, note: 'Down to the Kimrong river and up again, with Annapurna South above.' },
@@ -51,8 +51,8 @@ export const TREKS = [{
     Nayapul: 'The way starts on the road from Pokhara and follows the Modi river up to Birethanti.',
     'Poon Hill': 'People climb here in the dark to see the sun reach Dhaulagiri and the Annapurnas.',
     Chhomrong: 'Machhapuchhre, above you, is sacred to the Gurung people, and many call it the home of the god Shiva. No permit to climb it has been given since 1957.',
-    'Hinku Cave': 'An overhanging rock where trekkers shelter. After heavy snow and in spring, avalanches can cross the path between here and Machhapuchhre Base Camp.',
-    'Annapurna Base Camp': 'Annapurna I, 8,091 m, stands above you. Maurice Herzog and Louis Lachenal reached its top from the other side on 3 June 1950. It was the first 8,000 m mountain ever climbed.',
+    'Hinku Cave': 'An overhanging rock where trekkers shelter. Avalanches can cross the path anywhere between Himalaya and Machhapuchhre Base Camp, above all after heavy snow and in spring. One near here killed seven people in January 2020.',
+    'Annapurna Base Camp': 'Annapurna I, 8,091 m, stands above you, the first 8,000 m mountain ever climbed. Maurice Herzog and Louis Lachenal reached its top from the other side on 3 June 1950. Their feet froze, and Sherpas led by Ang Tharkay carried them down.',
   },
   about: {
     path: 'It goes the older way, by Ghorepani and Poon Hill, and ends at base camp. Real trekkers still have the walk down, mostly by Jhinu Danda. Roads have reached the lower valleys since, and the path uses one for part of the first day.', snow: 'about 8 km of the way',
@@ -63,7 +63,7 @@ export const TREKS = [{
   find: 'High Camp', done: 'up to base camp', highStyle: false, beasts: [[1200, 17000, 'mule']], after: 'Trekkers go back down to High Camp or lower for the night.',
   moods: [[15500, 'hill', 'The villages below the ridge are a mix of hill peoples, many of them Gurung.'], [27000, 'hill', 'You\'re up on the ridge now. The stove is hot and there\'s room on the floor.']],
   inns: 'Officials counted 103 hotels on public land along the Mardi route in 2026, so most of them are not on the map.', rest: {},
-  ready: { real: 'A real trip adds the walk back.', trip: 'People go back down the same day to sleep at High Camp or lower.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['The ridge above High Camp is open to wind, cloud and snow. Start early and turn back if it closes in.'] },
+  ready: { real: 'A real trip adds the walk back.', trip: 'People go back down the same day to sleep at High Camp or lower.', sleep: 'The days here climb faster than doctors advise. Low Camp is about 860 m higher than Pittam Deurali, and High Camp more than 500 m higher than Low Camp. A safer plan sleeps at Forest Camp on the way, and adds a night at Low Camp.', permit: 'You need an entry permit for the Annapurna Conservation Area. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['The ridge above High Camp is open to wind, cloud and snow. Start early and turn back if it closes in.'] },
   cover: { s: 22900, face: 40, hour: 7.1, up: 3, tilt: .2, tall: .1 },
   days: [
     { to: 'Pittam Deurali', leave: 9, note: 'Up from the road to Australian Camp, then along the hill through Pothana.' },
@@ -87,7 +87,7 @@ export const TREKS = [{
   moods: [[25500, 'line', 'This is Sherpa country.'], [29500, 'line', 'Tengboche monastery is close by.'], [41000, 'line', 'This is Sherpa country. The air is thin for a visitor, so dance at your own pace.'], [58000, 'line', 'You\'re very high up. Dance as long as you like, and sit down when you\'re out of breath.']],
   inns: 'The Khumbu municipality counted its lodges in 2025. Its number stands next to ours, where it has one.', counted: { Lukla: 39, Phakding: 24, Benkar: 6, Monjo: 8, Jorsale: 12, 'Namche Bazaar': 55, Tengboche: 6, Deboche: 3, Pangboche: 8, Shomare: 5, Dingboche: 10, Thukla: 1, Lobuche: 9, 'Gorak Shep': 5 },
   rest: { 'Namche Bazaar': 'Real trekkers sleep two nights here to get used to the height.', Dingboche: 'Real trekkers sleep two nights here too.' },
-  ready: { real: 'A real trip adds two or more rest days and the walk back.', trip: 'Most people stop a second night at Namche and again at Dingboche.', permit: 'You need an entry permit for Sagarmatha National Park and one from the Khumbu municipality. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['In spring and autumn the Himalayan Rescue Association gives a daily talk on altitude sickness at 3 pm in Pheriche.', 'The walk to base camp and the climb of Kala Patthar are usually split over two days.'] },
+  ready: { real: 'A real trip adds two or more rest days and the walk back.', trip: 'Most people stop a second night at Namche and again at Dingboche.', sleep: 'The days here climb faster than doctors advise. Namche Bazaar is about 860 m higher than Phakding, Dingboche about 480 m higher than Tengboche, and Lobuche about 590 m higher than Dingboche. A safer plan sleeps two nights at Namche Bazaar and two at Dingboche, and one at Thukla if you can get a bed.', permit: 'You need an entry permit for Sagarmatha National Park and one from the Khumbu municipality. Nepal\'s tourism board also lists this trek among those that need a licensed guide. Reports differ on how strictly that is checked.', warn: ['In spring and autumn the Himalayan Rescue Association gives a daily talk on altitude sickness at 3 pm in Pheriche.', 'The walk to base camp and the climb of Kala Patthar are usually split over two days.', 'In high season many flights to Lukla leave from Manthali, which is reached from Kathmandu by road. Weather and full planes can keep you waiting, so keep spare days.'] },
   cover: { s: 51860, face: 97, hour: 10.2, up: 3, tilt: .2, tall: .1 },
   days: [
     { to: 'Phakding', leave: 10, note: 'Off the plane at Lukla, then mostly down to the Dudh Koshi river.' },
@@ -104,7 +104,7 @@ export const TREKS = [{
     Tengboche: 'The monastery was founded in 1916. It was rebuilt after an earthquake in 1934 and again after a fire in 1989.',
     Thukla: 'The climb from here ends among stone memorials to people who died on Everest and the peaks around it, many of them Sherpas. Trekkers walk through quietly.',
     'Gorak Shep': 'The last lodges, beside an old lake bed of sand. Swiss climbers had their base camp here in 1952.',
-    'Kala Patthar': 'The name means black rock. Everest, 8,849 m, stands to the east, with Nuptse to its right.',
+    'Kala Patthar': 'The name means black rock. Everest, 8,849 m, stands to the east, with Nuptse to its right. Tenzing Norgay Sherpa and Edmund Hillary were the first people on top of it, on 29 May 1953.',
     'Everest Base Camp': 'You are at the foot of the Khumbu Icefall. The top of Everest is hidden from here, so Kala Patthar has the better view.',
   },
   about: {
