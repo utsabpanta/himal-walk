@@ -9,7 +9,7 @@ Write in English, Nepali, French or German, whichever is easiest.
 No code needed: [open an issue](https://github.com/utsabpanta/himal-walk/issues/new/choose) and fill in one of the short forms. They are in English and simple Nepali. The Nepali has not been checked by a Nepali speaker yet, so please correct it too. You need a free GitHub account. Issues are public, so leave out phone numbers and anything private.
 
 - **Lodge owners:** tell us if your lodge has closed, moved, changed its name, is missing, or should come off. The names come from public maps, so please correct [OpenStreetMap](https://www.openstreetmap.org/) too if you can. Then every map gets it right.
-- **Guides and porters:** the guide in the app, Maya, is made up, and no working guide has checked what Maya says yet. All the lines are in [`src/guide.js`](src/guide.js). Tell us what you would say differently.
+- **Guides and porters:** the guide in the app, Maya, is made up, and no working guide has checked what Maya says yet. All the lines are in [`src/guide.js`](src/guide.js), and what porters, villagers and tea house hosts say is in [`src/people.js`](src/people.js). If you speak Nepali, please check those. Tell us what you would say differently.
 - **Gurung, Magar, Tamang, Kutang, Nubri and Sherpa people, the people of Samdo, and everyone else who lives along the way:** tell us where a custom, a dance, a dress, a house or a name is wrong. Nobody who dances these dances has checked them yet.
 - **Nepali speakers:** the app has no Nepali version yet. Names of villages and peaks in Devanagari would be a good start.
 - **French and German speakers:** the Manaslu pages have not been read by a native speaker.

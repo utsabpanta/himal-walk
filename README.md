@@ -56,7 +56,9 @@ Real songs (`src/songs.js`) belong to their artists. Never put a recording, a co
 
 Maya walks a little ahead of you and talks like a friend on the trail: one thought at a time, about one a minute, now and then with a question you can answer. Ask about a mountain, the day, the height or manners ("Ask the guide", or a tap on Maya). `src/guide.js` holds every line and where it comes from: altitude from the Himalayan Rescue Association and the CDC Yellow Book, customs from the National Trust for Nature Conservation and the Rough Guide to Nepal, and the rest as noted at its top. Maya is made up, and the app says so. Nobody from these valleys has checked the lines yet. Please change a line only with a source in hand, and never add doses of medicine. What Maya has told a visitor, and what the visitor answered, is kept in the browser under `kora-guide`.
 
-Maya's voice is a set of short recordings in `voice/`, made on a computer with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open speech model. `src/voice.js` fetches a clip just before it is said, and the words are always on the screen too. After you change a line, run `node tools/voice/corpus.mjs /tmp/corpus.json` and then `tools/voice/record.py`, which makes only what is missing. `tools/voice/names.json` says how Nepali and Sherpa names are spoken, and which of them nobody has confirmed: corrections from speakers are very welcome.
+Porters, people who live along the trail, mule drivers, other trekkers and the hosts of the tea house have a few short lines of their own in `src/people.js`, each in a voice of their own. Nepali lines show the English beside them. No native speaker has checked them yet.
+
+The voices are short recordings in `voice/`, made on a computer with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open speech model. `src/voice.js` fetches a clip just before it is said, and the words are always on the screen too. After you change a line, run `node tools/voice/corpus.mjs /tmp/corpus.json` and then `tools/voice/record.py`, which makes only what is missing. `tools/voice/names.json` says how Nepali and Sherpa names are spoken, and which of them nobody has confirmed: corrections from speakers are very welcome.
 
 ## Advice
 
@@ -65,6 +67,7 @@ What the app and the pages say about altitude, permits, floods, avalanches and f
 - `pages/content.mjs` holds the sources and their addresses (`SRC`), the day they were read (`READ`), the fees, and the words of the trek pages.
 - `src/treks.js` holds the short notes in the app (`SICK`, and `ready`, `rest` and `after` of each trek). The trek pages use some of them too.
 - `src/guide.js` holds what Maya says, with its own sources at the top.
+- `src/people.js` holds what everyone else says.
 - `index.html` holds the advice in "Compare treks".
 
 They go out of date. Read the sources again before every season, and change the same fact in all four places. `node tests/data.test.mjs` checks that the heights in the notes are the heights of the path.

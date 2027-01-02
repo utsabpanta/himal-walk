@@ -255,7 +255,8 @@
  "chortens": {
   "say": "ʧˈoːɾtɛnz",
   "sure": false,
-  "from": "Not confirmed: read from the usual spelling in Roman letters"
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "ʧˈɔɹtənz"
  },
  "Toshio Imanishi": {
   "say": "tˈoːʃioː imanˈiʃi",
@@ -355,12 +356,14 @@
  "Sherpa": {
   "say": "ʃˈɛːpə",
   "sure": false,
-  "from": "Not confirmed: read from the usual spelling in Roman letters"
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "ʃˈɜɹpə"
  },
  "Sherpas": {
   "say": "ʃˈɛːpəz",
   "sure": false,
-  "from": "Not confirmed: read from the usual spelling in Roman letters"
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "ʃˈɜɹpəz"
  },
  "Phakding": {
   "say": "pʰˈɑːkdiŋ",
@@ -370,7 +373,8 @@
  "Namche Bazaar": {
   "say": "nˈɑːmʧeː bəzˈɑː",
   "sure": false,
-  "from": "Not confirmed: read from the usual spelling in Roman letters"
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "nˈɑmʧA bəzˈɑɹ"
  },
  "Namche": {
   "say": "nˈɑːmʧeː",
@@ -625,6 +629,67 @@
  "Everest": {
   "say": "ˈɛvɹɪst",
   "sure": true,
-  "from": "English"
+  "from": "English",
+  "us": "ˈɛvəɹəst"
+ },
+ "Aunus": {
+  "say": "ˈɑːunus",
+  "deva": "आउनुस्",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "janus": {
+  "say": "ʤˈɑːnus",
+  "deva": "जानुस्",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Kaha jane": {
+  "say": "kʌhˈɑː ʤˈɑːneː",
+  "deva": "कहाँ जाने",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Sanchai hunuhunchha": {
+  "say": "sˈʌnʧʌi hunuhˈunʧʰʌ",
+  "deva": "सन्चै हुनुहुन्छ",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Ramro sanga": {
+  "say": "ɾˈɑːmɾoː sˈʌŋɡʌ",
+  "deva": "राम्रोसँग",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Khanus": {
+  "say": "kʰˈɑːnus",
+  "deva": "खानुस्",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Ekchhin hai": {
+  "say": "ˈeːkʧʰin hˈʌi",
+  "deva": "एकछिन है",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "hai": {
+  "say": "hˈʌi",
+  "deva": "है",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Pheri": {
+  "say": "pʰˈeːɾi",
+  "deva": "फेरि",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Shubha ratri": {
+  "say": "ʃˈubʰʌ ɾˈɑːtɾi",
+  "deva": "शुभ रात्रि",
+  "sure": false,
+  "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
  }
 }
