@@ -27,8 +27,9 @@ def phonemes(k,spoken):
         if not re.search(r'\w',part): out+=part; continue
         a=re.match(r'\s*[,.?!]*\s*',part).group(0); z=re.search(r'\s*$',part).group(0); body=part[len(a):len(part)-len(z) or None]
         if re.match(r"'s\b",part): out+='z'; a=''; body=part[2:].strip(); out+=' ' if body[:1].isalnum() else ''
-        elif out.endswith(('a ','A ')): pass
-        out+=(a if a.strip() else (' ' if a else ''))+(english(k,body) if re.search(r'\w',body) else body)+(' ' if z else '')
+        say_=english(k,body) if re.search(r'\w',body) else body; small=re.search(r'(?:^| )(in|to|of|at|and|by|on|for|with|from|is|a|the)$',body) if z and i<spoken.count('{')*2 else None
+        if small: w=say_.split(' '); w[-1]={'to':'tə','a':'ə','the':'ðə'}.get(small.group(1)) or re.sub('[ˈˌ]','',w[-1]); say_=' '.join(w)      # a small word before a name is not stressed
+        out+=(a if a.strip() else (' ' if a else ''))+say_+(' ' if z else '')
     return re.sub(r'\s+',' ',out).strip()
 def style(k,mix): return sum(k.voices[n]*np.float32(w) for n,w in mix)
 def trim(a):
