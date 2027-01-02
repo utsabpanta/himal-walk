@@ -1,8 +1,8 @@
 # Himal Walk
 
-Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, up the ridge to Mardi Himal Base Camp, or from Lukla to Everest Base Camp by Kala Patthar, along the path as it is mapped, over the real shape of the land.
+Virtual treks in Nepal that run in the browser. Walk one at [utsabpant.com/himal-walk](https://utsabpant.com/himal-walk/). You follow a trekker, or look through their eyes, over the whole Manaslu Circuit, up to Annapurna Base Camp by Ghorepani and Poon Hill, up the ridge to Mardi Himal Base Camp, from Lukla to Everest Base Camp by Kala Patthar, from Jumla to Rara Lake, or from Juphal to the blue lake of Shey Phoksundo, along the path as it is mapped, over the real shape of the land.
 
-Four treks, 336 tea houses from public maps, a made-up tea house to dance in, a made-up guide called Maya who talks about pace, altitude and customs, a 3D map, winter, and a journal. It is free, needs no account, and runs on phones and computers.
+Six treks, 356 tea houses from public maps, a made-up tea house to dance in, a made-up guide called Maya who talks about pace, altitude and customs, a 3D map, winter, and a journal. It is free, needs no account, and runs on phones and computers.
 
 ![A trekker on the trail below snow mountains](picture.jpg)
 
@@ -24,7 +24,7 @@ On Windows, write `py` in place of `python3`, here and below.
 
 Open http://localhost:8000. Opening `index.html` as a file doesn't work, because the app loads its parts as modules.
 
-It starts to load the trek you walked last, or the Manaslu Circuit the first time, before you have picked one. Picking another loads that one: `treks/manaslu.pack` (6.1 MB), `treks/annapurna.pack` (3.6 MB), `treks/mardi.pack` (2.6 MB) or `treks/everest.pack` (4.3 MB). Winter loads a second file (1.5 to 4.4 MB) the first time it is switched on.
+It starts to load the trek you walked last, or the Manaslu Circuit the first time, before you have picked one. Picking another loads that one: `treks/manaslu.pack` (6.1 MB), `treks/annapurna.pack` (3.6 MB), `treks/mardi.pack` (2.6 MB), `treks/everest.pack` (4.3 MB), `treks/rara.pack` (3.4 MB) or `treks/phoksundo.pack` (3.4 MB). Winter loads a second file (1.5 to 4.4 MB) the first time it is switched on.
 
 The links to the trek pages lead nowhere in this simple set-up, because those pages are made when the site is put together. That needs Node 22 or newer. It runs beside the first one, at http://localhost:8001:
 
@@ -36,7 +36,7 @@ python3 -m http.server 8001 --directory _site
 
 ## What is real
 
-The path, rivers, villages, bridges, peaks and most building footprints come from OpenStreetMap (through Overture Maps). Other footprints come from Microsoft Global ML Building Footprints and Google Open Buildings. The ground is Copernicus GLO-30 satellite height data, coloured with a Sentinel-2 photo from 26 October 2025 (28 October 2024 for Everest). Forest stands where ESA WorldCover says it does. Single trees, stones, the look of houses, flags, clouds and sounds are made up. The "What is real here" page in the app says this in full, with the credits the licences ask for. Keep those credits wherever the app goes.
+The path, rivers, villages, bridges, peaks and most building footprints come from OpenStreetMap (through Overture Maps). Other footprints come from Microsoft Global ML Building Footprints and Google Open Buildings. The ground is Copernicus GLO-30 satellite height data, coloured with a Sentinel-2 photo from 26 October 2025 (28 October 2024 for Everest, 18 November 2024 for Rara and 19 October 2026 for Phoksundo). Forest stands where ESA WorldCover says it does. Single trees, stones, the look of houses, flags, clouds and sounds are made up. The "What is real here" page in the app says this in full, with the credits the licences ask for. Keep those credits wherever the app goes.
 
 ## The 3D map
 
@@ -44,7 +44,7 @@ The path, rivers, villages, bridges, peaks and most building footprints come fro
 
 ## Tea houses
 
-`src/lodges.js` holds 336 lodges and hotels within 300 m of the four paths, from OpenStreetMap building names and the places layer of Overture Maps (release 2026-12-16): 25 on the Manaslu Circuit, 88 on the way to Annapurna Base Camp, 28 on Mardi Himal and 195 on the way to Everest Base Camp. `tools/lodges.py` makes it. The records are far from complete and some are out of date, so the app says that a lodge may have closed or moved, never that it is open or good, and every lodge has the same signboard and the same card. Please keep it that way: these are real businesses.
+`src/lodges.js` holds 356 lodges and hotels within 300 m of the six paths, from OpenStreetMap building names and the places layer of Overture Maps (release 2026-12-16): 25 on the Manaslu Circuit, 88 on the way to Annapurna Base Camp, 28 on Mardi Himal, 195 on the way to Everest Base Camp, and 10 each on the treks to Rara Lake and Shey Phoksundo, where few are mapped. `tools/lodges.py` makes it. The records are far from complete and some are out of date, so the app says that a lodge may have closed or moved, never that it is open or good, and every lodge has the same signboard and the same card. Please keep it that way: these are real businesses.
 
 What people tell us about a lodge goes into `tools/lodges.fixes.json`, one line for each: remove, rename, move or add. Then `python3 tools/fix_lodges.py` puts it on top of `src/lodges.js`, without downloads or packages. The top of that file shows how a line looks. `tools/lodges.py` applies the same file last, so a correction is not lost when the list is made again.
 
@@ -82,7 +82,7 @@ Search engines can't read the 3D walk, so each trek has a plain page too, and Ma
 
 ## Winter
 
-Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. The Everest trek uses a photo of 27 February 2020, with about 32 km of the path under it. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
+Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of the Manaslu path, between km 55 and km 109, about 8 km of the Annapurna path, nearly all of it above Himalaya, and about 8.5 km of the Mardi Himal path, from just below Low Camp up. The Everest trek uses a photo of 27 February 2020, with about 32 km of the path under it. Rara and Phoksundo use photos of 12 February 2022, with about 15 km and 4 km of the path under snow. Ice patches, boot prints and falling snow are made up on top of it. So are the walkers and the birds.
 
 ## Code
 
@@ -114,7 +114,7 @@ The app reads the list of treks in `src/treks.js`, but a trek also has to be wri
 1. **What people decide.** Write `tools/<name>.py`. Its parts are:
    - `INFO`: id, name, name in Devanagari, start and end, day of the photo
    - `GEO`: map zone (`epsg`), north-west corner of the detailed square (`core`), the box to fetch (`box`: west, south, east, north), and the tiles of height (`dem`), forest (`cover`) and photo (`sat`) data that cover it; `sun` is where the sun stood in the photo, in degrees from north and degrees up
-   - `ROUTE`: the points to pass through (`via`), the name that the path has on the map (`named`), and `track`, how much longer a road may be before the footpath wins
+   - `ROUTE`: the points to pass through (`via`), the name that the path has on the map (`named`), and `track`, how much longer a road may be before the footpath wins. `join` (metres) steps across a gap where the map leaves the end of a path just short of the next one
    - `PLACES`: the named stops, in order
    - `SKIP_PEAKS`, `PEAK_NAMES`, `PEAK_MIN`: which mountains get a name, how it is spelled, and from what height
    - `SEASONS`: the winter photo. `TREELINE`: above it, woods are drawn as low scrub
@@ -127,7 +127,7 @@ The app reads the list of treks in `src/treks.js`, but a trek also has to be wri
    python3 build_trek.py <name>
    ```
    `patch` has to run before `build_trek.py`, or the clouds are in the trek file already.
-3. **The tea houses.** Add the name to `ALL` in `tools/lodges.py` and a line to `tools/lodges.fixes.json`, then run `python3 lodges.py` in `tools/`. It makes the whole list again, so it needs the downloads of every trek.
+3. **The tea houses.** Add the name to `ALL` in `tools/lodges.py` and a line to `tools/lodges.fixes.json`, then run `python3 lodges.py` in `tools/`. It makes the whole list again, so it needs the downloads of every trek. With names behind it, as in `python3 lodges.py rara`, it remakes only those.
 4. **The words in the app.** Its days, stories and notes in `src/treks.js`, its facts in `src/advice.js`, what Maya says there in `src/guide.js`, and its links and description in `index.html` and `tools/site.py`.
 5. **Its page.** Words, fees and sources in `pages/content.mjs`, and five pictures in `pages/img`, drawn with the app at 1600 by 900. `python3 tools/pictures.py` makes the two smaller sizes of each.
 6. **For helpers and tests.** Its name in `.github/ISSUE_TEMPLATE/1-tea-house.yml`, its published heights in `tests/data.test.mjs`, and a part for it in `tests/page.test.mjs` and `package.json`.

@@ -1,11 +1,12 @@
 // Maya, the guide who walks a little ahead of you. Made up, like everyone else on the path; what Maya says about height and customs is not.
 // Here is only what Maya says and when. main.js does the walking and shows the words, voice.js says them out loud.
-// Maya talks like a friend on the trail: one thought at a time, short, now and then a question you can answer, and no lectures. The facts come from these pages, read on 1 January 2027:
+// Maya talks like a friend on the trail: one thought at a time, short, now and then a question you can answer, and no lectures. The facts come from these pages, read on 1 and 2 January 2027:
 // HRA: Himalayan Rescue Association, health problems (headache first, unsteady walking, and fluid in the lungs: a nagging cough or out of breath on slight exertion, also without a headache) and altitude (300 to 400 m a night above 3,000 m).
 // CDC: CDC Yellow Book (an extra night for every 1,000 m, alcohol and sleeping pills, gaps in the breathing above 2,700 m, the first two days gently). NTNC: National Trust for Nature Conservation, visitor code and its leaflets on Pungyen and Serang gompas. RG: Rough Guide to Nepal, culture and etiquette.
 // KP: Kathmandu Post: Sagarmatha first in print in 1938 (A peak of many names, 12 June 2025), and the Three Sisters' guide training, over 2,500 women (29 December 2025). Doko and namlo: Wikipedia, Doko (basket). The temple below ABC, Pojenhyam or Baraha, and its custom about meat: trekking guides, and Bernbaum, Sacred Mountains of the World. Annapurna, full of food: Wikipedia, Annapurna (goddess).
+// Rara: the parks department's leaflet (walking hours, no soap or trash, the two villages that moved), FAO on Jumla's marsi rice, Kathmandu Post on red pandas near Bulbule (16 January 2016) and on Jumla's apple growers (9 September 2026). Phoksundo: Rubin Museum (Bon people go round holy places counterclockwise), Nepali Times, Bon voyage, 15 August 2019 (the lake is holy), and the parks department's snow leopard count (2023).
 // A number written ~500 m is an advice figure: it is rounded, not converted to the last foot.
-export const SOURCES = [['Himalayan Rescue Association, on altitude illness', 'https://himalayanrescue.org/health-problems'], ['Himalayan Rescue Association, on how fast to go up', 'https://himalayanrescue.org/altitude'], ['CDC Yellow Book, on high altitude', 'https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html'], ['National Trust for Nature Conservation, visitor code', 'https://epermit.ntnc.org.np/application?agree=on'], ['Rough Guides, on culture and etiquette in Nepal', 'https://www.roughguides.com/nepal/culture-etiquette'], ['Kathmandu Post, on the Three Sisters who train women as guides', 'https://kathmandupost.com/art-culture/2025/12/29/women-cannot-trek-the-myth-three-sisters-set-out-to-break'], ['Kathmandu Post, on the names of Everest', 'https://kathmandupost.com/columns/2025/06/12/a-peak-of-many-names']];
+export const SOURCES = [['Himalayan Rescue Association, on altitude illness', 'https://himalayanrescue.org/health-problems'], ['Himalayan Rescue Association, on how fast to go up', 'https://himalayanrescue.org/altitude'], ['CDC Yellow Book, on high altitude', 'https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html'], ['National Trust for Nature Conservation, visitor code', 'https://epermit.ntnc.org.np/application?agree=on'], ['Rough Guides, on culture and etiquette in Nepal', 'https://www.roughguides.com/nepal/culture-etiquette'], ['Kathmandu Post, on the Three Sisters who train women as guides', 'https://kathmandupost.com/art-culture/2025/12/29/women-cannot-trek-the-myth-three-sisters-set-out-to-break'], ['Kathmandu Post, on the names of Everest', 'https://kathmandupost.com/columns/2025/06/12/a-peak-of-many-names'], ['Rubin Museum, on walking round holy places', 'https://rubinmuseum.org/projecthimalayanart/glossary/circumambulation/'], ['Nepali Times, on Bon at Phoksundo', 'https://nepalitimes.com/bon-voyage'], ['FAO, on the red rice of Jumla', 'https://www.fao.org/mountain-partnership/projects/mountain-partnership-products-initiative/jumla-marshy-rice/en']];
 // A line: [id, kind, when, words, more]. when: a test on what is happening now. more.say: what the voice says when the words hold figures that change as you walk ('' for nothing). more.ask: short answers you can tap, each [button, what Maya says then, more again]; more.set is what Maya remembers about you.
 const clockwise = 'Those carved stones are prayers. Keep them on your right, the way a clock turns. Chortens too.';
 const gompa = ['Going into the gompa? Hat and shoes off, and a quiet voice.', 'Walk around a gompa clockwise, and ask before you take a photo.'];
@@ -156,6 +157,44 @@ const AT = {
     ['Everest Base Camp', 'place', 'You can\'t see the top from here. Funny, right? For that you needed Kala Patthar.'],
     ['Everest Base Camp', 'place', 'That\'s the foot of the icefall. Far enough for us. Dhanyabad for walking with me.'],
   ],
+  rara: [
+    ['Jumla', 'height', 'Did you fly in? Then sleep here tonight. We\'re at ~2,350 m already, and the first climb is a long one.'],
+    ['Jumla', 'custom', 'That\'s Chandannath temple. Shoes off if we go in, and ask before you take a photo.'],
+    ['Jumla', 'place', 'Jumla apples. Have you tried one?', { ask: [['Not yet', 'Then buy two. One for now, and one for the top.'], ['So good', 'Right? Nearly every family here has apple trees.']] }],
+    ['Chere Chaur', 'word', 'A chaur is a meadow. So this one\'s easy to spot.'],
+    ['Danphe Lagna', 'word', 'Lagna means pass. And the danphe is our national bird. The male looks like someone spilled a paint box on him.'],
+    ['Danphe Lagna', 'pace', 'That\'s the highest pass of this trek. Jacket on before you get cold, then down we go.'],
+    ['Nauri Ghat', 'custom', 'Small villages from here on. Say namaste first, and cover your shoulders.'],
+    ['Chautha', 'place', 'If someone offers you red rice, say yes. That\'s marsi, and no rice in the world grows higher.'],
+    ['Bulbule', 'place', 'Red pandas live in these woods. Seen one yet?', { ask: [['I wish', 'Me too. They sleep up in the trees most of the day.'], ['I think so', 'Then you\'re the luckiest person on this trail.']] }],
+    ['Ghurchi Lagna', 'pace', 'From here it\'s a long way down, more than ~1,000 m. Tie your boots tight, so your toes don\'t hit the front.'],
+    ['Pina', 'pace', 'Easy night, low bed. Tomorrow we see the lake.'],
+    ['Jhyari', 'place', 'One more ridge. I won\'t say anything. Just walk.'],
+    ['Lake outlet', 'custom', 'This is a national park. Nothing goes into the lake. No soap, no trash, not even a fruit peel.'],
+    ['Lake outlet', 'place', 'There it is. The biggest lake in Nepal. Want to just stand here for a minute?', { ask: [['Yes', 'Good. I\'m not in a hurry either.'], ['Let\'s keep walking', 'Fine, but look left the whole way.']] }],
+    ['Rara Lake', 'custom', 'Two villages stood by this lake once. Their people had to leave when the park was made. I like to remember that when I\'m here.'],
+    ['Rara Lake', 'place', 'The color changes all day long. Look again in an hour.'],
+    ['Murma Top', 'place', 'Now you see all of it at once. Worth the climb?', { ask: [['Every step', 'I knew it. Dhanyabad for walking with me.'], ['Ask my legs', 'They\'ll forgive you. Dhanyabad for walking with me.']] }],
+  ],
+  phoksundo: [
+    ['Juphal', 'height', 'That plane took you straight up to ~2,500 m. Two easy days now, and your body will thank you.'],
+    ['Juphal', 'place', 'Most people ride a jeep down to the river. We walk. You see more.'],
+    ['Suligad', 'custom', 'The park starts here. Keep your permits handy, and leave plants, animals and firewood alone.'],
+    ['Suligad', 'pace', 'No more road from here. This river takes us all the way to the lake.'],
+    ['Kageni', 'pace', 'Narrow path, big drop. When mules come, stand on the hill side and let them pass.'],
+    ['Chhepka', 'place', 'Snow leopards live up there. They see us. We almost never see them.'],
+    ['Renchi', 'custom', 'Those carved stones are prayers. Buddhists keep them on the right, and Bon people on the left. Do what the people here do.'],
+    ['Saijol', 'height', 'Tomorrow is the big step. Feeling good tonight?', { ask: [['All good', 'Then we go, slowly. Tell me if that changes.'], ['Not sure', 'Then we stay one more night here. The lake isn\'t going anywhere.']] }],
+    ['Chunuwar', 'pace', 'The steepest climb of the trek starts here. Small steps, and no races.'],
+    ['Waterfall viewpoint', 'place', 'Hear it? That\'s the whole lake, falling off the end of the valley.'],
+    ['Ringmo', 'custom', 'Many people here follow Bon. You walk around a Bon shrine counterclockwise, the other way. Not sure? Follow the person in front.'],
+    ['Ringmo', 'height', 'Two nights here would be better than one. Your head will tell you why.'],
+    ['Phoksundo Lake', 'place', 'I\'ve got nothing to say. Just look at that blue.'],
+    ['Phoksundo Lake', 'custom', 'No soap and no trash in this water. For Bon people the lake is holy.'],
+    ['Thasung Tsholing Gompa', 'custom', 'A Bon gompa. Hat and shoes off, a quiet voice, and ask before you take a photo.'],
+    ['Lake viewpoint', 'pace', 'Loose path, and the edge is close. We stay back from it, even for a photo.'],
+    ['Lake viewpoint', 'place', 'Look how it bends away to the north. Dhanyabad for walking with me.'],
+  ],
 };
 const PEAKS = { Everest: 'Sherpas and Tibetans call it Chomolungma. In Nepali it\'s Sagarmatha.', Manaslu: 'The name comes from a Sanskrit word for mind, or spirit.', Machhapuchhre: 'The fish\'s tail. It\'s sacred here, and closed to climbers.', 'Ama Dablam': 'Mother\'s necklace. The hanging ice is the charm on it.', Lhotse: 'The name means south peak.', Nuptse: 'The name means west peak.', Dhaulagiri: 'White mountain. It lives up to its name.', 'Annapurna I': 'Annapurna means full of food. She\'s the goddess who feeds people.', 'Annapurna South': 'Annapurna means full of food. She\'s the goddess who feeds people.', Cholatse: '', Khumbila: 'The god who protects this valley lives there.' };
 export const KINDS = { pace: 'Pace', height: 'Height', custom: 'Customs', word: 'Words', place: 'Places' };   // small talk is not kept in the book
@@ -187,8 +226,8 @@ const A = {
   drink: [['Water and tea, about three liters a day up high.', 'No beer and no sleeping pills. Both slow your breathing at night.'], ['rest', 'table']],
   rest: [['From ~3,000 m on, sleep ~300 to ~400 m higher each night, and no more.', 'And about every ~1,000 m, an extra night in the same bed.'], ['ill', 'fit']],
   fit: [['Not with altitude. Fit people get sick too, because they push harder.', 'Let the slowest one set the pace. Even if it hurts your pride.'], ['pace', 'ill']],
-  manners: [['Give and take with your right hand, or both.', 'Ask before you take someone\'s photo, and cover your shoulders in a village.', 'Keep prayer stones and chortens on your right.'], ['gompa', 'table', 'porters']],
-  gompa: [['Hat and shoes off, a quiet voice, and walk around it clockwise.', 'Ask before you take a photo in there.'], ['table', 'words']],
+  manners: [['Give and take with your right hand, or both.', 'Ask before you take someone\'s photo, and cover your shoulders in a village.', 'Keep prayer stones and chortens on your right. Where people follow Bon, on your left.'], ['gompa', 'table', 'porters']],
+  gompa: [['Hat and shoes off, a quiet voice, and walk around it clockwise. A Bon gompa goes the other way.', 'Ask before you take a photo in there.'], ['table', 'words']],
   table: [['Right hand for giving and taking, and don\'t point your soles at anyone.', 'Once your lips touch a cup, it\'s yours. Passing it on is jutho, so don\'t.'], ['words', 'porters']],
   porters: [['Porters. The basket is a doko, and the strap on the head is a namlo.', 'Say namaste, step to the hill side, and let them pass.', 'Before you book, ask who insures them, and who gives them warm clothes.'], ['women', 'manners']],
   women: [['Yes, and some carry loads too.', 'The Three Sisters in Pokhara have trained more than 2,500 women as guides.'], ['porters', 'words']],

@@ -691,5 +691,185 @@
   "deva": "शुभ रात्रि",
   "sure": false,
   "from": "Nepali spelling, read by the rules in Wikipedia, Nepali phonology. A native speaker has not checked it"
+ },
+ "Rara": {
+  "say": "ɾˈɑːɾɑː",
+  "deva": "रारा",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari",
+  "us": "ɹˈɑɹə"
+ },
+ "Jumla": {
+  "say": "ʤˈumlɑː",
+  "deva": "जुम्ला",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Danphe Lagna": {
+  "say": "ɖˈɑːpʰeː lˈʌɡnɑː",
+  "deva": "डाँफे लग्ना",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "danphe": {
+  "say": "ɖˈɑːpʰeː",
+  "deva": "डाँफे",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Lagna": {
+  "say": "lˈʌɡnɑː",
+  "deva": "लग्ना",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Chere Chaur": {
+  "say": "ʧˈeːɾeː ʧˈWɾ",
+  "deva": "चेरे चौर",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "chaur": {
+  "say": "ʧˈWɾ",
+  "deva": "चौर",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Chautha": {
+  "say": "ʧˈWʈʰɑː",
+  "deva": "चौठा",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Bulbule": {
+  "say": "bˈulbuleː",
+  "deva": "बुलबुले",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Ghurchi Lagna": {
+  "say": "ɡʰˈuɾʧi lˈʌɡnɑː",
+  "deva": "घुर्ची लग्ना",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Nauri Ghat": {
+  "say": "nˈWɾi ɡʰˈɑːʈ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Khali Lagna": {
+  "say": "kʰˈɑːli lˈʌɡnɑː",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Pina": {
+  "say": "pˈinɑː",
+  "deva": "पिना",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Jhyari": {
+  "say": "ʤʰjˈɑːɾi",
+  "deva": "झ्यारी",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Murma": {
+  "say": "mˈuɾmɑː",
+  "deva": "मुर्मा",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari",
+  "us": "mˈʊɹmə"
+ },
+ "Chandannath": {
+  "say": "ʧˈʌndʌnnɑːtʰ",
+  "deva": "चन्दननाथ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "marsi": {
+  "say": "mˈɑːɾsi",
+  "deva": "मार्सी",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari",
+  "us": "mˈɑɹsi"
+ },
+ "Phoksundo": {
+  "say": "pʰoːksˈuɳɖoː",
+  "deva": "फोक्सुण्डो",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Juphal": {
+  "say": "ʤˈupʰɑːl",
+  "deva": "जुफाल",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Suligad": {
+  "say": "sˈuliɡɑːɖ",
+  "deva": "सुलीगाड",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Kageni": {
+  "say": "kˈɑːɡeːni",
+  "deva": "कागेनी",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Chhepka": {
+  "say": "ʧʰˈeːpkɑː",
+  "deva": "छेप्का",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Renchi": {
+  "say": "ɾˈenʧi",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "ɹˈɛnʧi"
+ },
+ "Saijol": {
+  "say": "sˈIʤoːl",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Ringmo": {
+  "say": "ɾˈiŋmoː",
+  "deva": "रिग्मो",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari",
+  "us": "ɹˈɪŋmO"
+ },
+ "Chunuwar": {
+  "say": "ʧˈunuwɑːɾ",
+  "deva": "चुनुवार",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Thasung Tsholing": {
+  "say": "tʰˈɑːsuŋ tsʰˈoːliŋ",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters"
+ },
+ "Gompa": {
+  "say": "ɡˈoːmpɑː",
+  "deva": "गोम्पा",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
+ },
+ "Bon": {
+  "say": "bˈoːn",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Roman letters",
+  "us": "bˈOn"
+ },
+ "Dolpo": {
+  "say": "ɖˈoːlpoː",
+  "deva": "डोल्पो",
+  "sure": false,
+  "from": "Not confirmed: read from the usual spelling in Devanagari"
  }
 }

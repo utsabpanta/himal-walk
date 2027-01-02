@@ -43,6 +43,8 @@ body:
         - Annapurna Base Camp / अन्नपूर्ण आधार शिविर
         - Mardi Himal / मर्दी हिमाल
         - Everest Base Camp / सगरमाथा आधार शिविर
+        - Rara Lake / रारा ताल
+        - Shey Phoksundo / शे-फोक्सुण्डो
   - type: dropdown
     id: know
     attributes:

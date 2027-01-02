@@ -190,4 +190,80 @@ export const SURFACE = {
     [56700, 'boulders', 0], // boulder field
     [57325, 'scree', 0],    // Everest Base Camp
   ],
+  // Rests on: the map (roads, and the one word "unpaved" near Chautha and round the lake), written reports from 2012 to 2026, and ten small photos from March 2015, in snow. Only the top of Danphe Lagna could be placed in them. Village paths are guesses. A stone trail is being laid round the lake, and no report says which part is done.
+  rara: [
+    [400, 'slabs', 0],      // Jumla bazaar
+    [850, 'road', 0],       // edge of Jumla
+    [1930, 'dirt', .05],    // fields above Jumla
+    [7260, 'road', 0],      // to Chere Chaur
+    [7500, 'grass', 0],     // Chere Chaur
+    [9600, 'gravel', .1],   // climb to Danphe Lagna
+    [10410, 'dirt', 0],     // below Danphe Lagna
+    [10970, 'grass', 0],    // Danphe Lagna
+    [11580, 'road', 0],     // towards Khali Lagna
+    [12090, 'grass', 0],    // Khali Lagna
+    [14280, 'road', 0],     // below Khali Lagna
+    [18860, 'forest', .1],  // down to Nauri Ghat
+    [20600, 'road', 0],     // Nauri Ghat
+    [22400, 'gravel', .15], // climb above the Sinja Khola
+    [24500, 'dirt', .05],   // Bhad, Bumra, Neta
+    [25400, 'gravel', .1],  // to Chautha
+    [28380, 'gravel', .1],  // Chautha to Bulbule
+    [29820, 'road', 0],     // above Bulbule
+    [31600, 'forest', .1],  // climb to Ghurchi Lagna
+    [32000, 'grass', 0],    // Ghurchi Lagna
+    [36000, 'forest', .15], // steep way down to Pina
+    [37050, 'dirt', .05],   // Pina
+    [38250, 'dirt', .1],    // down to the stream
+    [39500, 'dirt', .2],    // climb to Topla
+    [41130, 'dirt', 0],     // Topla
+    [41360, 'road', 0],     // road
+    [42700, 'dirt', .05],   // Jhyari
+    [45260, 'forest', .1],  // climb to the ridge
+    [45870, 'road', 0],     // the ridge top
+    [46500, 'forest', .05], // down to the lake
+    [49150, 'dirt', 0],     // south shore of Rara Lake
+    [51020, 'slabs', 0],    // outlet to the park office
+    [52890, 'slabs', 0],    // back to the outlet
+    [53500, 'dirt', 0],     // towards Majhghatta
+    [56000, 'forest', .35], // climb to Murma Top
+    [56490, 'grass', 0],    // Murma Top
+  ],
+  // Rests on: the map (14.9 km tagged dirt and 18.9 km only "unpaved"), a land cover map made from satellite pictures, trip reports from 1976 to 2026, most of them since 2018, and photos on two web pages from 2024 and 2026. Two places could be told from the photos: the Bhim bridge and the viewpoint. One more, of mules on a stony dirt path through the gorge forest, fits the stretches there. Village paths are guesses. Work on a road or wider path has begun at the lower end, so the gorge may look different now.
+  phoksundo: [
+    [280, 'slabs', .3],     // Juphal
+    [1440, 'dirt', .3],     // down through the village
+    [1530, 'road', 0],      // jeep track
+    [3130, 'dirt', .1],     // terraces
+    [3240, 'road', 0],      // jeep road
+    [4190, 'dirt', .15],    // down to the river
+    [7050, 'road', 0],      // road to Suligad
+    [7210, 'slabs', .5],    // Bhim bridge
+    [10400, 'dirt', .05],   // into the gorge
+    [11600, 'gravel', .05], // landslides before Kageni
+    [15200, 'dirt', .05],   // Kageni, Raktan
+    [16300, 'forest', .05], // to Shyanta
+    [16800, 'dirt', .05],   // Shyanta
+    [18600, 'forest', .15], // climb to Chhepka
+    [19000, 'dirt', .05],   // Chhepka
+    [23000, 'forest', .1],  // forest above Chhepka
+    [24900, 'rock', .15],   // cliffs above the river
+    [26950, 'forest', .05], // beside the river
+    [27750, 'dirt', .05],   // Renchi
+    [29600, 'forest', .05], // after Renchi
+    [30700, 'dirt', .05],   // Sanduwa
+    [31900, 'forest', .05], // to Saijol
+    [33700, 'dirt', .05],   // Saijol, Chunuwar
+    [34300, 'rock', .15],   // rocky rise at Palam
+    [35350, 'sand', .1],    // the dusty zigzags
+    [35860, 'rock', .3],    // cliff path by the waterfall
+    [37000, 'forest', .05], // down through birch and pine
+    [37900, 'dirt', 0],     // the wide path to Ringmo
+    [38450, 'dirt', .05],   // Ringmo
+    [38700, 'grass', 0],    // the lake shore
+    [39600, 'forest', .05], // to the gompa
+    [40100, 'dirt', .05],   // above the gompa
+    [40600, 'gravel', 0],   // bare slope
+    [41180, 'grass', 0],    // the viewpoint ridge
+  ],
 };

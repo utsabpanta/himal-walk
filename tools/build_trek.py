@@ -115,7 +115,10 @@ for r in rows('water'):
     G=shapely.Polygon(p).buffer(0); G=max(G.geoms,key=lambda a:a.area) if G.geom_type!='Polygon' else G; h=round(float(np.percentile(tri(D,p[:,0],p[:,1]),35)),1); q=np.array(G.simplify(4).exterior.coords)
     x0,z0,x1,z1=G.bounds; i0,j0,i1,j1=[int(v) for v in (*gi(x0-60,z0-60),*gi(x1+60,z1+60))]; j,i=[a.ravel() for a in np.mgrid[max(0,j0):min(4098,j1)+1,max(0,i0):min(4098,i1)+1]]; x=(i-1)*30.-61440; z=(j-1)*30.-61440; P_=shapely.points(x,z); d=shapely.distance(G,P_); far=tt.query(np.c_[x,z])[0]>45
     a=(d==0)&far; D[j[a],i[a]]=np.minimum(D[j[a],i[a]],h-1.); a=(d>0)&(d<45)&far; D[j[a],i[a]]=np.maximum(D[j[a],i[a]],h+1.)
-    lakes.append(dict(n=(r['names'] or {}).get('primary') or '',h=h,p=q.round().astype(int).ravel().tolist()))
+    lake=dict(n=(r['names'] or {}).get('primary') or '',h=h,p=q.round().astype(int).ravel().tolist())
+    if G.area>1e6:                                   # a big lake keeps its own blue: how much red, green and blue light the water sent back, away from the shore
+        S_=np.load(C+'sat_core.npy',mmap_mode='r'); W_=G.buffer(-150); ox,oz=CORE['e0']-OE,ON-CORE['n1']; i0,i1,j0,j1=int((x0-ox)//10),int((x1-ox)//10),int((z0-oz)//10),int((z1-oz)//10); jj,ii=np.mgrid[j0:j1:8,i0:i1:8]; m=shapely.contains_xy(W_,ii*10.+ox,jj*10.+oz); lake['c']=[round(float(np.median(S_[b][jj[m],ii[m]]))/1e4,4) for b in range(3)]; print('lake',lake['n'],'%.1f km2, blue'%(G.area/1e6),lake['c'])
+    lakes.append(lake)
 # ---------- tiles ----------
 def tiles():
     sel={4:{(i,j) for i in range(4) for j in range(4)},3:{(i,j) for i in range(8) for j in range(8)}}

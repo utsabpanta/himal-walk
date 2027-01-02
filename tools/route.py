@@ -28,6 +28,16 @@ for i,s in enumerate(S):
         m=((u+v)/2)/tot; isb=any(x<=m<=y for x,y in br)
         d=v-u; w=3 if gone else 0 if named else 1 if foot else 2
         for p,q in((a,b),(b,a)): adj.setdefault(key(p),[]).append((key(q),w,d,isb,named,s['class'],i))
+JOIN=T.ROUTE.get('join',0)                           # metres: where the map leaves a path's loose end just short of another way, step across
+if JOIN:
+    from scipy.spatial import cKDTree
+    K=list(adj); M=np.array([(k[0]*math.cos(math.radians(k[1]))*111320,k[1]*110800) for k in K]); tr=cKDTree(M)
+    for a,(k,m) in enumerate(zip(K,M)):
+        if len({e[0] for e in adj[k]})>1: continue
+        for b in tr.query_ball_point(m,JOIN):
+            if b==a or K[b] in {e[0] for e in adj[k]}: continue
+            d=float(np.hypot(*(M[b]-m)))
+            for p,q in((K[a],K[b]),(K[b],K[a])): adj[p].append((q,1,d*3,False,False,'path',adj[k][0][6]))
 def near(lon,lat): return min(adj,key=lambda k:(k[0]-lon)**2*.77+(k[1]-lat)**2)
 def path(a,b,track=TRACK):
     D={a:0};P={};h=[(0,a)]

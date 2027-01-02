@@ -42,7 +42,7 @@ ${h(U.days)}
 <table class="days" role="table"><thead><tr>${[U.day, U.way, U.far, U.up, U.sleep, U.night].map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead><tbody role="rowgroup">
 ${M.days.map((d, i) => `<tr role="row"><th scope="row" role="rowheader">${i + 1}</th><td role="cell"><b>${esc(d.from)} ${P.lang === 'fr' ? 'à' : P.lang === 'de' ? 'bis' : 'to'} ${esc(d.to)}</b><br>${esc(notes[i])}</td><td role="cell" data-l="${esc(U.far)}">${N.km(d.far)}</td><td role="cell" data-l="${esc(U.up)}">${N.m(d.up, 50)}</td><td role="cell" data-l="${esc(U.sleep)}">${d.bed === null ? '' : N.m(d.bed)}</td><td role="cell" data-l="${esc(U.night)}">${d.more === null ? '' : `${d.fast ? '<strong>' : ''}${d.more < 0 ? '−' : '+'}${N.m(Math.abs(d.more))}${d.fast ? '</strong>' : ''}`}</td></tr>`).join('\n')}
 </tbody></table>
-<p class="note">${esc(U.bold)}</p>
+${M.days.some((d) => d.fast) ? `<p class="note">${esc(U.bold)}</p>` : ''}
 <p class="warn">${esc(C.sleep || T.ready.sleep.replace(/(\d+) m\b/g, (a, v) => `${a} (${N.n(near(v * FT, 50))} ft)`))}</p>
 ${cite(['hra', 'hra2', 'cdc', ...(C.sleepSrc || [])])}
 ${img(C.pics[2])}

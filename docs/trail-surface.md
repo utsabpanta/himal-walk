@@ -16,6 +16,8 @@ It is a judgement, not a survey. Nobody has walked these treks with a notebook f
 | Annapurna Base Camp | 59.1 km | 24% | 62% | 13% | 33% | 57% | 1% | 8% |
 | Mardi Himal | 27.0 km | 34% | 50% | 16% | 39% | 53% | 2% | 6% |
 | Everest Base Camp | 57.3 km | 44% | 49% | 7% | 60% | 27% | 6% | 7% |
+| Rara Lake | 56.5 km | 22% | 47% | 30% | 1% | 75% | 5% | 18% |
+| Shey Phoksundo | 41.2 km | 37% | 45% | 18% | 2% | 59% | 23% | 16% |
 
 "Stretches with a photo" means that a photo we looked at shows the path on that stretch, or on that part of the day's walk. It does not mean that every metre was seen.
 
@@ -27,6 +29,8 @@ Kilometres of each kind:
 | Annapurna Base Camp | 6.8 | 18.3 | 1.4 | 16.8 | 1.2 | 2.8 | 2.6 | 0.0 | 0.0 | 9.2 | 20.2 |
 | Mardi Himal | 1.9 | 11.7 | 0.0 | 10.2 | 0.0 | 0.7 | 1.7 | 0.0 | 0.0 | 0.8 | 7.7 |
 | Everest Base Camp | 21.2 | 2.2 | 14.1 | 7.4 | 1.3 | 6.7 | 0.3 | 0.6 | 3.4 | 0.0 | 7.9 |
+| Rara Lake | 13.7 | 16.1 | 7.8 | 4.1 | 0.0 | 0.0 | 2.2 | 0.0 | 0.0 | 12.6 | 3.9 |
+| Shey Phoksundo | 17.1 | 14.0 | 1.7 | 0.4 | 3.0 | 0.0 | 0.8 | 0.0 | 1.1 | 3.1 | 3.2 |
 
 ## What the map data says
 
@@ -38,13 +42,15 @@ We matched each path to the Overture Maps roads and paths (release 2026-12-16, m
 | Annapurna Base Camp | 59.1 km | 14.7 km | 9.8 km | 4.9 km (paving stones) | 2.8 km |
 | Mardi Himal | 27.0 km | 7.5 km | 7.0 km | 0.5 km (gravel) | 0 km |
 | Everest Base Camp | 57.3 km | 5.4 km | 4.6 km | 0.8 km (paving stones, dirt) | 1.1 km |
-| all four | 265.0 km | 148.5 km (56%) | 141.4 km | **6.3 km (2.4%)** | 3.9 km |
+| Rara Lake | 56.5 km | about 9 km | about 9 km | 0 km | 0 km |
+| Shey Phoksundo | 41.2 km | 37.0 km | 18.9 km | 18.0 km (dirt, gravel, paving stones) | 0.1 km |
+| all six | 362.7 km | 194 km (54%) | 169 km | **24 km (7%)** | 4.0 km |
 
-So the map data alone cannot answer the question. On Manaslu one word, "unpaved", covers nearly everything. The 4.9 km of "paving stones" on Annapurna sit on the jeep road from Birethanti to Hile, and every report we read calls that road dirt or gravel, so we went with the walkers. The steps tag is good where it is used (Chhomrong, the stairs on both sides of the Hillary Bridge), but the Ulleri staircase, the best known of all, does not carry it.
+So the map data alone cannot answer the question. On Manaslu one word, "unpaved", covers nearly everything. The 4.9 km of "paving stones" on Annapurna sit on the jeep road from Birethanti to Hile, and every report we read calls that road dirt or gravel, so we went with the walkers. The steps tag is good where it is used (Chhomrong, the stairs on both sides of the Hillary Bridge), but the Ulleri staircase, the best known of all, does not carry it. Shey Phoksundo is the one trek where the map often names the ground: 14.9 km of it are tagged "dirt".
 
 ## The photos
 
-Each photo was opened and looked at. Nine Wikimedia Commons photos of Everest were seen only at the size of a search result, because the site asked us to slow down, and we did. Where a page does not give the day of a photo, we give the month since when it has been on the web, from the page or from the picture's address. None of these photos is copied into this project.
+Each photo was opened and looked at. Nine Wikimedia Commons photos of Everest were seen only at the size of a search result, because the site asked us to slow down, and we did. Where a page does not give the day of a photo, we give the month since when it has been on the web, from the page or from the picture's address. For Rara Lake and Shey Phoksundo we found very few photos that show the path, so nearly everything there rests on the map and on what walkers wrote. None of these photos is copied into this project.
 
 ## Manaslu Circuit
 
@@ -248,6 +254,90 @@ Rests on: 1.1 km that the map marks as steps, photos from 2013, 2018, 2019, 2024
 | 54.80 | 56.70 | boulder field | boulders | 0 | A single line among granite blocks. [path to base camp](https://www.bestheritagetour.com/blog/trail-from-gorakshep-to-ebc), [Triptins, base camp](https://triptins.com/gorak-shep-to-everest-base-camp/) | fairly sure |
 | 56.70 | 57.33 | Everest Base Camp | scree | 0 | Loose grit rolling over ice. [all-round photo at base camp, 30 Apr 2024](https://commons.wikimedia.org/wiki/File:Mapillary_%28gallimaps%29_2024-04-30_07H08M44S500_%28769652588701879_at_rRikwTcQ7W9zA8F5x4SpIe_with_Labpano_Pilot_Era%29.jpg), [path to base camp](https://www.bestheritagetour.com/blog/trail-from-gorakshep-to-ebc) | sure |
 
+## Rara Lake
+
+Rests on: the map (roads, and the one word "unpaved" near Chautha and round the lake), written reports from 2012 to 2026, and ten small photos from March 2015, in snow. Only the top of Danphe Lagna could be placed in them. Village paths are guesses. A stone trail is being laid round the lake, and no report says which part is done.
+
+| from km | to km | where | kind | steps | what it rests on | how sure |
+|---|---|---|---|---|---|---|
+| 0.00 | 0.40 | Jumla bazaar | slabs | 0 | The guide says the bazaar is paved with flagstones. Map: road. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/) | fairly sure |
+| 0.40 | 0.85 | edge of Jumla | road | 0 | Map: road | sure |
+| 0.85 | 1.93 | fields above Jumla | dirt | .05 | Map: path, nothing about the ground | a guess |
+| 1.93 | 7.26 | to Chere Chaur | road | 0 | Map: road. Wide enough for a jeep and muddy when wet in 2015. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172), [Jumla blog, Jul 2015](https://jumlanepal.blogspot.com/2015/07/travel-to-khali-highest-pass-to-reach.html) | sure |
+| 7.26 | 7.50 | Chere Chaur | grass | 0 | Wide grassy meadow. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/), [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172), [Jumla blog, Jul 2015](https://jumlanepal.blogspot.com/2015/07/travel-to-khali-highest-pass-to-reach.html) | fairly sure |
+| 7.50 | 9.60 | climb to Danphe Lagna | gravel | .1 | A rocky trail for more than two hours. The split between loose stones and bare rock is ours. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 9.60 | 10.41 | below Danphe Lagna | dirt | 0 | Bare soil that melting snow turns to slush. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 10.41 | 10.97 | Danphe Lagna | grass | 0 | In March 2015 the top was bare brown soil between patches of snow, with prayer flags: one of the [ten small photos in the Tripoto report](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172). Grassy pasture leads up to the pass from this side. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/) | fairly sure |
+| 10.97 | 11.58 | towards Khali Lagna | road | 0 | Map: road | sure |
+| 11.58 | 12.09 | Khali Lagna | grass | 0 | Open grassland with sheep. [Jumla blog, Jul 2015](https://jumlanepal.blogspot.com/2015/07/travel-to-khali-highest-pass-to-reach.html), [Spotlight Nepal, Mar 2025](https://www.spotlightnepal.com/2025/03/28/two-day-trek-jumla-rara) | fairly sure |
+| 12.09 | 14.28 | below Khali Lagna | road | 0 | Map: road. Landslides may have cut it: a reader said so in 2020. [Jumla blog, Jul 2015](https://jumlanepal.blogspot.com/2015/07/travel-to-khali-highest-pass-to-reach.html) | sure |
+| 14.28 | 18.86 | down to Nauri Ghat | forest | .1 | Thick forest, steep, birch in places. [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara), [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/), [Spotlight Nepal, Mar 2025](https://www.spotlightnepal.com/2025/03/28/two-day-trek-jumla-rara) | fairly sure |
+| 18.86 | 20.60 | Nauri Ghat | road | 0 | Map: road | sure |
+| 20.60 | 22.40 | climb above the Sinja Khola | gravel | .15 | Rough stones, poorly kept, with meltwater running over them. Said of the whole way from Nauri Ghat to Bulbule. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 22.40 | 24.50 | Bhad, Bumra, Neta | dirt | .05 | Village paths and fields. Map: path, nothing about the ground | a guess |
+| 24.50 | 25.40 | to Chautha | gravel | .1 | Rough stones, as above. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 25.40 | 28.38 | Chautha to Bulbule | gravel | .1 | Rough stones and running water. Map: unpaved from 25.4 to 27.9 km. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 28.38 | 29.82 | above Bulbule | road | 0 | Map: road. Part of the road from Bulbule to Talcha. [Kathmandu Post, Apr 2026](https://kathmandupost.com/national/2026/04/11/karnali-highway-upgrade-in-limbo-10-contracts-scrapped) | sure |
+| 29.82 | 31.60 | climb to Ghurchi Lagna | forest | .1 | Pine and birch forest with steep rocks. [Spotlight Nepal, Mar 2025](https://www.spotlightnepal.com/2025/03/28/two-day-trek-jumla-rara) | fairly sure |
+| 31.60 | 32.00 | Ghurchi Lagna | grass | 0 | A large meadow where cattle graze, pine forest around it. [Spotlight Nepal, Mar 2025](https://www.spotlightnepal.com/2025/03/28/two-day-trek-jumla-rara), [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara) | fairly sure |
+| 32.00 | 36.00 | steep way down to Pina | forest | .15 | Steep down through pine forest beside a stream, with some rocky spurs. No report speaks of stairs, so the steps are our guess. Map: 70 m of road at 34.4 km. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/), [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara), [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172) | fairly sure |
+| 36.00 | 37.05 | Pina | dirt | .05 | Village paths | a guess |
+| 37.05 | 38.25 | down to the stream | dirt | .1 | Steep down, then a river to cross. Nothing about the ground. [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara) | a guess |
+| 38.25 | 39.50 | climb to Topla | dirt | .2 | 20 to 27 percent on our heights. Nothing about the ground | a guess |
+| 39.50 | 41.13 | Topla | dirt | 0 | Map: path, nothing about the ground | a guess |
+| 41.13 | 41.36 | road | road | 0 | Map: road | sure |
+| 41.36 | 42.70 | Jhyari | dirt | .05 | Village paths and fields | a guess |
+| 42.70 | 45.26 | climb to the ridge | forest | .1 | Cedar forest, with a small pasture on the way. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/), [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara) | fairly sure |
+| 45.26 | 45.87 | the ridge top | road | 0 | Map: road. The older guide describes a grassy ridge. [Great Himalaya Trail, Rara circuit, no date](https://www.greathimalayatrail.com/tour-item/rara-lake/) | sure |
+| 45.87 | 46.50 | down to the lake | forest | .05 | Dense forest. [Tripoto walk report, Mar 2015](https://www.tripoto.com/nepal/trips/jumla-to-rara-lake-649172), [walk diary, Oct 2012](https://sites.google.com/view/maze215/travel-blog/rara) | fairly sure |
+| 46.50 | 49.15 | south shore of Rara Lake | dirt | 0 | Map: unpaved. May be stone by now: see the next line. [Online Khabar, 5 Nov 2026](https://english.onlinekhabar.com/?p=598366) | a guess |
+| 49.15 | 51.02 | outlet to the park office | slabs | 0 | A stone trail is being laid round the lake, with about 11 of 15 km said to be paved, but no report says which part. We put it on the side with the hotels. Reports disagree: one counts 1 km in 2025, and the same 2026 article gives 20 percent progress. Map: unpaved. [Online Khabar, 5 Nov 2026](https://english.onlinekhabar.com/?p=598366), [Kathmandu Post, Feb 2024](https://kathmandupost.com/karnali-province/2024/02/21/cycle-track-construction-around-rara-lake-moving-at-snail-s-pace), [Kathmandu Post, Aug 2025](https://kathmandupost.com/money/2025/08/03/rara-draws-tourists-but-poor-amenities-keep-them-from-staying-longer-or-returning) | a guess |
+| 51.02 | 52.89 | back to the outlet | slabs | 0 | Same way. [Online Khabar, 5 Nov 2026](https://english.onlinekhabar.com/?p=598366) | a guess |
+| 52.89 | 53.50 | towards Majhghatta | dirt | 0 | Map: path, nothing about the ground | a guess |
+| 53.50 | 56.00 | climb to Murma Top | forest | .35 | Forest path, sometimes muddy, sometimes stairs, steeper as it goes up. How much is stairs is our guess. [Ratopati, year not shown](https://english.ratopati.com/story/82077/lets-go-rara-lets-go-for-a-walk) | fairly sure |
+| 56.00 | 56.49 | Murma Top | grass | 0 | The report speaks of meadows all around the top, not of the path. [Ratopati, year not shown](https://english.ratopati.com/story/82077/lets-go-rara-lets-go-for-a-walk) | a guess |
+
+## Shey Phoksundo
+
+Rests on: the map (14.9 km tagged dirt and 18.9 km only "unpaved"), a land cover map made from satellite pictures, trip reports from 1976 to 2026, most of them since 2018, and photos on two web pages from 2024 and 2026. Two places could be told from the photos: the Bhim bridge and the viewpoint. One more, of mules on a stony dirt path through the gorge forest, fits the stretches there. Village paths are guesses. Work on a road or wider path has begun at the lower end, so the gorge may look different now.
+
+| from km | to km | where | kind | steps | what it rests on | how sure |
+|---|---|---|---|---|---|---|
+| 0.00 | 0.28 | Juphal | slabs | .3 | Map: path, paving stones. Stairs lead down from the airstrip. [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/) | sure |
+| 0.28 | 1.44 | down through the village | dirt | .3 | Map: path, unpaved. "Down and down on stairs past villagers". How much of it is stairs is ours. [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/) | fairly sure |
+| 1.44 | 1.53 | jeep track | road | 0 | Map: track, no surface tag | sure |
+| 1.53 | 3.13 | terraces | dirt | .1 | Map: path, dirt | sure |
+| 3.13 | 3.24 | jeep road | road | 0 | Map: track, gravel | sure |
+| 3.24 | 4.19 | down to the river | dirt | .15 | Map: path, no surface tag. The steepest part of the way down, in open fields | a guess |
+| 4.19 | 7.05 | road to Suligad | road | 0 | Map: road, gravel, with two short bits of path. A dusty road with motorbikes and trucks. [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/) | sure |
+| 7.05 | 7.21 | Bhim bridge | slabs | .5 | Map: steps at both ends, a metal bridge between them. A long hanging bridge: [photo, walked Oct 2024](https://travelnepaltoday.com/phoksundo-lake-trek/). The stone is our guess | fairly sure |
+| 7.21 | 10.40 | into the gorge | dirt | .05 | Map: path, dirt. Fine dust on about half of the way to Chhepka, from building work. [Bold Himalaya, no date](https://boldhimalaya.com/trip/shey-phoksundo-lake-trek/), [Online Khabar, Nov 2018](https://www.onlinekhabar.com/2018/11/721975), [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/) | sure |
+| 10.40 | 11.60 | landslides before Kageni | gravel | .05 | Dry landslides and falling rocks, on a path strewn with stones. The map says dirt, and the exact spot is ours. [Travel Nepal Today, walked Oct 2024](https://travelnepaltoday.com/phoksundo-lake-trek/), [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/), [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/) | fairly sure |
+| 11.60 | 15.20 | Kageni, Raktan | dirt | .05 | Map: path, dirt. Open slopes, a mule path high above the river. [Shilapatra, Jun 2023](https://shilapatra.com/detail/115511), [Online Khabar, Nov 2018](https://www.onlinekhabar.com/2018/11/721975) | sure |
+| 15.20 | 16.30 | to Shyanta | forest | .05 | Map: path, dirt. Land cover: trees. "Forest trail, wooden bridges". [Travel Nepal Today, walked Oct 2024](https://travelnepaltoday.com/phoksundo-lake-trek/), [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/) | sure |
+| 16.30 | 16.80 | Shyanta | dirt | .05 | Map: path, dirt | sure |
+| 16.80 | 18.60 | climb to Chhepka | forest | .15 | Map: path, dirt as far as 18.3. Land cover: trees. Uphill in thick forest, narrow, with a long drop to the river. [Shilapatra, Jun 2023](https://shilapatra.com/detail/115511), [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/), [Kantipur, Nov 2025](https://ekantipur.com/koseli/2025/11/01/she-phoksundo-an-exciting-trek-42-21.html) | sure |
+| 18.60 | 19.00 | Chhepka | dirt | .05 | Village path. Map: unpaved | a guess |
+| 19.00 | 23.00 | forest above Chhepka | forest | .1 | Map: path, unpaved. Land cover: trees. An easy small path strewn with leaves, in pine, cedar and birch. [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/), [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/), [Travel Nepal Today, walked Oct 2024](https://travelnepaltoday.com/phoksundo-lake-trek/) | fairly sure |
+| 23.00 | 24.90 | cliffs above the river | rock | .15 | Reports speak of cliffs and steeper climbs about two hours after Chhepka. None says that the path is bare rock, and the spot is ours. Map: unpaved. [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/), [Ratopati, Apr 2023](https://www.ratopati.com/story/360082/nepal-she-phoksundo-lake), [Tripoto, Oct 2019](https://www.tripoto.com/nepal/trips/shey-phoksundo-lake-trek-in-8days-the-jewel-of-dolpa-5dbb0398a1973) | a guess |
+| 24.90 | 26.95 | beside the river | forest | .05 | Map: path, unpaved. Land cover: trees, with the water close by. [Ratopati, Apr 2023](https://www.ratopati.com/story/360082/nepal-she-phoksundo-lake), [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/) | fairly sure |
+| 26.95 | 27.75 | Renchi | dirt | .05 | Village path and open ground. Map: unpaved | a guess |
+| 27.75 | 29.60 | after Renchi | forest | .05 | Map: path, unpaved, and dirt for 0.4 km. Land cover: trees. Pine, birch and juniper. [Bold Himalaya, no date](https://boldhimalaya.com/trip/shey-phoksundo-lake-trek/), [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/) | fairly sure |
+| 29.60 | 30.70 | Sanduwa | dirt | .05 | Map: path, unpaved, and dirt for 0.2 km. Land cover: open ground | fairly sure |
+| 30.70 | 31.90 | to Saijol | forest | .05 | Map: path, unpaved. Land cover: trees. A quiet forest path after the army camp. [Shilapatra, Jun 2023](https://shilapatra.com/detail/115511) | fairly sure |
+| 31.90 | 33.70 | Saijol, Chunuwar | dirt | .05 | Map: path, unpaved. Land cover: open ground. Reports call it easy and say nothing of the ground. [Travel Nepal Today, walked Oct 2024](https://travelnepaltoday.com/phoksundo-lake-trek/) | a guess |
+| 33.70 | 34.30 | rocky rise at Palam | rock | .15 | "A rocky uphill begins at Palam". Map: unpaved. [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/) | fairly sure |
+| 34.30 | 35.35 | the dusty zigzags | sand | .1 | Dust like spilled flour, and shoes sink in it. The map says dirt from 34.6. Zigzags in full sun. [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/), [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/), [Bold Himalaya, no date](https://boldhimalaya.com/trip/shey-phoksundo-lake-trek/) | fairly sure |
+| 35.35 | 35.86 | cliff path by the waterfall | rock | .3 | A narrow ledge, in places stones laid on timber, and one stretch of stairs with a railing. The exact spot is ours. [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/), [Gorkhapatra, Dec 2026](https://www.gorkhapatraonline.com/news/231587), [Blissful Hiker, Jun 2026](https://blissfulhiker.com/great-himalaya-trail-kathmandu-to-lake-phoksundo/) | fairly sure |
+| 35.86 | 37.00 | down through birch and pine | forest | .05 | Map: path, dirt as far as 36.5, then unpaved. Land cover: trees in patches. [Bold Himalaya, no date](https://boldhimalaya.com/trip/shey-phoksundo-lake-trek/), [Online Khabar, Dec 2024](https://www.onlinekhabar.com/?p=1590307) | fairly sure |
+| 37.00 | 37.90 | the wide path to Ringmo | dirt | 0 | Wide and level, without dust. Map: unpaved. [Sahitya Post, Dec 2024](https://archive.sahityapost.com/gair-aakhyan/gair-aakhyan-travelog/159591/) | fairly sure |
+| 37.90 | 38.45 | Ringmo | dirt | .05 | Stone houses and prayer walls. No report says what the lanes are made of | a guess |
+| 38.45 | 38.70 | the lake shore | grass | 0 | A flat, grassy south end, told by a very old report. Map: unpaved, with 30 m of gravel. [Himalayan Journal, 1976](https://www.himalayanclub.org/hj/34/9/phoksumdo-lake/) | fairly sure |
+| 38.70 | 39.60 | to the gompa | forest | .05 | A trail along the forested east shore. Map: path, unpaved. Land cover: trees. [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/), [Ratopati, Apr 2023](https://www.ratopati.com/story/360082/nepal-she-phoksundo-lake) | fairly sure |
+| 39.60 | 40.10 | above the gompa | dirt | .05 | Map: path, no surface tag. Land cover: mostly grass. Steep and not marked. [Amateur Traveler, May 2026](https://amateurtraveler.com/phoksundo-lake-nepal/) | a guess |
+| 40.10 | 40.60 | bare slope | gravel | 0 | Map: path, no surface tag. Land cover: half bare ground. Scree and slippery sand are reported on the climb to Ringmo La, not here. [Himalayan Trails, no date](https://himalayan-trails.com/product/adventure-treks/phoksundo-lake-trek/) | a guess |
+| 40.60 | 41.18 | the viewpoint ridge | grass | 0 | Dry grass with pale rock showing through: [photo, on the web since May 2026](https://amateurtraveler.com/phoksundo-lake-nepal/). Map: path, no surface tag. Land cover: mostly grass | fairly sure |
+
 ## Are our climbs too flat?
 
 "Ours" is the walking height in the trek files, every 10 m. Up and down count only changes of more than 5 m. "Steepest" is over 500 m, then over 100 m.
@@ -280,7 +370,7 @@ Rests on: 1.1 km that the map marks as steps, photos from 2013, 2018, 2019, 2024
 
 **The big climbs are right.** Most come out within about 15 percent of what people publish. Three do not: the way to Everest base camp is low, and the climbs to Australian Camp and to Low Camp are high, because our Kande and our Forest Camp sit lower than in the guides. Ulleri is a good check: 3,280 steps over our 524 m makes 16 cm a step, which is what a step is. Published walks are often longer than ours and go up and down more, which fits our smoothing, GPS wobble and side trips.
 
-**The short steep pieces are missing, and the tool does that on purpose.** `tools/build_trek.py` trims the path so that it does not climb steeper than 42 percent for long (`steady`, `g=.42`), and then smooths it over about 80 m. So on none of the four treks does any 20 m piece reach more than 42 percent, and the steepest 20 m is almost the same as the steepest 100 m. Real staircases are steeper than that in places: a stair of 16 cm up and 28 cm forward is 57 percent. Hiking Project gives a steepest grade of [62 percent on Everest](https://hikingproject.com/trail/7020373/everest-base-camp-trek) and [75 percent on Mardi](https://hikingproject.com/trail/7048293/mardi-himal-base-camp-trek), though numbers like these come from GPS and can run high. The ground data has one height every 30 m, so it cannot show a single flight of stairs either. Where `steps` is high, the drawing can put the flights and landings back without touching the total climb.
+**The short steep pieces are missing, and the tool does that on purpose.** `tools/build_trek.py` trims the path so that it does not climb steeper than 42 percent for long (`steady`, `g=.42`), and then smooths it over about 80 m. So on none of the treks does any 20 m piece reach more than 42 percent, and the steepest 20 m is almost the same as the steepest 100 m. Real staircases are steeper than that in places: a stair of 16 cm up and 28 cm forward is 57 percent. Hiking Project gives a steepest grade of [62 percent on Everest](https://hikingproject.com/trail/7020373/everest-base-camp-trek) and [75 percent on Mardi](https://hikingproject.com/trail/7048293/mardi-himal-base-camp-trek), though numbers like these come from GPS and can run high. The ground data has one height every 30 m, so it cannot show a single flight of stairs either. Where `steps` is high, the drawing can put the flights and landings back without touching the total climb.
 
 **Two tops are low.** Kala Patthar stands at 5,597 m here and 5,644 m in guidebooks. Base camp is 5,287 m here and 5,364 m in guidebooks.
 

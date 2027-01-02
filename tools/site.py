@@ -23,7 +23,7 @@ own={f:plain(f) for f in sorted(os.listdir(os.path.join(src,'src')))}; own['app.
 a='a/'+tag(b''.join(k.encode()+v for k,v in own.items())); shutil.rmtree(os.path.join(out,'a'),ignore_errors=True)
 for f,b in own.items(): put(f'{a}/{f}',b)
 t=read('index.html').decode(); name='Himal Walk: trekking in Nepal'
-say='Walk to Everest Base Camp, Annapurna Base Camp or Mardi Himal, or around the Manaslu Circuit, in your browser, in 3D, along the real mapped path and the real shape of the Himalaya.'
+say='Walk to Everest Base Camp, Annapurna Base Camp, Mardi Himal, Rara Lake or Shey Phoksundo, or around the Manaslu Circuit, in your browser, in 3D, along the real mapped path and the real shape of the Himalaya.'
 head=f'''<meta name="description" content="{say}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{name}"><meta property="og:description" content="{say}"><meta property="og:url" content="{url}">

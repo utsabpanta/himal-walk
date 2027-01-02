@@ -1,5 +1,5 @@
 """Finds the tea houses and lodges that public map records show along each trek, and writes src/lodges.js.
-python3 overture.py <trek> places/place buildings/building   first (Mardi Himal uses Annapurna's download), then   python3 lodges.py
+python3 overture.py <trek> places/place buildings/building   first (Mardi Himal uses Annapurna's download), then   python3 lodges.py   (or name one trek after it, to make only that list again)
 Two open sources: names on buildings in OpenStreetMap, and the Places layer of Overture Maps (from Meta, Microsoft and Foursquare).
 A record says that somebody mapped a lodge here once. It does not say that it is open, and many lodges have no record.
 What people told us is in lodges.fixes.json, and is put on top at the end (fix_lodges.py does only that, without any download)."""
@@ -7,8 +7,9 @@ import sys, os, json, re, zlib, importlib, collections, difflib
 import numpy as np, pyarrow.parquet as pq, pyarrow.compute as pc, shapely
 from pyproj import Transformer
 from place import cache, grids
+from fix_lodges import write, mend, read             # corrections from people who know the place come last
 REACH=300                                            # metres from the path
-LODGE=re.compile(r"\b(lodges?|loge|guest ?-?houses?|hotels?|tea ?-?house|tea ?shop|inn|home ?-?stay|resort|hostel|bhatti|motel)\b",re.I)
+LODGE=re.compile(r"\b(lodges?|loge|guest ?-?houses?|hotels?|tea ?-?house|tea ?shop|inn|(?:ho\w+ ?-?|khali )?stay|resort|hostel|bhatti|motel)\b",re.I)
 NOT=re.compile(r"\b(school|hospital|clinic|police|army|office|museum|monaster|gomp?a|temple|bank|treks?\b|trekking|expedition|travels?|tours?|adventure|heli|kathmandu|thamel|pvt|ltd|association|helipad|toilet|kitchen|store room|staff|package|pokhara|sarangkot|camping zone|station)",re.I)
 PLAIN=re.compile(r"\b(the|and|n|at|lodges?|loge|guesthouses?|houses?|hotels?|restaurants?|resturants?|restro|tea|inn|home|stay|homestay|resorts?|hostel|cafe|bar|bakery|pvt|ltd|nepal|new|namche|baza+r|bazz?ar|chh?omrong)\b",re.I)
 def core(n,towns=()):                                # what is left of a name without the words that every lodge uses
@@ -20,8 +21,8 @@ def trail(id):                                       # the path as the app has i
     b=open(f'../treks/{id}.pack','rb').read(); n=int.from_bytes(b[4:8],'little'); h=json.loads(b[8:8+n]); o,l=h['trail']['data']; d=np.frombuffer(zlib.decompress(b[8+n+o:8+n+o+l]),'<i4').reshape(-1,3).cumsum(0)*.05; return h,d
 def tidy(n):
     n=re.sub(r'\s+',' ',n).strip(' .,-'); n=re.sub(r'\s*,.*$','',n) if len(n)>38 else n; n=re.sub(r'\s*&\s*',' & ',n); return n[0].upper()+n[1:]
-OUT={}; ALL=['manaslu','annapurna','mardi','everest']
-for id in ALL:
+ALL=['manaslu','annapurna','mardi','everest','rara','phoksundo']; ONLY=[a for a in sys.argv[1:] if a in ALL]; OUT={k:v for k,v in read().items() if k not in ONLY} if ONLY else {}
+for id in ONLY or ALL:
     T=importlib.import_module(id); C=cache(T if id!='mardi' else importlib.import_module('annapurna')); AREA,_=grids(T); H,Q=trail(id); OE,ON=AREA['e0']+61440,AREA['n1']-61440; UT=Transformer.from_crs(4326,T.GEO['epsg'],always_xy=True)
     def at(g):
         c=g.centroid; e,n=UT.transform(c.x,c.y); x,z=e-OE,ON-n; d=np.hypot(Q[:,0]-x,Q[:,1]-z); k=int(d.argmin()); return x,z,float(d[k]),k*H['trail']['step'],c
@@ -56,5 +57,4 @@ for id in ALL:
     print(id,len(keep),'lodges; on a mapped building only',c['o'],', in both',c['op'],', in the places layer only',c['p'],'; left out',dict(dropped))
     if '--list' in sys.argv:
         for r in keep: p=min(places,key=lambda p:abs(p['s']-r['s'])); print('  %6.1f km %-24s %-44s %s %3.0f m'%(r['s']/1000,p['n'],tidy(r['n']),r['src'],r['d']))
-from fix_lodges import write,mend                    # corrections from people who know the place come last
 write(mend(OUT))

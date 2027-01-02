@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Walk four Himalayan treks in your browser, on the real path",
+  "description": "Walk six Himalayan treks in your browser, on the real path",
   "scripts": {
     "quick": "node tests/data.test.mjs && node tests/gait.test.mjs && node tests/sound.test.mjs && node tests/guide.test.mjs && node tests/pages.test.mjs",
-    "test": "npm run quick && xvfb-run -a node tests/walk.test.mjs && xvfb-run -a node tests/page.test.mjs && xvfb-run -a node tests/page.test.mjs mardi && xvfb-run -a node tests/page.test.mjs everest && xvfb-run -a node tests/page.test.mjs units && xvfb-run -a node tests/page.test.mjs home && xvfb-run -a node tests/page.test.mjs new && xvfb-run -a node tests/page.test.mjs map && xvfb-run -a node tests/page.test.mjs abc && xvfb-run -a node tests/page.test.mjs sound && xvfb-run -a node tests/page.test.mjs songs && xvfb-run -a node tests/page.test.mjs guide manaslu,annapurna,mardi,everest"
+    "test": "npm run quick && xvfb-run -a node tests/walk.test.mjs && xvfb-run -a node tests/page.test.mjs && xvfb-run -a node tests/page.test.mjs mardi && xvfb-run -a node tests/page.test.mjs everest && xvfb-run -a node tests/page.test.mjs rara && xvfb-run -a node tests/page.test.mjs phoksundo && xvfb-run -a node tests/page.test.mjs units && xvfb-run -a node tests/page.test.mjs home && xvfb-run -a node tests/page.test.mjs new && xvfb-run -a node tests/page.test.mjs map && xvfb-run -a node tests/page.test.mjs abc && xvfb-run -a node tests/page.test.mjs sound && xvfb-run -a node tests/page.test.mjs songs && xvfb-run -a node tests/page.test.mjs guide manaslu,annapurna,mardi,everest,rara,phoksundo"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^0.1.0",
