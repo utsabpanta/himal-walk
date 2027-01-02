@@ -165,7 +165,7 @@ They take about ten minutes. Run only what your change touches:
 
 `tests/room.mjs` draws the tea house, `tests/shot.mjs` draws real frames off screen, and `tests/look.mjs` with `tests/look.py` lays the page's buttons and panels over them (the second one needs the Python packages weasyprint and pypdfium2).
 
-`tools/clip.sh` films the launch clip with the app itself (it also needs ffmpeg).
+`tools/clip.sh` films the launch clip with the app itself, with Maya telling it. It also needs ffmpeg, and Kokoro for the voice.
 
 ## Putting it live
 

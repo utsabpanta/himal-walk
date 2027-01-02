@@ -3,6 +3,7 @@
   python record.py /tmp/corpus.json MODELS [seconds]     makes what is missing in voice/, stops after that many seconds, and carries on next time
   python record.py /tmp/corpus.json MODELS seconds 1/2   only every second clip, from the first, so that two can work side by side (2/2 is the other half)
   python record.py --sample WHO OUT.mp3 MODELS [words]    three lines of Maya's, or your words, in one of the voices below
+  python record.py --lines IN.json OUTDIR MODELS          the launch clip: [[name, words, voice, how fast], ...] as NAME.wav, loud and clean
 MODELS is the folder with kokoro-v1.0.onnx and voices-v1.0.bin. Needs kokoro_onnx, numpy and ffmpeg. Two threads, so that the computer stays usable."""
 import sys,os,re,json,time,subprocess,tempfile,fcntl
 import numpy as np, onnxruntime as rt
@@ -55,8 +56,8 @@ def wrong(a,p):
     """what a listener would call broken: silent, torn, running away or swallowed"""
     s=len(a)/SR; n=len(re.sub(r'[^\w]|[ˈˌː]','',p)); 
     return 'silent' if s<.25 or np.abs(a).max()<.05 else 'runaway' if s>n*.155+1.2 else 'swallowed' if s<n*.042 else 'long gap' if longest_gap(a)>1.0 else ''
-def say(k,spoken,who):
-    mix,speed,how=CAST[who]; v=style(k,mix); p=phonemes(k,spoken,how); why=''
+def say(k,spoken,who,pace=1):
+    mix,speed,how=CAST[who]; speed*=pace; v=style(k,mix); p=phonemes(k,spoken,how); why=''
     for s in (speed,speed*1.04,speed*.96):
         a=trim(k.create(p,v,s,is_phonemes=True,trim=False)[0].astype(np.float32)); why=wrong(a,p)
         if not why: break
@@ -67,6 +68,11 @@ def write(a,out,tmp):
     raw=os.path.join(tmp,'a.wav'); ff=['ffmpeg','-hide_banner','-loglevel','error','-y']; subprocess.run(ff+['-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','pcm_f32le',raw],input=a.tobytes(),check=True)
     gain=LUFS-loudness(raw); subprocess.run(ff+['-i',raw,'-af',f'volume={gain:.2f}dB,alimiter=limit=0.84:level=0:attack=2:release=40','-ac','1','-ar',str(SR),'-c:a','libmp3lame','-b:a','40k','-id3v2_version','0','-map_metadata','-1',out],check=True)
 def main():
+    if sys.argv[1]=='--lines':
+        k=load(sys.argv[4]); os.makedirs(sys.argv[3],exist_ok=True)
+        for n,words,who,pace in json.load(open(sys.argv[2])):
+            a,p,why=say(k,words,who,pace); subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','pcm_s16le',os.path.join(sys.argv[3],n+'.wav')],input=(a/max(1e-6,np.abs(a).max())*.9).astype(np.float32).tobytes(),check=True); print(n,round(len(a)/SR,2),p,why)
+        return
     if sys.argv[1]=='--sample':
         k=load(sys.argv[4]); gap=np.zeros(int(.6*SR),np.float32); parts=[]
         for s in (sys.argv[5:] or SAMPLE): a,p,why=say(k,s,sys.argv[2]); print(round(len(a)/SR,2),p,why); parts+=[a,gap]
