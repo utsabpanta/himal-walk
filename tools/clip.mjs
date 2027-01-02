@@ -2,14 +2,15 @@
 // The pictures are the app's own, drawn one frame at a time; the music is the app's own hill dance, played into a file by a small stand-in for the browser's sound.
 import fs from 'fs'; import path from 'path'; import { spawn } from 'child_process'; import { fileURLToPath } from 'url'; const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), [, , scene, out, size = '1080x1920'] = process.argv, FPS = 30;
 // [seconds from, seconds to, trek]. Cuts fall on the drum: a round of six beats is 1 second
-export const SHOTS = { ama: [0, 5, 'everest'], stairs: [5, 7, 'annapurna'], yaks: [7, 9, 'everest'], maya: [9, 11, 'annapurna'], map: [11, 13, 'everest'], dance: [13, 16, 'annapurna'], ridge: [16, 17.5, 'mardi'], dawn: [17.5, 19, 'manaslu'], pass: [19, 20.5, 'manaslu'], high: [20.5, 24, 'everest'], end: [24, 30, 'everest'] };
+export const SHOTS = { ama: [0, 5, 'everest'], stairs: [5, 7, 'annapurna'], yaks: [7, 9, 'everest'], maya: [9, 11, 'annapurna'], map: [11, 13, 'everest'], dance: [13, 16, 'annapurna'], ridge: [16, 17.5, 'mardi'], dawn: [17.5, 19, 'manaslu'], pass: [19, 20.5, 'manaslu'], rara: [20.5, 22.5, 'rara'], blue: [22.5, 24.5, 'phoksundo'], high: [24.5, 28, 'everest'], end: [28, 34, 'everest'] };
 // what Maya says and when, in seconds: [name, start, how long its words stay, the words on the screen in lines, a small line that is not said, the same for the voice: Nepali names as {phonemes}]
 export const SAY = [
   ['hook', .2, 2.5, ['Always wanted to walk', 'to Everest Base Camp?'], '', 'Always wanted to walk to Everest Base Camp?'], ['now', 2.7, 5, ['You can start right now,', 'in your browser.'], '', 'You can start right now, in your browser.'],
   ['stairs', 5.2, 7, ['Climb the stone stairs', 'of Ulleri.'], '', 'Climb the stone stairs of {ˈulːeːɾi}.'], ['yaks', 7.3, 9, ['Make way for the yaks!'], '', 'Make way for the yaks!'], ['maya', 9.1, 11, ['Namaste! I\'m Maya,', 'your guide.'], '', '{nʌmˈʌsteː}! I\'m {mˈɑːjɑː}, your guide.'],
   ['map', 11.2, 13, ['Fly over the real mountains.'], 'satellite heights, mapped paths', 'Fly over the real mountains.'], ['dance', 13.3, 16, ['And at night? We dance!'], '', 'And at night? We dance!'],
   ['ridge', 16.15, 17.5, ['Walk the ridges.'], 'Mardi Himal', 'Walk the ridges.'], ['dawn', 17.65, 19, ['Catch the sunrise.'], 'Manaslu', 'Catch the sunrise.'], ['pass', 19.15, 20.5, ['Cross the high pass.'], 'Larkya La, 5,106 m, 16,752 ft', 'Cross the high pass.'],
-  ['name', 20.8, 24, ['Himal Walk. Four treks', 'in Nepal, and it\'s free.'], '', '{himˈɑːl} Walk. Four treks in {neːpˈɑːl}, and it\'s free.'], ['url', 24.3, 0, [], '', 'Go to {ˈutsʌb pˈʌnt} dot com, slash {himˈɑːl} dash walk.'], ['come', 28, 30, ['Come walk with me!'], '', 'Come walk with me!'],
+  ['rara', 20.65, 22.5, ['Find Nepal\'s', 'biggest lake.'], 'Rara Lake', 'Find {neːpˈɑːl}\'s biggest lake.'], ['blue', 22.7, 24.5, ['Look at that blue!'], 'Phoksundo Lake', 'Look at that blue!'],
+  ['name', 24.8, 28, ['Himal Walk. Six treks', 'in Nepal, and it\'s free.'], '', '{himˈɑːl} Walk. Six treks in {neːpˈɑːl}, and it\'s free.'], ['url', 28.3, 0, [], '', 'Go to {ˈutsʌb pˈʌnt} dot com, slash {himˈɑːl} dash walk.'], ['come', 32, 34, ['Come walk with me!'], '', 'Come walk with me!'],
 ];
 async function words() {
   const { createCanvas, GlobalFonts } = await import('@napi-rs/canvas'), [w, h] = size.split('x').map(Number), k = Math.min(w, h) / 1080; for (const [f, n] of [['khand-latin-700-normal', 'KhandB'], ['mukta-latin-600-normal', 'MuktaB']]) if (!GlobalFonts.registerFromPath(path.join(root, 'fonts', f + '.woff2'), n)) throw new Error('font ' + f);
@@ -17,7 +18,7 @@ async function words() {
   // what is said, in the same words, for everyone who watches without sound
   for (const [n, from, , lines, small] of SAY) { if (!lines.length) continue; const { g, line, save } = sheet(), last = from >= SHOTS.end[0]; if (!last) { const q = g.createLinearGradient(0, 0, 0, h * .36); q.addColorStop(0, '#1b05084c'); q.addColorStop(.6, '#1b05083c'); q.addColorStop(1, '#1b050800'); g.fillStyle = q; g.fillRect(0, 0, w, h * .36); } let y = h * (last ? .68 : h > w ? .175 : .16); for (const q of lines) { line(q, 'KhandB', 112 * k, y); y += 112 * k; } if (small) line(small, 'MuktaB', 50 * k, y - 36 * k); save(n); }
   // the last card
-  { const { g, line, save } = sheet(), sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, '#2b0a11c8'); sh.addColorStop(.5, '#2b0a1188'); sh.addColorStop(1, '#2b0a11d0'); g.fillStyle = sh; g.fillRect(0, 0, w, h); const y = h * .42; line('Himal Walk', 'KhandB', 236 * k, y); line('Four treks in Nepal, in 3D. Free.', 'MuktaB', 56 * k, y + 113 * k); line('utsabpant.com/himal-walk', 'KhandB', 92 * k, y + 270 * k, '#f2a516'); save('end'); } process.exit(0);
+  { const { g, line, save } = sheet(), sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, '#2b0a11c8'); sh.addColorStop(.5, '#2b0a1188'); sh.addColorStop(1, '#2b0a11d0'); g.fillStyle = sh; g.fillRect(0, 0, w, h); const y = h * .42; line('Himal Walk', 'KhandB', 236 * k, y); line('Six treks in Nepal, in 3D. Free.', 'MuktaB', 56 * k, y + 113 * k); line('utsabpant.com/himal-walk', 'KhandB', 92 * k, y + 270 * k, '#f2a516'); save('end'); } process.exit(0);
 }
 // the voice: what record.py needs. Then everything together: scenes, words, music that steps back under the voice
 const lines = () => fs.writeFileSync(out, JSON.stringify(SAY.map(([n, , , , , spoken]) => [n, spoken, 'maya', 1.05])));
@@ -44,6 +45,8 @@ async function film() {
     async ridge() { p.out(); K.st.others = false; await at(24350, 7.6); return (u) => { K.run.pitch = .05; K.run.yaw = -.12 + .2 * u; }; },
     async dawn() { light('auto'); K.trek.cover.hour = 6.1; await p.tick(3, dt); await settle(); await p.tick(3, dt); await settle(); return () => {}; },
     async pass() { p.out(); K.st.others = false; await at(88900, 9); return (u) => { K.run.yaw = -.25 + .5 * ease(u); }; },
+    async rara() { p.out(); K.st.others = false; await at(56300, 9); const h = K.run.head; return (u) => { K.run.pitch = -.06; K.run.yaw = (80 + 20 * ease(u)) * Math.PI / 180 - h; }; },
+    async blue() { p.out(); K.st.others = false; await at(41040, 10); const h = K.run.head; return (u) => { K.run.pitch = -.09; K.run.yaw = (-40 + 26 * ease(u)) * Math.PI / 180 - h; }; },
     async high() { p.out(); K.st.others = false; await at(51560, 9.3); return (u) => { K.run.yaw = .16 - .32 * ease(u); K.run.pitch = .05; }; },
     async end() { await p.tick(3, dt); await settle(); await p.tick(3, dt); await settle(); return () => {}; },
   }, step = await S[scene]();
@@ -54,4 +57,4 @@ async function sound(len) {
   // a small wooden room: a few early echoes, then level it
   const wet = pcm.slice(); for (const [ms, g] of [[19, .22], [31, .17], [47, .12], [71, .08]]) { const d = Math.round(ms * R / 1000); for (let i = d; i < pcm.length; i++) wet[i] += pcm[i - d] * g; } let top = 0; for (const v of wet) top = Math.max(top, Math.abs(v)); const o = Buffer.alloc(44 + wet.length * 2); o.write('RIFF', 0); o.writeUInt32LE(36 + wet.length * 2, 4); o.write('WAVEfmt ', 8); o.writeUInt32LE(16, 16); o.writeUInt16LE(1, 20); o.writeUInt16LE(1, 22); o.writeUInt32LE(R, 24); o.writeUInt32LE(R * 2, 28); o.writeUInt16LE(2, 32); o.writeUInt16LE(16, 34); o.write('data', 36); o.writeUInt32LE(wet.length * 2, 40); wet.forEach((v, i) => { const k = Math.tanh(v / top * 1.5) / Math.tanh(1.5) * .89; o.writeInt16LE(Math.round(k * 32767), 44 + i * 2); }); fs.writeFileSync(out, o); console.log('sound', len, 's, loudest', top.toFixed(2)); process.exit(0);
 }
-if (scene === 'sound') await sound(30.6); else if (scene === 'words') await words(); else if (scene === 'lines') lines(); else if (scene === 'join') await join(); else await film();
+if (scene === 'sound') await sound(SHOTS.end[1] + .6); else if (scene === 'words') await words(); else if (scene === 'lines') lines(); else if (scene === 'join') await join(); else await film();
