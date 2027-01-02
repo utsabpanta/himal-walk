@@ -17,7 +17,7 @@ async function film() {
   const at = async (s, hour, walk = true) => { light(hour); K.goTo(s); p.$('#note').hidden = true; if (walk && !K.run.on) p.click('#walk'); K.run.intro = 0; await p.tick(1, dt); await quick(70); await settle(); await p.tick(2, dt); await settle(); await p.tick(1, dt); };
   const ease = (x) => x * x * (3 - 2 * x), S = {
     async ama() { p.out(); K.st.others = false; await at(26850, 9.2); return (u) => { K.run.yaw = -.05 + .42 * ease(u); K.run.pitch = .03; }; },
-    async stairs() { p.out(); K.st.others = false; await at(9870, 10.5); return (u) => { K.run.yaw = .30 - .42 * ease(u); K.run.pitch = .04; }; },
+    async stairs() { p.out(); K.st.others = false; await at(9893, 10.5); return (u) => { K.run.yaw = .30 - .42 * ease(u); K.run.pitch = .04; }; },
     async yaks() { p.out(); light(9); K.goTo(33900); await p.tick(3, dt); K.goTo(K.st.s + K.run.train - 11); await p.tick(1, dt); if (!K.run.on) p.click('#walk'); await quick(60); await settle(); await p.tick(2, dt); await settle(); return () => {}; },
     async maya() { p.out(); K.st.others = false; await at(38420, 9.5); p.click('#walk'); await quick(40); K.G.greetT = 0; return (u, i) => { if (i === 8) K.G.greetT = 2.6; K.run.yaw = .10 + .10 * u; }; },
     async map() { await p.tick(2, dt); K.openMap(); await p.tick(1, dt); K.map.goTo(K.trail.at(45000, {}).x, K.trail.at(45000, {}).z, 9000); K.map.want.p = .55; await quick(200); await settle(); K.map.flyFrom(41000); const low = () => { K.map.want.p = .30; K.map.want.d = 5200; }; for (let i = 0; i < 25; i++) { low(); await quick(4); } await settle(); await p.tick(2, dt); await settle(); return low; },
