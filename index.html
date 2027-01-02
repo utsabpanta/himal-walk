@@ -51,12 +51,15 @@
 <button id="bshow" type="button" hidden>Show buttons</button>
 
 <div id="tea" hidden>
-  <div id="teawhere"><b id="teaname"></b><small id="teanote"></small></div>
+  <div id="teawhere"><b id="teaname"></b><small id="teanote"></small>
+    <div id="teaplay" hidden><p id="teacredit"></p><div id="teaframe"></div><p id="teasteps">The dancers keep their own beat, not the song's.</p><div id="teabar"><a id="teatube" target="_blank" rel="noopener">Open on YouTube</a><button id="teaother" type="button">Another song</button><button id="teastop" type="button">Stop</button></div></div>
+  </div>
   <button id="tealeave" type="button">Back to the trail</button>
   <div id="teadeck">
     <p id="teasay" aria-live="polite"></p>
     <div id="teamenu" hidden></div>
-    <div id="tearow"><button id="tjoin" type="button">Join the dance</button><button id="tbeat" type="button" hidden>Stamp</button><button id="tclap" type="button">Clap along</button><button id="torder" type="button" aria-expanded="false" aria-controls="teamenu">Order something</button><button id="tnight" type="button">Good night</button></div>
+    <div id="teasongs" hidden><p>These are real songs, played from the artist's or label's own page on YouTube: nothing loads before you tap one, and then YouTube sees your visit, as on any page with a video, and its adverts and rules apply.</p><ul id="songlist"></ul></div>
+    <div id="tearow"><button id="tjoin" type="button">Join the dance</button><button id="tbeat" type="button" hidden>Stamp</button><button id="tsong" type="button" aria-expanded="false" aria-controls="teasongs">Play a Nepali song</button><button id="tclap" type="button">Clap along</button><button id="torder" type="button" aria-expanded="false" aria-controls="teamenu">Order something</button><button id="tnight" type="button">Good night</button></div>
   </div>
 </div>
 
@@ -166,10 +169,12 @@
     <li>Every single tree, tuft of grass and stone, and the look of every house and bridge.</li>
     <li>The walker, Maya the guide, everyone else on the trail, the mules, the yaks and the birds. Ice on the path is my guess at where it would form, and falling snow is for the mood.</li>
     <li>The tea house you can step into: the room, the people in it, the menu and the evening. It stands for no real lodge.</li>
-    <li>The dances and their music. They are in the spirit of the six-beat hill dances and of the Sherpa line dance, shyabru, but no dancer or musician from these valleys has checked them yet. The tunes are made by rule while they play, and come from no song.</li>
-    <li>Prayer flags, kitchen smoke, signboards, clouds and all sounds. Nothing here is filmed or recorded.</li>
+    <li>The dances and the house music. They are in the spirit of the six-beat hill dances and of the Sherpa line dance, shyabru, but no dancer or musician from these valleys has checked them yet. The tunes are made by rule while they play, and come from no song. Real songs are in the tea house too, and are told apart below.</li>
+    <li>Prayer flags, kitchen smoke, signboards, clouds and all sounds. None of these is filmed or recorded.</li>
     <li>The path's surface and width, and small bumps in the ground between those heights.</li>
   </ul>
+  <h3>Real songs, from YouTube</h3>
+  <p>"Play a Nepali song" in the tea house plays songs that belong to their artists. None of them is kept in this app. They come from the artist's or the label's own page on YouTube, in YouTube's own player. Until you tap a song, nothing is loaded from YouTube. When you do, YouTube sees your visit: your internet address, your browser and the name of this site, as on any page with a video. Its adverts and its rules apply, and it can keep things in your browser. Stopping the song or leaving the tea house takes the player away.</p>
   <h3>Where the data falls short</h3>
   <ul id="agaps">
     <li>The path's height is evened out over about <span data-metric="80 m">80 m</span>, so short steps up and down are missing.</li>
