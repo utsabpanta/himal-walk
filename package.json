@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Walk the Manaslu Circuit and the Annapurna Base Camp trek in your browser, on the real path",
   "scripts": {
-    "test": "node tests/data.test.mjs && node tests/gait.test.mjs && xvfb-run -a node tests/walk.test.mjs && xvfb-run -a node tests/page.test.mjs && xvfb-run -a node tests/page.test.mjs mardi && xvfb-run -a node tests/page.test.mjs everest && xvfb-run -a node tests/page.test.mjs units && xvfb-run -a node tests/page.test.mjs home && xvfb-run -a node tests/page.test.mjs new"
+    "test": "node tests/data.test.mjs && node tests/gait.test.mjs && xvfb-run -a node tests/walk.test.mjs && xvfb-run -a node tests/page.test.mjs && xvfb-run -a node tests/page.test.mjs mardi && xvfb-run -a node tests/page.test.mjs everest && xvfb-run -a node tests/page.test.mjs units && xvfb-run -a node tests/page.test.mjs home && xvfb-run -a node tests/page.test.mjs new && xvfb-run -a node tests/page.test.mjs guide manaslu,annapurna,mardi,everest"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^0.1.0",

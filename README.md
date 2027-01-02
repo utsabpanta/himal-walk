@@ -22,6 +22,10 @@ The path, rivers, villages, building footprints, bridges and peaks come from Ope
 
 The evening inside (`src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`) is made up and stands for no real lodge. It never opens from a real lodge's card. The dances are made up in the spirit of the hill dances and of shyabru, the Sherpa line dance; nobody who dances them has checked them yet. The tunes are made by rules and copy no song. There is no dancing at the last lodges before the passes and base camps, and no religious dance anywhere.
 
+## The guide
+
+Maya walks a little ahead of you, says something now and then, points out mountains and answers questions ("Ask the guide", or a tap on Maya). `src/guide.js` holds every line and where it comes from: altitude from the Himalayan Rescue Association and the CDC Yellow Book, customs from the National Trust for Nature Conservation and the Rough Guide to Nepal. Maya is made up, and the app says so. Nobody from these valleys has checked the lines yet. Please change a line only with a source in hand, and never add doses of medicine. What Maya has told a visitor is kept under `kora-guide`.
+
 ## Advice
 
 The notes on altitude, permits, guides, floods and avalanches are in `src/treks.js` (`SICK`, `ready`, `rest`, `after`), with the day they were checked. They go out of date: check them against the sources named in the app's "What is real here" page.
@@ -40,6 +44,7 @@ Where snow lies comes from Sentinel-2 photos of 10 February 2020: about 37 km of
 - `src/animals.js`: mules and yaks, and how they walk
 - `src/lodges.js`: lodges on public maps, made by `tools/lodges.py`
 - `src/tea.js`, `src/teahouse.js`, `src/dance.js`, `src/music.js`: the evening in a made-up tea house
+- `src/guide.js`: what the guide says, when, and from which source
 - `src/advice.js`: the comparison of the treks and the notes for a real trip
 - `src/audio.js`: wind, water, steps and birds, made from numbers
 - `src/main.js`, `index.html`, `app.css`: moving, buttons, journal
