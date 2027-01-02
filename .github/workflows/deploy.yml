@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -20,11 +18,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       # These need no packages. The page tests need 3D drawing: run `npm test` before a push.
-      - run: node tests/data.test.mjs && node tests/gait.test.mjs && node tests/sound.test.mjs && node tests/pages.test.mjs
+      - run: npm run quick
       - run: python3 tools/site.py _site https://utsabpant.com/himal-walk/ picture.jpg
       - run: node tools/pages.mjs _site https://utsabpant.com/himal-walk/
       - uses: actions/upload-pages-artifact@v3
@@ -32,6 +32,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # only this job may put something live, and it runs none of our code
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

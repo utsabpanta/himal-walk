@@ -1,0 +1,26 @@
+name: Quick tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # These need no packages. The ones that draw in 3D are run by hand: see the README.
+      - run: npm run quick
+      - run: python3 tools/fix_lodges.py --check

@@ -1,7 +1,8 @@
 """Finds the tea houses and lodges that public map records show along each trek, and writes src/lodges.js.
 python3 overture.py <trek> places/place buildings/building   first (Mardi Himal uses Annapurna's download), then   python3 lodges.py
 Two open sources: names on buildings in OpenStreetMap, and the Places layer of Overture Maps (from Meta, Microsoft and Foursquare).
-A record says that somebody mapped a lodge here once. It does not say that it is open, and many lodges have no record."""
+A record says that somebody mapped a lodge here once. It does not say that it is open, and many lodges have no record.
+What people told us is in lodges.fixes.json, and is put on top at the end (fix_lodges.py does only that, without any download)."""
 import sys, os, json, re, zlib, importlib, collections, difflib
 import numpy as np, pyarrow.parquet as pq, pyarrow.compute as pc, shapely
 from pyproj import Transformer
@@ -55,6 +56,5 @@ for id in ALL:
     print(id,len(keep),'lodges; on a mapped building only',c['o'],', in both',c['op'],', in the places layer only',c['p'],'; left out',dict(dropped))
     if '--list' in sys.argv:
         for r in keep: p=min(places,key=lambda p:abs(p['s']-r['s'])); print('  %6.1f km %-24s %-44s %s %3.0f m'%(r['s']/1000,p['n'],tidy(r['n']),r['src'],r['d']))
-js='// Made by tools/lodges.py. Lodges on public maps, Overture Maps release 2026-12-16: name, metres along the path, x, z, source, latitude, longitude.\n// Source: o = a named building in OpenStreetMap (ODbL), p = Overture Places, from Meta, Microsoft and Foursquare (CDLA Permissive 2.0, Apache 2.0), op = both.\n// A record is not a recommendation, and does not mean that the lodge is open.\nexport const LODGES = {\n'
-for id in ALL: js+=f'  {id}: [\n'+''.join('    '+json.dumps(r,ensure_ascii=False)+',\n' for r in OUT[id])+'  ],\n'
-open('../src/lodges.js','w').write(js+'};\n'); print(len(js),'bytes')
+from fix_lodges import write,mend                    # corrections from people who know the place come last
+write(mend(OUT))

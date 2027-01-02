@@ -1,25 +1,30 @@
-name: Something is broken or hard to use
+name: Something is broken or hard to use / केही बिग्रियो वा चलाउन गाह्रो छ
 description: It won't load, it is slow, a button is in the way, a screen reader can't read it
 title: "Problem: "
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can read this form, so please leave out phone numbers, email addresses and anything private.
+        यो फारम सबैले पढ्न सक्छन्। त्यसैले फोन नम्बर, इमेल र निजी कुरा नलेख्नुहोस्।
   - type: textarea
     id: what
     attributes:
-      label: What happened, and what did you expect?
+      label: What happened? / के भयो?
+      description: And what did you expect?
     validations: { required: true }
   - type: input
     id: device
     attributes:
-      label: Your phone or computer, and the browser
+      label: Your phone or computer, and the browser / फोन वा कम्प्युटर, र ब्राउजर
       placeholder: "For example: Samsung A15, Chrome"
-    validations: { required: true }
   - type: input
     id: where
     attributes:
-      label: Which trek, and where on it?
+      label: Which trek, and where on it? / कुन पदयात्रा, कुन ठाउँ?
       placeholder: "For example: Everest, near Tengboche"
   - type: textarea
     id: picture
     attributes:
-      label: A picture of the screen, if you have one
+      label: A picture of the screen, if you have one / स्क्रिनको तस्बिर
